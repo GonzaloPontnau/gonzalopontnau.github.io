@@ -26,7 +26,8 @@ Experiencia, Proyectos y Educación. No lee los CV en PDF, no navega en Internet
 requiere mantener una ficha separada. El asistente conversa en español e inglés.
 
 Las preguntas directas por los datos de contacto y los pedidos para ir a una sección
-desplazan la página sin esperar a Groq. El chat se minimiza y conserva la conversación.
+desplazan la página y dejan una confirmación local, sin enviar esas consultas a Groq.
+El chat se minimiza y conserva la conversación.
 En una pregunta informativa sobre una sección, la respuesta ofrece un enlace sin
 mover la página automáticamente. El navegador elige entre secciones internas conocidas;
 ni las respuestas del modelo ni una URL que escriba el visitante pueden controlar el destino.

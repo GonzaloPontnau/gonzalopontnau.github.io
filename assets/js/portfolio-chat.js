@@ -27,9 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
       open: 'Abrir GonzAI, asistente del portfolio',
       collapse: 'Cerrar GonzAI',
       introHint: 'Preguntá por mí',
-      launchThinking: 'Preparando respuesta…',
       launchReady: 'Respuesta lista',
-      launchError: 'Sin respuesta',
+      contactNavigation: 'Te llevé a Contacto. Ahí podés escribirle a Gonzalo por correo o desde el formulario.',
+      sectionNavigation: 'Te llevé a esa sección del portfolio.',
       sectionLinks: {
         about: 'Ver Sobre mí', experience: 'Ver Experiencia', projects: 'Ver Proyectos',
         education: 'Ver Educación', contact: 'Ir a Contacto'
@@ -50,9 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
       open: 'Open GonzAI, the portfolio assistant',
       collapse: 'Close GonzAI',
       introHint: 'Ask about me',
-      launchThinking: 'Preparing a reply…',
       launchReady: 'Reply ready',
-      launchError: 'No reply',
+      contactNavigation: 'I took you to Contact. You can reach Gonzalo by email or through the form there.',
+      sectionNavigation: 'I took you to that section of the portfolio.',
       sectionLinks: {
         about: 'View About Me', experience: 'View Experience', projects: 'View Projects',
         education: 'View Education', contact: 'Go to Contact'
@@ -184,6 +184,11 @@ document.addEventListener('DOMContentLoaded', () => {
     return message;
   }
 
+  function trimThread() {
+    // The thread is not persisted or allowed to grow indefinitely.
+    while (log.childElementCount > 24) log.firstElementChild.remove();
+  }
+
   const statusFeedback = {
     400: 'invalid', 413: 'invalid', 429: 'rateLimited', 404: 'unavailable', 503: 'unavailable'
   };
@@ -193,20 +198,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!question || pending || !endpoint) return;
     const navigation = resolveChatNavigation(question);
     const section = navigation && document.getElementById(navigation.section);
-    pending = true;
     input.value = '';
-    syncControls();
-    setFeedback('thinking');
     intro.hidden = true;
     const submitted = appendMessage(question, true);
     if (section && navigation.automatic) {
-      // Make the destination usable without the floating panel covering it.
+      // Navigation is a page action: show confirmed information without asking the model.
+      const labels = copy[language()];
+      const reply = appendMessage(section.id === 'contact' ? labels.contactNavigation : labels.sectionNavigation, false);
+      addSectionLink(reply, section);
+      trimThread();
+      setFeedback(null);
+      syncControls();
       showSection(section);
-      setLaunchStatus('launchThinking');
-    } else {
-      // A suggestion shouldn't bring up the mobile keyboard just to read the reply.
-      (fromStarter ? title : input).focus({ preventScroll: true });
+      setLaunchStatus('launchReady');
+      return;
     }
+    pending = true;
+    syncControls();
+    setFeedback('thinking');
+    // A suggestion shouldn't bring up the mobile keyboard just to read the reply.
+    (fromStarter ? title : input).focus({ preventScroll: true });
     let errorKey = 'connection';
 
     try {
@@ -231,16 +242,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const reply = appendMessage(data.answer, false);
       if (section) addSectionLink(reply, section);
       previousQuestions = [...previousQuestions, question].slice(-2);
-      // The thread is useful while reading, but is not persisted or allowed to grow indefinitely.
-      while (log.childElementCount > 24) log.firstElementChild.remove();
+      trimThread();
       setFeedback(null);
-      if (launchStatus) setLaunchStatus('launchReady');
     } catch {
       submitted.remove();
       intro.hidden = log.childElementCount > 0;
       if (!input.value) input.value = question;
       setFeedback(errorKey);
-      if (launchStatus) setLaunchStatus('launchError');
     } finally {
       pending = false;
       syncControls();

@@ -82,6 +82,8 @@ test('calls GPT-OSS with bounded public facts and trusted instructions, and retu
       assert.match(body.messages[0].content, /ABB — AI Engineer Intern/);
       assert.match(body.messages[0].content, /humor/);
       assert.match(body.messages[0].content, /inglés natural/);
+      assert.match(body.messages[0].content, /An English question requires a fully English answer/);
+      assert.match(body.messages[0].content, /La lista general de tecnologías no prueba que las haya usado ahí/);
       assert.deepEqual(JSON.parse(body.messages[1].content), { question: 'What did he do at ABB?', previousQuestions: history });
       return groqReply(answer);
     }

@@ -41,13 +41,17 @@ function publicText(root, language = 'es') {
   return render(root).split('\n').map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 }
 
-const stop = new Set(('que que tal cual cuales como dónde donde quien cuando cuanto por para con los las una unos ' +
-  'sin sobre acerca este esta esto esos ese tiene pudo hizo hacer hace nada todo puede link gonzalo pontnau ' +
+const stop = new Set(('que tal cual cuales como donde quien cuando cuanto por para con los las una unos ' +
+  'sin sobre acerca este esta esto esos ese tiene pudo hizo hacer hace nada todo puede link gonzalo pontnau pasa ' +
   'the this that were with which what when where whom who can could should would about like please ' +
   'did does doing and has have his her their you your some more only other give').split(' '));
 const words = (value) => new Set((value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
-  .match(/[\p{L}\p{N}]+/gu) || []).filter(word => word.length > 2 && !stop.has(word))
-  .map(word => word.length > 6 ? word.slice(0, 6) : word));
+  .match(/[\p{L}\p{N}]+/gu) || []).filter(word => word.length > 2 && !stop.has(word)));
+const prefix = (word) => word.length > 6 ? word.slice(0, 6) : word;
+const vocabulary = (value) => {
+  const exact = words(value);
+  return { exact, prefixes: new Set([...exact].map(prefix)) };
+};
 
 function clipAtWord(value, limit) {
   if (value.length <= limit) return value;
@@ -100,8 +104,8 @@ export function readPortfolio(html) {
   }).join('\n');
   const topics = new Map(Array.from(sections, ([id, content]) => {
     const names = actions.get(id).names;
-    const labels = words([id, names.es, names.en, ...content.es.split('\n').slice(0, 2)].join(' '));
-    return [id, { ...content, title: names.es, labels, search: words(content.es + ' ' + content.en) }];
+    const labels = vocabulary([id, names.es, names.en].join(' '));
+    return [id, { ...content, title: names.es, labels, search: vocabulary(content.es + ' ' + content.en) }];
   }));
   const profile = badge ? publicText(badge) : '';
   const directory = [
@@ -120,22 +124,30 @@ export function detailsFor(portfolio, { question, history = [], readMore = [] })
   }
   const query = words(question);
   const context = words(history.at(-1)?.question || '');
-  const score = (terms, vocabulary) => [...terms].filter(term => vocabulary.has(term)).length;
-  const selected = [...portfolio.topics]
+  const collections = [...portfolio.topics];
+  const importance = new Map([...query].map(term => [
+    term, 1 + Math.log1p(collections.length / (1 + collections.filter(([, topic]) => topic.search.exact.has(term)).length))
+  ]));
+  const score = (terms, { exact, prefixes }) => [...terms].reduce((value, term) => value +
+    (exact.has(term) ? 1 : prefixes.has(prefix(term)) ? 0.23 : 0) * (importance.get(term) ?? 1), 0);
+  const ranked = collections
     .map(([id, topic]) => ({
       id, topic,
-      score: score(query, topic.labels) * 5 + score(query, topic.search) +
+      score: score(query, topic.labels) * 2.5 + score(query, topic.search) +
         score(context, topic.labels) * 0.7
     }))
-    .filter(item => item.score >= 3)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 2);
+    .sort((a, b) => b.score - a.score);
+  const minScore = Math.max(3.5, (ranked[0]?.score || 0) * 0.57);
+  const selected = ranked.filter(item => item.score >= minScore).slice(0, 2);
   return selected.map(({ id, topic }) => {
     const lines = topic.es.split('\n');
+    const translated = topic.en.split('\n');
     if (topic.es.length <= 900) return '### ' + id + '\n' + topic.es;
     const first = lines.findIndex(line => line.length >= 100);
     const prioritized = lines.map((line, index) => ({
-      line, index, weight: score(query, words(line)) + (line.startsWith('[') ? 3 : 0) + (index === first ? 3 : 0)
+      line, index, weight: score(query, vocabulary(line +
+        (translated.length === lines.length ? ' ' + translated[index] : ''))) +
+        (line.startsWith('[') ? 4 : 0) + (index === first ? 3 : 0)
     })).filter(item => item.weight > 0).sort((a, b) => b.weight - a.weight);
     let size = 0;
     const chosen = prioritized.filter(({ line }) => {

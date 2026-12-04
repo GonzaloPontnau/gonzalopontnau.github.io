@@ -234,7 +234,14 @@ export function createPortfolioChat({
         return json(200, { answer, language: replyLocale, actions: [], scrollTo: null });
       }
       const delivery = plan.mode === 'delivery';
-      const actions = resolvePortfolioActions(delivery ? { actions: plan.actions } : plan, portfolio.actions);
+      // A resolved email-only request is a Contact action; a mixed delivery stays in the chat.
+      const visible = resolvePortfolioActions({ actions: plan.actions }, portfolio.actions).actions;
+      const contactOnly = visible.includes('email') &&
+        visible.every(id => ['email', 'contact', 'contact-form'].includes(id));
+      let scrollTo = delivery ? null : plan.scrollTo;
+      if (plan.scrollTo === 'stay') scrollTo = null;
+      else if (contactOnly && (!scrollTo || scrollTo === 'none')) scrollTo = 'contact';
+      const actions = resolvePortfolioActions({ actions: visible, scrollTo }, portfolio.actions);
       const locale = delivery ? replyLocale : localeHint(plan.answer, plan.language);
       const answer = delivery && actions.actions.length
         ? (locale === 'es' ? 'Acá tenés.' : 'Here you go.')

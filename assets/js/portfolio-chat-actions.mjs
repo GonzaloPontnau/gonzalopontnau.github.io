@@ -8,7 +8,7 @@ export const HISTORY_SNIPPET_LIMIT = 240;
 export const HISTORY_ACTION_LIMIT = 12;
 
 export function publicAction({ id, es, en, href }) {
-  if (typeof id !== 'string' || !ID.test(id) || id === 'none' || !es?.trim() || !en?.trim()) return null;
+  if (typeof id !== 'string' || !ID.test(id) || ['none', 'stay'].includes(id) || !es?.trim() || !en?.trim()) return null;
   const names = { es: es.trim(), en: en.trim() };
   if (href === undefined) return { id, names, kind: 'section', href: '#' + id };
   if (typeof href !== 'string' || !href || /[\\\u0000-\u001f\u007f]/.test(href)) return null;

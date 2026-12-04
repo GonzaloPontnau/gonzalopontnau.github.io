@@ -183,6 +183,10 @@ test('looks up details anywhere in the full corpus without dropping topics or tu
   assert.match(registry, /Visualizador de criptomonedas/);
   assert.match(detailsFor(facts, { question: 'What did Gonzalo use Proxmox VE for at ABB?' }), /máquinas virtuales/);
   assert.match(detailsFor(facts, { question: 'detalle del curso de Go', readMore: ['digital-house-go'] }), /Panic\/Recover/);
+  const cowork = detailsFor(facts, { question: '¿Qué hace Gonzalo con prototipos en Claude Cowork y qué pasa si funcionan?' });
+  assert.match(cowork, /^### spinlab-engineer/);
+  assert.match(cowork, /Uso Claude Cowork y Artifacts.*llevo la solución a producción/);
+  assert.doesNotMatch(cowork, /### notes-app|### agent-skills-certificate/);
 });
 
 test('lets the model read exact public cards once, without accepting additional or unregistered lookups', async () => {
@@ -216,6 +220,18 @@ test('localizes a link delivery to the conversation, not the language of the req
   assert.deepEqual(await first.json(), { answer: 'Acá tenés.', language: 'es', actions: ['cv-en'], scrollTo: null });
   const second = await chat(request({ question: 'Can you send me the English résumé?' }));
   assert.deepEqual(await second.json(), { answer: 'Here you go.', language: 'en', actions: ['cv-en'], scrollTo: null });
+});
+
+test('visits Contact after the model resolves an email-only request, unless the visitor wants to stay', async () => {
+  for (const position of ['none', 'stay']) {
+    const chat = makeChat({ fetcher: async () => groqReply('', {
+      mode: 'delivery', actions: ['email'], scrollTo: position
+    }) });
+    const response = await chat(request({ question: '¿Por qué medio le puedo escribir a Gonzalo por una propuesta?' }));
+    const result = await response.json();
+    assert.deepEqual(result.actions, position === 'stay' ? ['email'] : ['email', 'contact']);
+    assert.equal(result.scrollTo, position === 'stay' ? null : 'contact');
+  }
 });
 
 test('adds a repeatable link to the chosen section and rejects unknown or external automatic destinations', async () => {

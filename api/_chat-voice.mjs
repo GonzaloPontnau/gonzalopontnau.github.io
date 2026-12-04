@@ -88,7 +88,10 @@ function pickBeat(question, language) {
 }
 
 export function renderPortfolioReply(raw, question, language, limit = 2600) {
-  const clean = raw.replace(/\[\[\s*SERIO\s*\]\]/gi, '').trim();
+  // Only the separate, validated action IDs can deliver destinations.
+  const clean = raw.replace(/\[\[\s*SERIO\s*\]\]/gi, '')
+    .replace(/\[([^\]\n]+)\]\((?:https?:\/\/|mailto:|\/|#)[^\s]*?\)/gi, '$1')
+    .replace(/\b(?:https?:\/\/|mailto:|www\.)\S+/gi, '').trim();
   const normalized = question.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   if (!clean || /^\s*\[\[\s*SERIO\s*\]\]/i.test(raw) || SERIOUS_TONE.test(normalized)) {
     return clean.slice(0, limit);

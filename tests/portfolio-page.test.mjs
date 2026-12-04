@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { parse } from 'parse5';
-import { cvDownloadUrl } from '../assets/js/portfolio-chat-cv.mjs';
+import { readPortfolio } from '../api/_portfolio-context.mjs';
 
 const base = new URL('../', import.meta.url);
-const page = parse(readFileSync(new URL('index.html', base), 'utf8'));
+const html = readFileSync(new URL('index.html', base), 'utf8');
+const page = parse(html);
 
 function* walk(node) {
   yield node;
@@ -34,12 +35,24 @@ test('both GonzAI logos use the selected transparent image at their existing siz
   }
 });
 
+test('the GonzAI launcher shows only its name and keeps the description inside the panel', () => {
+  assert.equal(content(byId('portfolio-chat-toggle')), 'GonzAI');
+  const [byline] = byClass(byId('portfolio-chat-panel'), 'portfolio-chat-byline');
+  assert.equal(content(byline), 'Asistente del portfolio');
+  assert.equal(attribute(byline, 'data-en'), 'Portfolio assistant');
+});
+
 test('the existing CV menu points to two actual PDF files and GonzAI offers the bilingual shortcut', () => {
   const links = [...walk(byId('cv-options-menu'))].filter((node) => node.tagName === 'a');
+  const { actions } = readPortfolio(html);
   assert.deepEqual(links.map((link) => attribute(link, 'data-cv-language')), ['es', 'en']);
   for (const link of links) {
-    const href = cvDownloadUrl(attribute(link, 'href'), base.href);
-    const pdf = readFileSync(new URL(href));
+    const version = attribute(link, 'data-cv-language');
+    const download = actions.get('cv-' + version);
+    assert.equal(download.kind, 'download');
+    const href = new URL(attribute(link, 'href'), 'https://example.invalid').pathname;
+    assert.equal(download.href, href);
+    const pdf = readFileSync(new URL('.' + href, base));
     assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   }
   const starters = [...walk(byId('portfolio-chat-intro'))].filter((node) => attribute(node, 'data-chat-starter') !== undefined);

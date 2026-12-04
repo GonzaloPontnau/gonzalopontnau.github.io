@@ -83,20 +83,10 @@
     display: block;
 }
 
-.portfolio-chat-launch-copy {
-    display: grid;
-    gap: 0.12rem;
-    line-height: 1.15;
-}
-
 .portfolio-chat-brand {
     font-weight: 700;
     font-size: 0.94rem;
-}
-
-.portfolio-chat-launch-hint {
-    color: var(--chat-muted);
-    font-size: 0.74rem;
+    line-height: 1.15;
 }
 
 .portfolio-chat-chevron {
@@ -319,16 +309,22 @@
     border-block-start: 1px solid var(--chat-line);
 }
 
-.portfolio-chat-cv-actions {
+[data-gonzai-section] {
+    scroll-margin-block-start: 5rem;
+}
+
+.portfolio-chat-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.38rem;
     white-space: normal;
 }
 
-.portfolio-chat-cv-actions :is(a, button) {
+.portfolio-chat-actions a {
     display: inline-flex;
     align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     min-block-size: 44px;
     padding: 0.3rem 0.58rem;
     border: 1px solid var(--chat-line);
@@ -337,31 +333,13 @@
     color: var(--chat-accent);
     font-size: 0.875rem;
     font-weight: 600;
-}
-
-.portfolio-chat-cv-actions a {
+    overflow-wrap: anywhere;
     text-decoration: underline;
     text-underline-offset: 0.18em;
 }
 
-.portfolio-chat-cv-actions :is(a, button:not(:disabled)):hover {
+.portfolio-chat-actions a:hover {
     border-color: var(--chat-accent);
-    color: var(--chat-ink);
-}
-
-.portfolio-chat-section-link {
-    display: flex;
-    align-items: center;
-    inline-size: fit-content;
-    min-block-size: 44px;
-    margin-block-start: 0.2rem;
-    color: var(--chat-accent);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-}
-
-.portfolio-chat-section-link:hover {
     color: var(--chat-ink);
 }
 

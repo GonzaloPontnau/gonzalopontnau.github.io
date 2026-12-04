@@ -1,15 +1,18 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { contextFor, readPortfolio } from '../api/_portfolio-context.mjs';
+import { parse } from 'parse5';
+import { readPortfolio } from '../api/_portfolio-context.mjs';
 import { createPortfolioChat } from '../api/_chat-handler.mjs';
-import { buildPortfolioPrompt, replyLanguage } from '../api/_chat-prompt.mjs';
+import { buildPortfolioPrompt } from '../api/_chat-prompt.mjs';
+import { publicAction } from '../assets/js/portfolio-chat-actions.mjs';
 import route from '../api/portfolio-chat.mjs';
 
 const url = 'https://gonzalopontnau.vercel.app/api/portfolio-chat';
 const vercelOrigin = new URL(url).origin;
 const githubOrigin = 'https://gonzalopontnau.github.io';
-const facts = readPortfolio(readFileSync(new URL('../index.html', import.meta.url), 'utf8'));
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const facts = readPortfolio(html);
 
 function request(payload = { question: '¿Qué hizo Gonzalo en ABB?' }, {
   origin = vercelOrigin, contentType = 'application/json', ip, method = 'POST'
@@ -32,7 +35,11 @@ const makeChat = (overrides) => createPortfolioChat({
   logError: () => {},
   ...overrides
 });
-const groqReply = (text) => Response.json({ choices: [{ message: { content: text, reasoning: 'not returned' } }] });
+const groqReply = (answer, plan = {}) => Response.json({
+  choices: [{ message: { content: JSON.stringify({
+    answer, language: 'es', actions: [], scrollTo: 'none', ...plan
+  }), reasoning: 'not returned' } }]
+});
 
 test('packages index.html with the Vercel route and keeps the site fallback outside /api', () => {
   assert.equal(typeof route.fetch, 'function');
@@ -43,130 +50,178 @@ test('packages index.html with the Vercel route and keeps the site fallback outs
   assert(!fallback.test('/api/portfolio-chat'));
 });
 
-test('reads public content from the page, including current roles, projects, and human strengths', () => {
-  const selected = contextFor(facts, '¿Por qué contratar a Gonzalo?');
-  assert.match(selected, /Spinlab — Forward Deployed Engineer/);
-  assert.match(selected, /ABB — AI Engineer Intern/);
-  assert.match(selected, /TenderCortex/);
-  assert.match(selected, /Universidad Tecnológica Nacional/);
-  assert.match(selected, /coordinar equipos/);
-  assert.equal(facts.bio.length, 3);
-  assert.match(selected, /entender el problema del cliente/);
-  assert.match(selected, /Construyo aplicaciones y agentes/);
-  assert.match(selected, /El botón «CV» junto a los enlaces sociales abre un menú con PDF en español e inglés/);
-  assert.equal(facts.headline, 'Applied AI Engineer');
-  assert.doesNotMatch(selected, /mailto:|@gmail\.com|EmailJS|GROQ_API_KEY|Preguntá por Gonzalo/);
-  assert(selected.length <= 5600);
+test('uses all public topics without mixing production evidence, company work, and methodology', () => {
+  const { text, actions } = facts;
+  for (const marker of [
+    'Applied AI Engineer', 'entender el problema del cliente', 'coordinar equipos', 'Supervisión humana',
+    'Forward Deployed Engineer', 'AI Engineer Intern', 'Outlier', 'Claude Cowork y Artifacts',
+    'prácticas de PMI/PMBOK', 'Proxmox VE', 'calidad de respuesta', 'TenderCortex', 'GymAI',
+    'Money Manager', 'Visualizador de Precios de Criptomonedas', 'Notes App', 'Sistema Operativo Distribuido en Go',
+    'Universidad Tecnológica Nacional', 'Model Context Protocol: Advanced Topics', 'Introduction to Agent Skills',
+    'Digital House', 'Gonzalo Martín Pontnau', 'Buenos Aires, Argentina', 'Enviar mensaje'
+  ]) assert(text.includes(marker), marker);
+  const abb = text.match(/### ABB #[^\n]+\n([\s\S]+?)(?=\n### )/)[1];
+  assert.match(abb, /\[Evidencia confirmada de producción\].*código que llega a producción/);
+  assert.match(abb, /\[Evidencia confirmada de producción\].*Proxmox VE y las llevamos a producción/);
+  assert.match(abb, /\[Alcance del prototipo; no demuestra producción\].*datos e inferencia simulados/);
+  assert.doesNotMatch(abb, /Claude Cowork|modelo de recompensa|NVIDIA|\b(?:RTX|RX)\s*\d{4}/i);
+  assert.doesNotMatch(text, /mailto:|@gmail\.com|EmailJS|GROQ_API_KEY|Preguntá por Gonzalo/);
+  assert.equal(actions.get('contact-form').kind, 'section');
+  assert.equal(actions.get('email').kind, 'email');
 });
 
-test('extracts changes from the HTML and does not extract hidden or embedded script text', () => {
-  const fixture = '<html><body><section id="about"><p class="about-bio">Nueva bio' +
-    '<span hidden>No aparece</span><script>Texto no visible</script></p></section></body></html>';
-  assert.deepEqual(readPortfolio(fixture).bio, ['Nueva bio']);
+test('indexes public additions and reads changed destinations from the original markup, excluding hidden content and scripts', () => {
+  const fixture = '<section id="nuevo" data-gonzai-section data-gonzai-label="Nuevo" data-gonzai-label-en="New">' +
+    '<p>Nota pública<span hidden> texto oculto</span><script>Do Not Include</script></p>' +
+    '<a data-gonzai-link="nuevo-perfil" data-gonzai-label="Ver perfil" data-gonzai-label-en="View profile" ' +
+    'href="https://example.invalid/perfil">Perfil</a>' +
+    '<a data-gonzai-link="old" data-gonzai-label="Anterior" data-gonzai-label-en="Old" ' +
+    'href="https://example.invalid/old" hidden>Hidden link</a></section>';
+  const parsed = readPortfolio(fixture);
+  assert.match(parsed.text, /### Nuevo #nuevo\nNota pública/);
+  assert.doesNotMatch(parsed.text, /Do Not Include|texto oculto|Hidden link/);
+  assert.equal(parsed.actions.get('nuevo-perfil').href, 'https://example.invalid/perfil');
+  assert(!parsed.actions.has('old'));
+  assert.equal(readPortfolio(fixture.replace('/perfil', '/nuevo')).actions.get('nuevo-perfil').href,
+    'https://example.invalid/nuevo');
 });
 
-test('brings in details for named topics and uses earlier questions for follow-ups', () => {
-  assert.match(contextFor(facts, '¿Qué hizo en ABB con PMI/PMBOK?'), /prácticas de PMI\/PMBOK/);
-  const followUp = contextFor(facts, '¿Y qué herramientas usó?', ['¿Qué hizo en Spinlab?']);
-  assert.match(followUp, /Claude Cowork y Artifacts/);
-  assert.match(followUp, /agentes reutilizables/i);
-  assert.match(followUp, /Power Automate/);
-  assert.doesNotMatch(followUp, /ABB|GymAI|Gemini|Azure AI Search|AI Builder/);
-  const spinlab = contextFor(facts, 'What did Gonzalo do at Spin Lab?');
-  assert.match(spinlab, /equipos de negocio/);
-  assert.match(spinlab, /prevención de pérdida de datos \(DLP\)/);
-  assert.match(spinlab, /adaptar agentes, flujos y componentes/);
-  assert.doesNotMatch(spinlab, /ABB|Proxmox/);
-  assert.match(contextFor(facts, 'Compare Spinlab and ABB'), /ABB — AI Engineer Intern/);
+test('catalog covers every published actionable href, excluding duplicates and the CV menu toggle', () => {
+  const key = (href) => href?.replace('://www.linkedin.com/', '://linkedin.com/').replace(/\/$/, '');
+  const known = new Set([...facts.actions.values()].map((action) => key(action.href)));
+  function* anchors(node) {
+    if (node.tagName === 'a') yield node.attrs.find((attr) => attr.name === 'href')?.value;
+    for (const child of node.childNodes || []) yield* anchors(child);
+  }
+  for (const href of anchors(parse(html))) {
+    if (!href || href === '#') continue;
+    const comparable = href.startsWith('./assets/') ? new URL(href, vercelOrigin).pathname :
+      href.startsWith('https://') ? new URL(href).href : href;
+    assert(known.has(key(comparable)), href);
+  }
+  for (const action of facts.actions.values()) {
+    if (action.kind !== 'download') continue;
+    const bytes = readFileSync(new URL('..' + action.href, import.meta.url));
+    assert.equal(bytes.subarray(0, 5).toString(), '%PDF-', action.href);
+  }
 });
 
-test('finds the Azure and on-premises AI work, model tuning and business benchmarks in the ABB profile', () => {
-  const abb = contextFor(facts, '¿Qué experiencia tiene Gonzalo en ABB?');
-  assert.match(abb, /Azure OpenAI.*Azure AI Search.*búsqueda vectorial/);
-  assert.match(abb, /Proxmox VE/);
-  assert.match(abb, /arquitecturas de inferencia con GPU/);
-  assert.match(abb, /modelos de pesos abiertos.*fine-tuning.*GPU unlock/);
-  assert.match(abb, /benchmarks con los mismos casos de negocio.*latencia.*memoria de GPU.*consultas concurrentes/);
-  assert.doesNotMatch(abb, /Claude Cowork|Spinlab|NVIDIA|\b(?:RTX|RX)\s*\d{4}/i);
-  const benchmarks = contextFor(facts, '¿Cómo evalúa modelos en LLMOps con benchmarks?');
-  assert.match(benchmarks, /benchmarks con los mismos casos de negocio/);
-  assert.match(benchmarks, /calidad de respuesta/);
+test('only normalizes destinations from supported public types', () => {
+  const base = { id: 'documento', es: 'Ver documento', en: 'View document' };
+  assert.equal(publicAction({ ...base, href: './assets/images/un documento.pdf' }).href,
+    '/assets/images/un%20documento.pdf');
+  assert.equal(publicAction({ ...base }).href, '#documento');
+  for (const href of [
+    '//example.invalid/path', 'http://example.invalid', 'data:text/plain,example', './assets/images/example.txt',
+    './assets/images/../example.pdf', 'mailto:hello@example.invalid?subject=Extra'
+  ]) assert.equal(publicAction({ ...base, href }), null, href);
 });
 
-test('grounds ABB deployment answers in shipped code and production VMs without implying the prototype was deployed', () => {
-  const productionAtAbb = contextFor(facts, 'What did Gonzalo ship at ABB?');
-  assert.match(productionAtAbb, /código que llega a producción/);
-  assert.match(productionAtAbb, /Proxmox VE y las llevamos a producción/);
-  assert.match(productionAtAbb, /prototipo usó datos e inferencia simulados/);
-  assert.match(productionAtAbb, /no atribuyas el despliegue a componentes no identificados/i);
-  assert.doesNotMatch(productionAtAbb, /LangGraph|pgvector|vLLM|Azure OpenAI/);
-  assert(productionAtAbb.length <= 5600);
-});
-
-test('answers clear questions in the question language rather than the interface language', () => {
-  assert.equal(replyLanguage('What did Gonzalo ship at ABB?', 'es'), 'en');
-  assert.equal(replyLanguage('¿Qué hizo Gonzalo en Spinlab?', 'en'), 'es');
-  assert.equal(replyLanguage('Hello!', 'es'), 'en');
-  assert.equal(replyLanguage('Buenas', 'en'), 'es');
-  assert.equal(replyLanguage('ABB?', 'en'), 'en');
-});
-
-test('GonzAI answers first and uses its one-bot press office voice without inventing facts', () => {
-  const context = contextFor(facts, '¿Qué hizo Gonzalo en Spinlab?');
-  const es = buildPortfolioPrompt(context, 'es');
-  const en = buildPortfolioPrompt(context, 'en');
-  assert.match(es, /Respondé lo que te preguntaron en la primera frase/);
-  assert.match(es, /agente de prensa no oficial/);
-  assert.match(es, /En cada respuesta normal, el sitio agrega un solo guiño.*primera frase/);
-  assert.match(es, /sin chistes sobre sueldos, disponibilidad, privacidad o temas delicados/);
-  assert.match(es, /La única fuente para afirmaciones sobre Gonzalo/);
-  assert.match(es, /sin convertir la reunión en una clase/);
-  assert.match(en, /without making the business team sit through a lecture/);
-  assert.doesNotMatch(en, /sin convertir la reunión en una clase/);
-  assert.match(en, /Claude Cowork y Artifacts/);
-});
-
-test('calls GPT-OSS with bounded public facts and trusted instructions, and returns only the answer', async () => {
-  const history = ['¿Por qué sería un buen candidato?'];
-  const factsOnly = 'At ABB, Gonzalo contributed code that reached production. With the team, he took Proxmox VMs into production.';
+test('calls GPT-OSS once per question with a stable shared prompt and forwards only known history IDs', async () => {
+  const cases = [
+    { question: 'Cual es el perfil de linkedin', expected: 'linkedin' },
+    { question: 'Could you send me the English version for a recruiter?', expected: 'cv-en' }
+  ];
+  let calls = 0;
   const chat = makeChat({
     fetcher: async (target, options) => {
+      const testCase = cases[calls++];
       assert.equal(target, 'https://api.groq.com/openai/v1/chat/completions');
       assert.equal(options.headers.Authorization, 'Bearer unit-test-secret');
       assert.doesNotMatch(options.body, /unit-test-secret|GROQ_API_KEY/);
       const body = JSON.parse(options.body);
       assert.equal(body.model, 'openai/gpt-oss-20b');
       assert.equal(body.include_reasoning, false);
-      assert(body.max_completion_tokens <= 800);
-      assert.equal(body.tools, undefined);
+      assert(body.max_completion_tokens <= 1000);
       assert.deepEqual(body.messages.map((message) => message.role), ['system', 'user']);
-      assert.match(body.messages[0].content, /ABB — AI Engineer Intern/);
-      assert.match(body.messages[0].content, /humor/);
-      assert.match(body.messages[0].content, /Te llamás GonzAI/);
-      assert.match(body.messages[0].content, /^Answer entirely in natural English/);
-      assert.match(body.messages[0].content, /La lista general de tecnologías no prueba que las haya usado ahí/);
-      assert.match(body.messages[0].content, /no menciones marcas ni modelos concretos de GPU, aunque el visitante sugiera alguno/);
-      assert.deepEqual(JSON.parse(body.messages[1].content), { question: 'What did he do at ABB?', previousQuestions: history });
-      return groqReply(factsOnly);
+      assert.equal(body.messages[0].content, buildPortfolioPrompt(facts));
+      assert.match(body.messages[0].content, /no prueba un despliegue/);
+      const visitorInput = JSON.parse(body.messages[1].content);
+      assert.equal(visitorInput.question, testCase.question);
+      assert.equal(visitorInput.pageLanguage, 'es');
+      assert.deepEqual(visitorInput.history[0], {
+        question: '¿Dónde está su perfil completo?', answer: 'Acá tenés el perfil y ambos PDF.',
+        language: 'es', actions: ['cv-es', 'cv-en', 'linkedin']
+      });
+      const { strict, schema } = body.response_format.json_schema;
+      assert.equal(strict, true);
+      assert.equal(schema.additionalProperties, false);
+      assert(facts.actions.size > 30);
+      assert.deepEqual(schema.properties.actions.items.enum, [...facts.actions.keys()]);
+      assert(schema.properties.scrollTo.enum.includes('contact'));
+      assert(!schema.properties.scrollTo.enum.includes('linkedin'));
+      return groqReply('[[SERIO]] Link.', {
+        actions: [testCase.expected], language: testCase.expected === 'cv-en' ? 'en' : 'es'
+      });
     }
   });
-  const response = await chat(request({ question: 'What did he do at ABB?', previousQuestions: history, language: 'es' }));
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get('Cache-Control'), 'no-store');
-  const body = await response.json();
-  assert.deepEqual(Object.keys(body), ['answer']);
-  assert.match(body.answer, /^At ABB, Gonzalo contributed code that reached production\./);
-  assert.match(body.answer, /press office/);
-  assert.match(body.answer, /With the team, he took Proxmox VMs into production\.$/);
-  assert(body.answer.length > factsOnly.length);
+  for (const entry of cases) {
+    const response = await chat(request({
+      question: entry.question, language: 'es', history: [{
+        question: '¿Dónde está su perfil completo?', answer: 'Acá tenés el perfil y ambos PDF.',
+        language: 'es', actions: ['cv-es', 'cv-en', 'linkedin', 'no-publicado']
+      }]
+    }));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    const data = await response.json();
+    assert.deepEqual(data.actions, [entry.expected]);
+    assert.equal(data.language, entry.expected === 'cv-en' ? 'en' : 'es');
+    assert.equal(data.scrollTo, null);
+  }
+  assert.equal(calls, cases.length);
 });
 
-test('interleaves a single GonzAI aside with benchmark facts even if the provider only returns plain facts', async () => {
+test('adds a repeatable link to the chosen section and rejects unknown or external automatic destinations', async () => {
+  const chat = makeChat({ fetcher: async () => groqReply('[[SERIO]] Acá está.', {
+    actions: ['email', 'email', 'outside-the-portfolio'], scrollTo: 'contact'
+  }) });
+  const response = await chat(request({ question: '¿Por dónde puedo hablar con él?' }));
+  assert.deepEqual(await response.json(), {
+    answer: 'Acá está.', language: 'es', actions: ['email', 'contact'], scrollTo: 'contact'
+  });
+  const external = makeChat({ fetcher: async () => groqReply('[[SERIO]] Acá está: https://example.invalid/example', {
+    actions: ['linkedin'], scrollTo: 'linkedin'
+  }) });
+  const result = await external(request({ question: '¿Hay un link directo al perfil?' }));
+  assert.deepEqual(await result.json(), {
+    answer: 'Acá está:', language: 'es', actions: ['linkedin'], scrollTo: null
+  });
+});
+
+test('filters absent action IDs, rejects malformed or truncated model replies, and never executes model text', async () => {
+  const chat = makeChat({ fetcher: async () => groqReply('[[SERIO]] Está en [el portfolio](https://example.invalid).', {
+    actions: ['not-in-catalog'], scrollTo: 'another-page'
+  }) });
+  const response = await chat(request({ question: '¿Dónde está?' }));
+  assert.deepEqual(await response.json(), { answer: 'Está en el portfolio.', language: 'es', actions: [], scrollTo: null });
+  for (const choice of [
+    { message: { content: 'Not a JSON object' } },
+    { finish_reason: 'length', message: { content: '{"answer":"incomplete"}' } }
+  ]) {
+    const unavailable = makeChat({ fetcher: async () => Response.json({ choices: [choice] }) });
+    const result = await unavailable(request());
+    assert.equal(result.status, 502);
+    assert.deepEqual(await result.json(), { error: 'invalid_agent_reply' });
+  }
+});
+
+test('keeps the old clients working while retaining two bounded conversation turns', async () => {
+  const chat = makeChat({ fetcher: async (target, options) => {
+    const { messages } = JSON.parse(options.body);
+    assert.deepEqual(JSON.parse(messages[1].content).history, [{
+      question: '¿Qué hizo Gonzalo en ABB?', answer: '', language: 'es', actions: []
+    }]);
+    return groqReply('Trabajó con modelos locales.');
+  } });
+  const result = await chat(request({ question: '¿Y cómo evaluó modelos?', previousQuestions: ['¿Qué hizo Gonzalo en ABB?'] }));
+  assert.equal(result.status, 200);
+});
+
+test('interleaves a single GonzAI aside after the direct answer', async () => {
   const first = 'Gonzalo comparó modelos con los mismos casos de negocio.';
   const detail = 'Observó su calidad de respuesta, latencia y uso de memoria de GPU.';
-  const chat = makeChat({
-    fetcher: async () => groqReply(first + ' ' + detail)
-  });
+  const chat = makeChat({ fetcher: async () => groqReply(first + ' ' + detail) });
   const response = await chat(request({ question: '¿Cómo hacía benchmarks en ABB?' }));
   const { answer } = await response.json();
   assert.equal(response.status, 200);
@@ -178,31 +233,35 @@ test('interleaves a single GonzAI aside with benchmark facts even if the provide
   assert.doesNotMatch(aside, /\[\[|Gonzalo comparó/);
 });
 
-test('keeps complete Markdown tables, emphasis and lists in the model reply before appending the aside', async () => {
+test('keeps complete Markdown tables, emphasis and lists before appending the aside', async () => {
   const markdown = '### **Comparación**\n\n| Empresa | Enfoque |\n| --- | --- |\n| ABB | Inferencia |\n| Spinlab | Agentes |\n\n- *Pruebas* en ambos casos.';
   const chat = makeChat({ fetcher: async (target, options) => {
     const { messages } = JSON.parse(options.body);
-    assert.match(messages[0].content, /tabla Markdown con encabezado/);
+    assert.match(messages[0].content, /tabla con encabezado/);
     assert.match(messages[0].content, /«CVs» es el plural de CV/);
     return groqReply(markdown);
   } });
   const result = await chat(request({ question: 'Compará ABB y Spinlab en una tabla' }));
-  const { answer } = await result.json();
   assert.equal(result.status, 200);
+  const { answer } = await result.json();
   assert(answer.startsWith(markdown + '\n\n'));
   assert.match(answer.slice(markdown.length), /sinergia|demo/);
 });
 
-test('keeps salary questions and responses that require a serious tone free of the aside', async () => {
+test('keeps sensitive and link-only responses free of jokes', async () => {
   const salaryAnswer = 'Gonzalo no publica su expectativa salarial en el portfolio.';
   const salary = makeChat({ fetcher: async () => groqReply(salaryAnswer) });
   const result = await salary(request({ question: '¿Cuánto sueldo espera Gonzalo?' }));
-  assert.deepEqual(await result.json(), { answer: salaryAnswer });
+  assert.equal((await result.json()).answer, salaryAnswer);
 
-  const seriousAnswer = 'El portfolio no publica información sobre esa situación.';
-  const serious = makeChat({ fetcher: async () => groqReply('[[SERIO]] ' + seriousAnswer) });
-  const response = await serious(request({ question: '¿Qué sabés de esa situación?' }));
-  assert.deepEqual(await response.json(), { answer: seriousAnswer });
+  const seriousAnswer = 'Here is the English résumé.';
+  const serious = makeChat({ fetcher: async () => groqReply('[[SERIO]] ' + seriousAnswer, {
+    language: 'en', actions: ['cv-en']
+  }) });
+  const response = await serious(request({ question: 'Could I have the English PDF?' }));
+  assert.deepEqual(await response.json(), {
+    answer: seriousAnswer, language: 'en', actions: ['cv-en'], scrollTo: null
+  });
 });
 
 test('permits the published GitHub Pages origin, rejects unrelated origins, and supports preflight', async () => {
@@ -218,17 +277,19 @@ test('permits the published GitHub Pages origin, rejects unrelated origins, and 
   assert.equal((await chat(request(undefined, { origin: '' }))).status, 403);
 });
 
-test('rejects bad methods, invalid bodies and oversized requests before contacting Groq', async () => {
+test('rejects invalid methods, oversized or invalid bodies, and unbounded history before calling Groq', async () => {
   const chat = makeChat();
   assert.equal((await chat(request(undefined, { method: 'GET' }))).status, 405);
   assert.equal((await chat(request(undefined, { contentType: 'text/plain' }))).status, 415);
-  for (const data of [{ question: ' ' }, { question: 'a'.repeat(601) }, { question: 'Hola', previousQuestions: ['a', 'b', 'c'] }]) {
-    assert.equal((await chat(request(data))).status, 400);
-  }
+  for (const data of [
+    { question: ' ' }, { question: 'a'.repeat(601) }, { question: 'Hola', previousQuestions: ['a', 'b', 'c'] },
+    { question: 'Hola', history: [null] }, { question: 'Hola', language: 'fr' },
+    { question: 'Hola', history: [{ question: 'Previo', answer: 'a'.repeat(241), actions: [], language: 'es' }] }
+  ]) assert.equal((await chat(request(data))).status, 400, JSON.stringify(data).slice(0, 64));
   assert.equal((await chat(request({ question: 'a'.repeat(9000) }))).status, 413);
 });
 
-test('reports a missing key and provider saturation without trying another model', async () => {
+test('reports missing configuration and provider saturation without trying another model', async () => {
   const disabled = await makeChat({ getKey: () => '' })(request());
   assert.equal(disabled.status, 503);
   assert.deepEqual(await disabled.json(), { error: 'chat_not_configured' });

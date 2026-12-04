@@ -1,14 +1,16 @@
 import { isIP } from 'node:net';
-import { contextFor, loadPortfolio } from './_portfolio-context.mjs';
-import { buildPortfolioPrompt, replyLanguage } from './_chat-prompt.mjs';
+import { loadPortfolio } from './_portfolio-context.mjs';
+import { buildPortfolioPrompt, portfolioAnswerSchema } from './_chat-prompt.mjs';
 import { renderPortfolioReply } from './_chat-voice.mjs';
+import {
+  HISTORY_ACTION_LIMIT, HISTORY_SNIPPET_LIMIT, HISTORY_TURNS, resolvePortfolioActions
+} from '../assets/js/portfolio-chat-actions.mjs';
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = 'openai/gpt-oss-20b';
 const GITHUB_PAGES = 'https://gonzalopontnau.github.io';
 const BODY_LIMIT = 8192;
 const QUESTION_LIMIT = 600;
-const HISTORY_LIMIT = 2;
 const WINDOW_MS = 60_000;
 
 class BodyTooLarge extends Error {}
@@ -41,14 +43,39 @@ async function readPayload(request) {
 function validate(body) {
   const text = (value) => typeof value === 'string' && value.trim() && value.length <= QUESTION_LIMIT;
   if (!body || typeof body !== 'object' || Array.isArray(body) || !text(body.question)) return null;
-  const { previousQuestions = [], language = 'es' } = body;
-  if (!['en', 'es'].includes(language) || !Array.isArray(previousQuestions) ||
-      previousQuestions.length > HISTORY_LIMIT || !previousQuestions.every(text)) return null;
+  const { language = 'es' } = body;
+  if (!['en', 'es'].includes(language)) return null;
+  let history = body.history;
+  if (history === undefined) {
+    // Older site versions may send only previous questions (GitHub Pages deploys separately).
+    const { previousQuestions = [] } = body;
+    if (!Array.isArray(previousQuestions) || previousQuestions.length > HISTORY_TURNS || !previousQuestions.every(text)) return null;
+    history = previousQuestions.map((question) => ({ question, answer: '', actions: [], language }));
+  }
+  if (!Array.isArray(history) || history.length > HISTORY_TURNS || !history.every((turn) =>
+    text(turn?.question) && typeof turn.answer === 'string' && turn.answer.length <= HISTORY_SNIPPET_LIMIT &&
+    ['en', 'es'].includes(turn.language) && Array.isArray(turn.actions) && turn.actions.length <= HISTORY_ACTION_LIMIT &&
+    turn.actions.every((id) => typeof id === 'string' && id.length <= 48)
+  )) return null;
   return {
     question: body.question.trim(),
-    previousQuestions: previousQuestions.map((item) => item.trim()),
+    history: history.map((turn) => ({
+      question: turn.question.trim(), answer: turn.answer.trim(), actions: turn.actions, language: turn.language
+    })),
     language
   };
+}
+
+function readPlan(message) {
+  if (typeof message !== 'string' || !message.trim()) return null;
+  try {
+    const plan = JSON.parse(message);
+    return typeof plan?.answer === 'string' && plan.answer.trim() &&
+      ['es', 'en'].includes(plan.language) && Array.isArray(plan.actions) && typeof plan.scrollTo === 'string'
+      ? plan : null;
+  } catch {
+    return null;
+  }
 }
 
 function makeLimiter(now) {
@@ -128,14 +155,14 @@ export function createPortfolioChat({
       return fail(429, 'rate_limited');
     }
 
-    const { question, previousQuestions, language } = input;
-    const responseLanguage = replyLanguage(question, language);
+    const { question, history, language } = input;
+    let portfolio;
     let systemMessage;
+    let responseFormat;
     try {
-      systemMessage = buildPortfolioPrompt(
-        contextFor(getPortfolio(), question, previousQuestions),
-        responseLanguage
-      );
+      portfolio = getPortfolio();
+      systemMessage = buildPortfolioPrompt(portfolio);
+      responseFormat = portfolioAnswerSchema(portfolio.actions);
     } catch {
       logError('portfolio-chat: context unavailable');
       return fail(503, 'context_unavailable');
@@ -143,6 +170,13 @@ export function createPortfolioChat({
 
     const timeout = AbortSignal.timeout(10_000);
     try {
+      const userMessage = {
+        question,
+        pageLanguage: language,
+        history: history.map((turn) => ({
+          ...turn, actions: resolvePortfolioActions(turn, portfolio.actions).actions
+        }))
+      };
       const upstream = await fetcher(GROQ_ENDPOINT, {
         method: 'POST',
         redirect: 'error',
@@ -152,12 +186,13 @@ export function createPortfolioChat({
           model: MODEL,
           messages: [
             { role: 'system', content: systemMessage },
-            { role: 'user', content: JSON.stringify({ question, previousQuestions }) }
+            { role: 'user', content: JSON.stringify(userMessage) }
           ],
+          response_format: responseFormat,
           reasoning_effort: 'low',
           include_reasoning: false,
-          max_completion_tokens: 720,
-          temperature: 0.5,
+          max_completion_tokens: 900,
+          temperature: 0.25,
           stream: false
         })
       });
@@ -172,10 +207,12 @@ export function createPortfolioChat({
         return [401, 403].includes(upstream.status) ? fail(503, 'chat_unavailable') : fail(502, 'provider_unavailable');
       }
       const data = await upstream.json();
-      const message = data.choices?.[0]?.message?.content;
-      if (typeof message !== 'string' || !message.trim()) return fail(502, 'empty_reply');
-      const answer = renderPortfolioReply(message, question, responseLanguage);
-      return answer ? json(200, { answer }) : fail(502, 'empty_reply');
+      const choice = data.choices?.[0];
+      const plan = choice?.finish_reason === 'length' ? null : readPlan(choice?.message?.content);
+      if (!plan) return fail(502, 'invalid_agent_reply');
+      const answer = renderPortfolioReply(plan.answer, question, plan.language);
+      return answer ? json(200, { answer, language: plan.language, ...resolvePortfolioActions(plan, portfolio.actions) })
+        : fail(502, 'empty_reply');
     } catch {
       logError(timeout.aborted ? 'portfolio-chat: provider timeout' : 'portfolio-chat: provider response failed');
       return timeout.aborted ? fail(504, 'provider_timeout') : fail(502, 'provider_unavailable');

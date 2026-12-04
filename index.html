@@ -92,10 +92,7 @@
       aria-label="Abrir GonzAI, asistente del portfolio" aria-expanded="false" aria-controls="portfolio-chat-panel"
       aria-haspopup="dialog" hidden>
       <img class="portfolio-chat-mark" src="./assets/images/gonzai-nexo.png" width="34" height="34" alt="" />
-      <span class="portfolio-chat-launch-copy">
-        <span class="portfolio-chat-brand">GonzAI</span>
-        <span class="portfolio-chat-launch-hint">Preguntá o pedí un CV</span>
-      </span>
+      <span class="portfolio-chat-brand">GonzAI</span>
       <svg class="portfolio-chat-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none"
         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m4 10 4-4 4 4" />
@@ -156,7 +153,7 @@
   <!-- Github, lkd, cv logos en barra lateral -->
   <div class="social-nav">
     <div class="social-links">
-      <a href="https://github.com/GonzaloPontnau" target="_blank" rel="noopener noreferrer" class="social-icon">
+      <a href="https://github.com/GonzaloPontnau" data-gonzai-link="github" data-gonzai-label="Ver perfil en GitHub" data-gonzai-label-en="View GitHub profile" target="_blank" rel="noopener noreferrer" class="social-icon">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0  0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path
@@ -180,8 +177,8 @@
       </a>
       <!-- Menú desplegable para CV -->
       <div id="cv-options-menu" class="cv-options-menu" role="menu">
-        <a href="./assets/images/CV-2026 (ES).pdf" target="_blank" rel="noopener noreferrer" data-cv-language="es" role="menuitem">Español</a>
-        <a href="./assets/images/CV-2026 (EN).pdf" target="_blank" rel="noopener noreferrer" data-cv-language="en" role="menuitem">English</a>
+        <a href="./assets/images/CV-2026 (ES).pdf" data-gonzai-link="cv-es" data-gonzai-label="Descargar CV en español (PDF)" data-gonzai-label-en="Download Spanish résumé (PDF)" target="_blank" rel="noopener noreferrer" data-cv-language="es" role="menuitem">Español</a>
+        <a href="./assets/images/CV-2026 (EN).pdf" data-gonzai-link="cv-en" data-gonzai-label="Descargar CV en inglés (PDF)" data-gonzai-label-en="Download English résumé (PDF)" target="_blank" rel="noopener noreferrer" data-cv-language="en" role="menuitem">English</a>
       </div>
       <div class="social-line"></div>
     </div>
@@ -238,7 +235,7 @@
 
   <!-- Contenedor principal con margen fijo -->
   <div class="main-container">
-    <div class="hero">
+    <div class="hero" id="portfolio-top" data-gonzai-section data-gonzai-label="Inicio del portfolio" data-gonzai-label-en="Portfolio home">
       <div class="greeting">Hola 👋🏼, soy</div>
       <h1 class="name-animation">
         <span class="first-name">Gonzalo</span><br />
@@ -255,7 +252,7 @@
     </div>
 
     <!-- Nueva sección Sobre mí -->
-    <section id="about" class="about-section">
+    <section id="about" data-gonzai-section data-gonzai-label="Sobre mí" data-gonzai-label-en="About Gonzalo" class="about-section">
       <div class="section-container">
         <h2 class="section-title fade-in" data-en="About Me">Sobre Mí</h2>
         <div class="about-content">
@@ -327,12 +324,12 @@
     </section>
 
     <!-- Nueva sección de Experiencia -->
-    <section id="experience" class="experience-section">
+    <section id="experience" data-gonzai-section data-gonzai-label="Experiencia laboral" data-gonzai-label-en="Work experience" class="experience-section">
       <div class="section-container">
         <h2 class="section-title fade-in" data-es="Experiencia Laboral" data-en="Work Experience">Experiencia Laboral</h2>
 
         <!-- Experiencia 1: Spinlab -->
-        <div class="experience-showcase fade-in" id="spinlab-engineer">
+        <div class="experience-showcase fade-in" id="spinlab-engineer" data-gonzai-section data-gonzai-label="Spinlab" data-gonzai-label-en="Spinlab">
           <div class="decorative-circle top-left"></div>
           <div class="decorative-circle bottom-right"></div>
 
@@ -403,7 +400,7 @@
         </div>
 
         <!-- Experiencia 2: ABB -->
-        <div class="experience-showcase fade-in" id="abb-trainee" style="margin-top: 3rem;">
+        <div class="experience-showcase fade-in" id="abb-trainee" data-gonzai-section data-gonzai-label="ABB" data-gonzai-label-en="ABB" style="margin-top: 3rem;">
           <div class="decorative-circle top-left"></div>
           <div class="decorative-circle bottom-right"></div>
 
@@ -486,7 +483,7 @@
         </div>
 
         <!-- Experiencia 3: Outlier -->
-        <div class="experience-showcase fade-in" id="ai-quality-analyst" style="margin-top: 3rem;">
+        <div class="experience-showcase fade-in" id="ai-quality-analyst" data-gonzai-section data-gonzai-label="Outlier" data-gonzai-label-en="Outlier" style="margin-top: 3rem;">
           <div class="decorative-circle top-left"></div>
           <div class="decorative-circle bottom-right"></div>
 
@@ -567,12 +564,12 @@
     </section>
 
     <!-- Nueva sección de proyectos -->
-    <section id="projects" class="projects-section">
+    <section id="projects" data-gonzai-section data-gonzai-label="Proyectos" data-gonzai-label-en="Projects" class="projects-section">
       <div class="section-container">
         <h2 class="section-title fade-in">Mis Proyectos</h2>
         <div class="projects-grid">
           <!-- Proyecto 1: TenderCortex (Featured) -->
-          <div id="tender-cortex" class="project-card featured-project fade-in">
+          <div id="tender-cortex" data-gonzai-section data-gonzai-label="TenderCortex" data-gonzai-label-en="TenderCortex" class="project-card featured-project fade-in">
             <div class="project-image">
               <video src="./assets/images/demoTenderCortex.mp4" autoplay loop muted playsinline
                 title="TenderCortex - Multi-Agent RFP System Demo"></video>
@@ -596,7 +593,7 @@
                 <span class="tech-tag">Multi-Agent</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/GonzaloPontnau/TenderCortex" target="_blank" class="project-link">
+                <a href="https://github.com/GonzaloPontnau/TenderCortex" data-gonzai-link="tender-cortex-repo" data-gonzai-label="Código de TenderCortex" data-gonzai-label-en="Source code for TenderCortex" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -604,7 +601,7 @@
                     </path>
                   </svg>
                 </a>
-                <a href="https://multi-agent-rfp-orchestrator.vercel.app" target="_blank" class="project-link">
+                <a href="https://multi-agent-rfp-orchestrator.vercel.app" data-gonzai-link="tender-cortex-demo" data-gonzai-label="Abrir demo de TenderCortex" data-gonzai-label-en="Open demo for TenderCortex" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -619,7 +616,7 @@
           </div>
 
           <!-- Proyecto 2: GymAI (Featured) -->
-          <div id="gym-ai" class="project-card featured-project fade-in">
+          <div id="gym-ai" data-gonzai-section data-gonzai-label="GymAI" data-gonzai-label-en="GymAI" class="project-card featured-project fade-in">
             <div class="project-image">
               <video src="./assets/images/demoGymAI.mp4" autoplay loop muted playsinline
                 title="GymAI - Demo"></video>
@@ -642,7 +639,7 @@
                 <span class="tech-tag">HTMX</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/GonzaloPontnau/gym-AI" target="_blank" class="project-link">
+                <a href="https://github.com/GonzaloPontnau/gym-AI" data-gonzai-link="gym-ai-repo" data-gonzai-label="Código de GymAI" data-gonzai-label-en="Source code for GymAI" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -650,7 +647,7 @@
                     </path>
                   </svg>
                 </a>
-                <a href="https://gym-ai-pontnau.onrender.com/" target="_blank" class="project-link">
+                <a href="https://gym-ai-pontnau.onrender.com/" data-gonzai-link="gym-ai-demo" data-gonzai-label="Abrir demo de GymAI" data-gonzai-label-en="Open demo for GymAI" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -665,7 +662,7 @@
           </div>
 
           <!-- Proyecto 3: Money Manager -->
-          <div id="money-manager" class="project-card fade-in">
+          <div id="money-manager" data-gonzai-section data-gonzai-label="Money Manager" data-gonzai-label-en="Money Manager" class="project-card fade-in">
             <div class="project-image">
               <img src="./assets/images/demo-money-manager.gif" alt="Money Manager Dashboard" loading="lazy"
                 decoding="async" />
@@ -685,7 +682,7 @@
                 <span class="tech-tag">HTTP</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/GonzaloPontnau/money-manager-python" target="_blank" class="project-link">
+                <a href="https://github.com/GonzaloPontnau/money-manager-python" data-gonzai-link="money-manager-repo" data-gonzai-label="Código de Money Manager" data-gonzai-label-en="Source code for Money Manager" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -693,7 +690,7 @@
                     </path>
                   </svg>
                 </a>
-                <a href="https://money-manager-nine-umber.vercel.app/" target="_blank" class="project-link">
+                <a href="https://money-manager-nine-umber.vercel.app/" data-gonzai-link="money-manager-demo" data-gonzai-label="Abrir demo de Money Manager" data-gonzai-label-en="Open demo for Money Manager" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -708,7 +705,7 @@
           </div>
 
           <!-- Proyecto 4: Crypto Visualizer -->
-          <div class="project-card fade-in delay-1">
+          <div class="project-card fade-in delay-1" id="crypto-visualizer" data-gonzai-section data-gonzai-label="Visualizador de criptomonedas" data-gonzai-label-en="Crypto price visualizer">
             <div class="project-image">
               <video src="./assets/images/demo-cryptoAPI-python.mp4" autoplay loop muted playsinline
                 title="Visualizador de Criptomonedas"></video>
@@ -730,7 +727,7 @@
                 <span class="tech-tag">HTML/CSS</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/GonzaloPontnau/crypto-price-pyhon" target="_blank" class="project-link">
+                <a href="https://github.com/GonzaloPontnau/crypto-price-pyhon" data-gonzai-link="crypto-visualizer-repo" data-gonzai-label="Código de el visualizador de criptomonedas" data-gonzai-label-en="Source code for the crypto price visualizer" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -738,7 +735,7 @@
                     </path>
                   </svg>
                 </a>
-                <a href="https://crypto-price-visualizer-one.vercel.app/" target="_blank" class="project-link">
+                <a href="https://crypto-price-visualizer-one.vercel.app/" data-gonzai-link="crypto-visualizer-demo" data-gonzai-label="Abrir demo de el visualizador de criptomonedas" data-gonzai-label-en="Open demo for the crypto price visualizer" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -753,7 +750,7 @@
           </div>
 
           <!-- Proyecto 5: Notes App -->
-          <div class="project-card fade-in delay-1">
+          <div class="project-card fade-in delay-1" id="notes-app" data-gonzai-section data-gonzai-label="Notes App" data-gonzai-label-en="Notes App">
             <div class="project-image">
               <img src="./assets/images/demo-app-notas.gif" alt="Notes App - Sistema de Gestión de Notas" loading="lazy"
                 decoding="async" />
@@ -777,7 +774,7 @@
                 <span class="tech-tag">SQLite/PostgreSQL</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/GonzaloPontnau/notes-app-pontnau" target="_blank" class="project-link">
+                <a href="https://github.com/GonzaloPontnau/notes-app-pontnau" data-gonzai-link="notes-app-repo" data-gonzai-label="Código de Notes App" data-gonzai-label-en="Source code for Notes App" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -785,7 +782,7 @@
                     </path>
                   </svg>
                 </a>
-                <a href="https://notes-app-pontnau.vercel.app/" target="_blank" class="project-link">
+                <a href="https://notes-app-pontnau.vercel.app/" data-gonzai-link="notes-app-demo" data-gonzai-label="Abrir demo de Notes App" data-gonzai-label-en="Open demo for Notes App" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -800,7 +797,7 @@
           </div>
 
           <!-- Proyecto 6: Sistema Operativo Distribuido -->
-          <div class="project-card fade-in delay-2">
+          <div class="project-card fade-in delay-2" id="distributed-os" data-gonzai-section data-gonzai-label="Sistema operativo distribuido en Go" data-gonzai-label-en="Distributed operating system in Go">
             <div class="project-image">
               <img src="./assets/images/SO.gif" alt="Sistema Operativo Distribuido en Go" loading="lazy"
                 decoding="async" />
@@ -825,7 +822,7 @@
                 <span class="tech-tag">Microservicios</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/GonzaloPontnau/SISTEMA-OPERATIVO.go" target="_blank" class="project-link">
+                <a href="https://github.com/GonzaloPontnau/SISTEMA-OPERATIVO.go" data-gonzai-link="distributed-os-repo" data-gonzai-label="Código de el sistema operativo en Go" data-gonzai-label-en="Source code for the Go operating system" target="_blank" class="project-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -841,13 +838,13 @@
     </section>
 
     <!-- Sección de Educación y Certificaciones -->
-    <section id="education" class="education-section">
+    <section id="education" data-gonzai-section data-gonzai-label="Educación y certificaciones" data-gonzai-label-en="Education and certificates" class="education-section">
       <div class="section-container">
         <h2 class="section-title fade-in">Educación y Certificaciones</h2>
 
         <div class="education-cards-vertical">
           <!-- Tarjeta de UTN -->
-          <div id="utn-education" class="education-card slide-in-left">
+          <div id="utn-education" data-gonzai-section data-gonzai-label="Ingeniería en Sistemas (UTN)" data-gonzai-label-en="Systems Engineering (UTN)" class="education-card slide-in-left">
             <div class="education-card-header">
               <div class="education-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
@@ -901,7 +898,7 @@
           </div>
 
           <!-- Educacion -- Curso MCP Advanced Topics -->
-          <div class="education-card slide-in-left delay-1">
+          <div class="education-card slide-in-left delay-1" id="mcp-certificate" data-gonzai-section data-gonzai-label="Model Context Protocol: Advanced Topics" data-gonzai-label-en="Model Context Protocol: Advanced Topics">
             <div class="education-card-header">
               <div class="education-icon mcp-icon">
                 <img src="./assets/images/anthropicLogo.webp" alt="Anthropic" class="company-logo" style="background: white; padding: 6px; object-fit: contain;">
@@ -916,7 +913,7 @@
                 </p>
               </div>
               <div class="education-external-link">
-                <a href="./assets/images/certificate-model-context-protocol-advanced-topics.pdf" target="_blank"
+                <a href="./assets/images/certificate-model-context-protocol-advanced-topics.pdf" data-gonzai-link="mcp-certificate-pdf" data-gonzai-label="Descargar certificado MCP (PDF)" data-gonzai-label-en="Download MCP certificate (PDF)" target="_blank"
                   rel="noopener noreferrer" class="edu-link" title="Ver certificado">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -977,7 +974,7 @@
           </div>
 
           <!-- Educacion -- Curso Introduction to Agent Skills -->
-          <div class="education-card slide-in-left delay-1">
+          <div class="education-card slide-in-left delay-1" id="agent-skills-certificate" data-gonzai-section data-gonzai-label="Introduction to Agent Skills" data-gonzai-label-en="Introduction to Agent Skills">
             <div class="education-card-header">
               <div class="education-icon agent-skills-icon">
                 <img src="./assets/images/anthropicLogo.webp" alt="Anthropic" class="company-logo" style="background: white; padding: 6px; object-fit: contain;">
@@ -992,7 +989,7 @@
                 </p>
               </div>
               <div class="education-external-link">
-                <a href="./assets/images/certificate- agent skills.pdf" target="_blank"
+                <a href="./assets/images/certificate- agent skills.pdf" data-gonzai-link="agent-skills-certificate-pdf" data-gonzai-label="Descargar certificado de Agent Skills (PDF)" data-gonzai-label-en="Download Agent Skills certificate (PDF)" target="_blank"
                   rel="noopener noreferrer" class="edu-link" title="Ver certificado">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1051,7 +1048,7 @@
           </div>
 
           <!-- Educacion -- Curso de GO -->
-          <div class="education-card slide-in-left delay-2">
+          <div class="education-card slide-in-left delay-2" id="digital-house-go" data-gonzai-section data-gonzai-label="Fundamentos de Go (Digital House)" data-gonzai-label-en="Go fundamentals (Digital House)">
             <div class="education-card-header">
               <div class="education-icon go-icon">
                 <img src="./assets/images/DigitalHouseLogo.jpg" alt="Digital House" class="company-logo">
@@ -1064,7 +1061,7 @@
                 </p>
               </div>
               <div class="education-external-link">
-                <a href="https://www.digitalhouse.com/ar/productos/programacion/fundamentos-de-go" target="_blank"
+                <a href="https://www.digitalhouse.com/ar/productos/programacion/fundamentos-de-go" data-gonzai-link="digital-house-go-course" data-gonzai-label="Ver curso de Go en Digital House" data-gonzai-label-en="View the Go course at Digital House" target="_blank"
                   rel="noopener noreferrer" class="edu-link" title="Ver curso en Digital House">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1131,7 +1128,7 @@
         En LinkedIn podés ver más sobre mi trabajo en IA empresarial, los proyectos que entregué y mi formación.
       </p>
       <div class="linkedin-badge-wrapper">
-        <a href="https://www.linkedin.com/in/gonzalopontnau" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.linkedin.com/in/gonzalopontnau" data-gonzai-link="linkedin" data-gonzai-label="Ver perfil en LinkedIn" data-gonzai-label-en="View LinkedIn profile" target="_blank" rel="noopener noreferrer"
           class="linkedin-badge-custom">
           <div class="badge-header">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
@@ -1162,7 +1159,7 @@
   <div class="main-container">
     <!-- Reapertura del main-container para el resto del contenido -->
     <!-- Sección de contacto -->
-    <section id="contact" class="contact-section">
+    <section id="contact" data-gonzai-section data-gonzai-label="Contacto" data-gonzai-label-en="Contact" class="contact-section">
       <div class="container">
         <div class="contact-wrapper">
           <div class="contact-info slide-in-left">
@@ -1177,13 +1174,13 @@
                 <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
                 <path d="M22,6 L12,13 L2,6"></path>
               </svg>
-              <a href="mailto:gonzalopontnau@gmail.com" class="email-link">
+              <a href="mailto:gonzalopontnau@gmail.com" data-gonzai-link="email" data-gonzai-label="Escribirle a Gonzalo por correo" data-gonzai-label-en="Email Gonzalo" class="email-link">
                 gonzalopontnau@gmail.com
               </a>
             </div>
           </div>
           <div class="contact-form slide-in-right">
-            <form id="contact-form">
+            <form id="contact-form" data-gonzai-section data-gonzai-label="Formulario de contacto" data-gonzai-label-en="Contact form">
               <div class="form-group">
                 <input type="text" name="name" id="name" placeholder="Nombre" required />
               </div>

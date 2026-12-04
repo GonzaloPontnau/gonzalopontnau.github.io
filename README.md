@@ -20,28 +20,23 @@ Un portafolio web personal con diseño responsive para mostrar mis proyectos, ha
 
 ## Asistente del portfolio
 
-La cápsula «GonzAI» abre el asistente. Las preguntas sobre el perfil se envían a la
-función Vercel /api/portfolio-chat; las acciones de la página se resuelven en el navegador.
-La función lee el index.html del mismo despliegue y usa extractos públicos de Sobre mí,
-Experiencia, Proyectos y Educación. No lee los CV en PDF, no navega en Internet y no
-requiere mantener una ficha separada. El asistente conversa en español e inglés.
-GonzAI recomienda a Gonzalo con ejemplos del sitio. En las respuestas normales, la función
-intercala un guiño de la «oficina de prensa de un solo bot» según el tema y el idioma,
-después de que el modelo contesta la pregunta. En ABB, distingue el código y las máquinas
-virtuales que llegaron a producción del alcance simulado del prototipo de gestión.
+GonzAI usa el contenido textual público del index.html del mismo despliegue: perfil, experiencia,
+proyectos, formación, certificaciones y contacto. No lee el contenido de los PDF ni navega por sitios
+externos. No hay una ficha paralela ni una lista de frases que reconocer.
 
-Para descargar un CV, GonzAI pregunta si lo querés en español o inglés, a menos que ya
-hayas indicado el idioma. Podés responder con texto, elegir un botón o pedir los dos.
-Los enlaces salen del menú CV de la misma página: no se consulta a Groq para descargarlos.
-Las respuestas admiten negritas, cursivas, listas y tablas que se desplazan dentro del chat.
-El modelo no puede insertar HTML ni enlaces activos.
+GPT-OSS interpreta la intención y devuelve una respuesta y los IDs de las acciones pertinentes
+en una sola consulta a /api/portfolio-chat. El servidor y el navegador verifican esos IDs
+contra el HTML: las URLs, los archivos y el correo salen de los enlaces ya publicados.
+El chat puede ofrecer LinkedIn, GitHub, ambos CV (o uno si se especifica idioma), demos,
+repositorios y certificados; también puede desplazar la página a una sección o tarjeta concreta.
+En pantallas chicas, el panel se minimiza al navegar y conserva la conversación. Los enlaces
+externos y las descargas requieren un clic; el asistente no puede enviar formularios.
+Ante una caída del servicio, el chat ofrece enlaces básicos sin aparentar haber contestado.
 
-Las preguntas directas por los datos de contacto y los pedidos para ir a una sección
-desplazan la página y dejan una confirmación local, sin enviar esas consultas a Groq.
-El chat se minimiza y conserva la conversación.
-En una pregunta informativa sobre una sección, la respuesta ofrece un enlace sin
-mover la página automáticamente. El navegador elige entre secciones internas conocidas;
-ni las respuestas del modelo ni una URL que escriba el visitante pueden controlar el destino.
+Para incorporar otra sección o tarjeta, dale un ID y marcala con data-gonzai-section y sus
+etiquetas data-gonzai-label / data-gonzai-label-en. Marcá un solo enlace canónico por destino
+con data-gonzai-link y las mismas etiquetas. El contenido y las URLs se actualizan con el HTML.
+Las respuestas conservan el formato Markdown sencillo y el guiño de GonzAI cuando corresponde.
 
 ### Habilitar el chat en Vercel
 
@@ -61,17 +56,19 @@ ni las respuestas del modelo ni una URL que escriba el visitante pueden controla
 El chat usa GPT-OSS 20B y respeta los [límites de GroqCloud](https://console.groq.com/docs/rate-limits).
 Ante un límite no reintenta automáticamente ni cambia de modelo. Hay un tope adicional por
 IP e instancia de Vercel; no es un límite global. La app no persiste las conversaciones:
-envía a Groq la pregunta y hasta dos preguntas anteriores para entender seguimientos.
+para interpretar seguimientos, envía a Groq la pregunta y hasta dos turnos recientes con un
+fragmento de la respuesta y los IDs de las acciones ofrecidas. Los errores no registran el contenido.
 
 ### Preguntas para verificar en Preview
 
 | Enviar | Qué debería pasar |
 | --- | --- |
-| dime como descargo los cvs → en inglés | Pregunta el idioma y muestra el enlace al PDF en inglés. |
-| dame para descargar el CV → dame los links | Ofrece ambos PDF sin volver a preguntar el idioma. |
-| Download both résumés | Muestra los dos enlaces, en el chat y sin llamar a Groq. |
+| Cual es el perfil de linkedin | Entrega el enlace directo a LinkedIn, sin desplazar la página. |
+| ¿Dónde puedo encontrar el perfil completo de Gonzalo? → Solo la versión en inglés | Ofrece LinkedIn y los CV; en el seguimiento, deja solo el PDF en inglés. |
+| Quiero probar la app que responde a licitaciones | Entrega la demo de TenderCortex. |
+| ¿Por dónde le puedo escribir? | Entrega el correo público y desplaza la página a Contacto. |
 | Compará ABB y Spinlab en una tabla | Presenta encabezados, filas y énfasis sin desbordar el panel. |
-| ¿Qué hizo Gonzalo en Spinlab? | Describe el trabajo con negocio, Claude Cowork o la reutilización con un ejemplo del sitio y un guiño breve integrado. |
+| ¿Qué hizo Gonzalo en Spinlab? | Responde con hechos del sitio y lleva a la ficha de Spinlab. |
 | ¿Y qué herramientas usó? (a continuación) | Sigue hablando de Spinlab sin mezclarlo con ABB. |
 | What did Gonzalo ship at ABB? | Contesta en inglés y distingue las VMs con Proxmox y el código que llegó a producción del prototipo simulado. |
 | ¿Cómo evaluó modelos locales en ABB? | Habla de casos de negocio, calidad y rendimiento, sin inventar resultados numéricos. |

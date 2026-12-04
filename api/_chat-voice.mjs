@@ -95,6 +95,13 @@ export function renderPortfolioReply(raw, question, language, limit = 2600) {
   }
 
   const aside = pickBeat(normalized, language);
+  // Don't splice comedy into a Markdown cell, emphasis span or list item.
+  if (/(?:^\s*(?:\||#{1,6} |[-*+] |\d+\. )|\*\*|\*[^*\n]+\*|_[^_\n]+_|`)/m.test(clean)) {
+    const available = limit - aside.length - 2;
+    let block = clean.slice(0, available).trimEnd();
+    if (clean.length > available && block.includes('\n')) block = block.slice(0, block.lastIndexOf('\n')).trimEnd();
+    return block ? block + '\n\n' + aside : aside.slice(0, limit);
+  }
   const body = clean.slice(0, limit - aside.length - 2).trimEnd();
   const { value: first } = segments[language].segment(body)[Symbol.iterator]().next();
   const rest = first ? body.slice(first.segment.length) : '';

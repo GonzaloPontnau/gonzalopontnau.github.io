@@ -47,6 +47,12 @@ export function readPortfolio(html) {
   const document = parse(html);
   const about = byId(document, 'about');
   const heading = [...descendants(document)].find((child) => child.tagName === 'h1');
+  const cvVersions = [...descendants(byId(document, 'cv-options-menu'))]
+    .filter((child) => child.tagName === 'a' && /\.pdf$/i.test(attribute(child, 'href') || ''))
+    .map((child) => ({ es: 'español', en: 'inglés' })[attribute(child, 'data-cv-language')]).filter(Boolean);
+  const sections = Object.entries({ about: 'Sobre mí', experience: 'Experiencia', projects: 'Proyectos',
+    education: 'Educación y certificaciones', contact: 'Contacto' })
+    .filter(([id]) => byId(document, id)).map(([, title]) => title);
 
   const experience = byClass(byId(document, 'experience'), 'experience-showcase').map((card) => {
     const description = byClass(card, 'experience-description')[0];
@@ -82,6 +88,10 @@ export function readPortfolio(html) {
     headline: get(byClass(document, 'hero')[0], 'title'),
     bio: list(about, 'about-bio'),
     skills: list(about, 'skill-tag'),
+    siteHelp: [
+      sections.length && 'Secciones del sitio: ' + sections.join(', ') + '.',
+      cvVersions.length && 'El botón «CV» junto a los enlaces sociales abre un menú con PDF en ' + cvVersions.join(' e ') + '.'
+    ].filter(Boolean).join(' '),
     experience,
     projects,
     education
@@ -150,6 +160,7 @@ export function contextFor(portfolio, question, previousQuestions = []) {
     '- ' + title + (limit && summary ? ': ' + clip(summary, limit) : '')).join('\n');
   const base = [
     'Titular: ' + [portfolio.name, portfolio.headline].filter(Boolean).join(' — '),
+    portfolio.siteHelp,
     'Sobre mí: ' + clip(portfolio.bio.join(' '), 820),
     'Áreas de enfoque: ' + portfolio.skills.join(', '),
     'Experiencia:\n' + lines(portfolio.experience, 225),

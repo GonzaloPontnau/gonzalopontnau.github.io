@@ -53,6 +53,7 @@ test('reads public content from the page, including current roles, projects, and
   assert.equal(facts.bio.length, 3);
   assert.match(selected, /entender el problema del cliente/);
   assert.match(selected, /Construyo aplicaciones y agentes/);
+  assert.match(selected, /El botón «CV» junto a los enlaces sociales abre un menú con PDF en español e inglés/);
   assert.equal(facts.headline, 'Applied AI Engineer');
   assert.doesNotMatch(selected, /mailto:|@gmail\.com|EmailJS|GROQ_API_KEY|Preguntá por Gonzalo/);
   assert(selected.length <= 5600);
@@ -175,6 +176,21 @@ test('interleaves a single GonzAI aside with benchmark facts even if the provide
   assert.match(aside, /oficina de prensa/);
   assert.match(aside, /mejor nombre|flecha para arriba/);
   assert.doesNotMatch(aside, /\[\[|Gonzalo comparó/);
+});
+
+test('keeps complete Markdown tables, emphasis and lists in the model reply before appending the aside', async () => {
+  const markdown = '### **Comparación**\n\n| Empresa | Enfoque |\n| --- | --- |\n| ABB | Inferencia |\n| Spinlab | Agentes |\n\n- *Pruebas* en ambos casos.';
+  const chat = makeChat({ fetcher: async (target, options) => {
+    const { messages } = JSON.parse(options.body);
+    assert.match(messages[0].content, /tabla Markdown con encabezado/);
+    assert.match(messages[0].content, /«CVs» es el plural de CV/);
+    return groqReply(markdown);
+  } });
+  const result = await chat(request({ question: 'Compará ABB y Spinlab en una tabla' }));
+  const { answer } = await result.json();
+  assert.equal(result.status, 200);
+  assert(answer.startsWith(markdown + '\n\n'));
+  assert.match(answer.slice(markdown.length), /sinergia|demo/);
 });
 
 test('keeps salary questions and responses that require a serious tone free of the aside', async () => {

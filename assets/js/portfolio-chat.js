@@ -1,4 +1,7 @@
 import { resolveChatNavigation } from './portfolio-chat-navigation.mjs';
+import { resolveCvRequest, cvDownloadUrl } from './portfolio-chat-cv.mjs';
+import { appendFormattedReply } from './portfolio-chat-format.mjs';
+import { replyLanguage } from './portfolio-chat-language.mjs';
 
 document.addEventListener('DOMContentLoaded', () => {
   const widget = document.getElementById('portfolio-chat');
@@ -26,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     es: {
       open: 'Abrir GonzAI, asistente del portfolio',
       collapse: 'Cerrar GonzAI',
-      introHint: 'Preguntá por Gonzalo',
+      introHint: 'Preguntá o pedí un CV',
       launchReady: 'Respuesta lista',
       contactNavigation: 'Te llevé a Contacto. Ahí podés escribirle a Gonzalo por correo o desde el formulario. Que no se diga que mi oficina de prensa no atiende.',
       sectionNavigation: 'Te llevé a esa sección del portfolio. También hago de guía: la oficina de prensa tiene un solo empleado.',
@@ -49,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     en: {
       open: 'Open GonzAI, the portfolio assistant',
       collapse: 'Close GonzAI',
-      introHint: 'Ask about Gonzalo',
+      introHint: 'Ask or get a résumé',
       launchReady: 'Reply ready',
       contactNavigation: 'I took you to Contact. You can reach Gonzalo by email or through the form there. Even a one-bot press office has to make itself useful.',
       sectionNavigation: 'I took you to that section of the portfolio. I give tours too: the press office is a one-bot operation.',
@@ -71,11 +74,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const cvCopy = {
+    es: {
+      ask: '¿Querés el CV en **español** o en **inglés**? Elegí una versión o escribime cuál preferís.',
+      both: 'Acá tenés **los dos CV** en PDF. Mi oficina de prensa también atiende en dos idiomas.',
+      es: 'Acá tenés el **CV en español**. Mi oficina de prensa te ahorra buscar el botón.',
+      en: 'Acá tenés el **CV en inglés**. Mi oficina de prensa te ahorra buscar el botón.',
+      guide: 'También podés abrir el menú **CV** junto a los íconos de GitHub y LinkedIn.',
+      unavailable: 'No encontré esa versión disponible en el menú CV.',
+      label: { es: 'Español', en: 'Inglés', both: 'Ambos' },
+      downloads: { es: 'Descargar CV en español', en: 'Descargar CV en inglés' },
+      options: 'Versiones del CV',
+      tableLabel: 'Tabla de la respuesta',
+      scrollHint: 'Deslizá la tabla para ver más columnas.'
+    },
+    en: {
+      ask: 'Would you like the résumé in **Spanish** or **English**? Pick a version or type your preference.',
+      both: 'Here are **both résumés** as PDFs. This one-bot press office does work in two languages.',
+      es: 'Here’s the **Spanish résumé**. My press office just saved you a click hunt.',
+      en: 'Here’s the **English résumé**. My press office just saved you a click hunt.',
+      guide: 'You can also open the **CV** menu next to the GitHub and LinkedIn icons.',
+      unavailable: 'I couldn’t find that version in the CV menu.',
+      label: { es: 'Spanish', en: 'English', both: 'Both' },
+      downloads: { es: 'Download Spanish résumé', en: 'Download English résumé' },
+      options: 'Résumé versions',
+      tableLabel: 'Table in the reply',
+      scrollHint: 'Scroll the table to see more columns.'
+    }
+  };
+
   let previousQuestions = [];
+  let cvTurn = null;
   let pending = false;
   let feedbackKey = null;
   let launchStatus = null;
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'es';
+  const tables = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      target.nextElementSibling.hidden = target.scrollWidth <= target.clientWidth + 1;
+    }
+  });
 
   function setFeedback(key) {
     feedbackKey = key;
@@ -112,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function syncControls() {
-    send.disabled = !endpoint || pending || !input.value.trim();
+    send.disabled = pending || !input.value.trim();
   }
 
   function syncViewport() {
@@ -170,23 +208,89 @@ document.addEventListener('DOMContentLoaded', () => {
       showSection(section);
     });
     message.append(link);
-    if (!panel.hidden) body.scrollTop = body.scrollHeight;
+    revealReply(message);
   }
 
-  function appendMessage(content, visitor) {
-    const message = document.createElement('p');
+  function appendMessage(content, visitor, { locale = language(), formatted = false } = {}) {
+    const message = document.createElement(visitor ? 'p' : 'div');
     message.classList.add('portfolio-chat-message');
     if (visitor) message.classList.add('is-visitor');
     message.dir = 'auto';
-    message.textContent = content;
+    if (!visitor) message.lang = locale;
+    if (formatted) appendFormattedReply(document, message, content, cvCopy[locale]);
+    else message.textContent = content;
     log.append(message);
-    body.scrollTop = body.scrollHeight;
+    for (const table of message.querySelectorAll('.portfolio-chat-table-scroll')) tables.observe(table);
+    revealReply(message);
     return message;
+  }
+
+  function revealReply(message) {
+    if (panel.hidden) return;
+    body.scrollTop = body.scrollHeight;
+    const top = message.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    if (top < 8) body.scrollTop += top - 8;
+  }
+
+  function answerCv(choice, locale) {
+    const labels = cvCopy[locale];
+    const options = new Map();
+    for (const link of document.querySelectorAll('#cv-options-menu a[data-cv-language]')) {
+      const version = link.dataset.cvLanguage;
+      if (version !== 'es' && version !== 'en') continue;
+      const url = cvDownloadUrl(link.getAttribute('href'), location.href);
+      if (url) options.set(version, url);
+    }
+
+    const versions = choice === 'both' ? ['es', 'en'] : [choice];
+    const available = versions.filter((version) => options.has(version));
+    let content = labels[choice];
+    if (choice === 'ask') content = options.size > 1 ? content + '\n\n' + labels.guide : labels.unavailable;
+    else if (available.length !== versions.length) {
+      content = (available.length ? labels[available[0]] + '\n\n' : '') + labels.unavailable;
+    }
+    const reply = appendMessage(content, false, { locale, formatted: true });
+    const actions = document.createElement('div');
+    actions.className = 'portfolio-chat-cv-actions';
+    actions.setAttribute('role', 'group');
+    actions.setAttribute('aria-label', labels.options);
+    if (choice === 'ask' && options.size > 1) {
+      for (const version of ['es', 'en', 'both']) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = labels.label[version];
+        button.addEventListener('click', () => {
+          if (pending) return;
+          cvTurn = { choice: version, locale };
+          for (const old of actions.querySelectorAll('button')) old.disabled = true;
+          appendMessage(labels.label[version], true);
+          const download = answerCv(version, locale);
+          (download || input).focus({ preventScroll: true });
+          trimThread();
+        });
+        actions.append(button);
+      }
+    } else {
+      for (const version of choice === 'ask' ? options.keys() : available) {
+        const link = document.createElement('a');
+        link.href = options.get(version);
+        link.setAttribute('download', '');
+        link.textContent = labels.downloads[version] + ' (PDF)';
+        actions.append(link);
+      }
+    }
+    if (actions.childElementCount) reply.append(actions);
+    revealReply(reply);
+    return actions.querySelector('a');
   }
 
   function trimThread() {
     // The thread is not persisted or allowed to grow indefinitely.
-    while (log.childElementCount > 24) log.firstElementChild.remove();
+    while (log.childElementCount > 24) {
+      const oldest = log.firstElementChild;
+      for (const table of oldest.querySelectorAll('.portfolio-chat-table-scroll')) tables.unobserve(table);
+      oldest.remove();
+    }
   }
 
   const statusFeedback = {
@@ -195,12 +299,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function ask(raw, { fromStarter = false } = {}) {
     const question = raw.trim();
-    if (!question || pending || !endpoint) return;
+    if (!question || pending) return;
+    const freshCvRequest = resolveCvRequest(question);
+    const cvRequest = freshCvRequest || resolveCvRequest(question, cvTurn?.choice);
+    const locale = cvRequest && !freshCvRequest ? cvTurn.locale : replyLanguage(question, language());
+    cvTurn = cvRequest ? { choice: cvRequest, locale } : null;
     const navigation = resolveChatNavigation(question);
     const section = navigation && document.getElementById(navigation.section);
     input.value = '';
     intro.hidden = true;
     const submitted = appendMessage(question, true);
+    if (cvRequest) {
+      answerCv(cvRequest, locale);
+      trimThread();
+      setFeedback(null);
+      syncControls();
+      if (fromStarter) title.focus({ preventScroll: true });
+      return;
+    }
     if (section && navigation.automatic) {
       // Navigation is a page action: show confirmed information without asking the model.
       const labels = copy[language()];
@@ -211,6 +327,14 @@ document.addEventListener('DOMContentLoaded', () => {
       syncControls();
       showSection(section);
       setLaunchStatus('launchReady');
+      return;
+    }
+    if (!endpoint) {
+      submitted.remove();
+      intro.hidden = log.childElementCount > 0;
+      input.value = question;
+      setFeedback('localFile');
+      syncControls();
       return;
     }
     pending = true;
@@ -239,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const data = await response.json();
       if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error('Empty answer');
-      const reply = appendMessage(data.answer, false);
+      const reply = appendMessage(data.answer, false, { locale, formatted: true });
       if (section) addSectionLink(reply, section);
       previousQuestions = [...previousQuestions, question].slice(-2);
       trimThread();
@@ -264,10 +388,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   for (const starter of starters) {
-    starter.disabled = !endpoint;
     starter.addEventListener('click', () => ask(starter.textContent, { fromStarter: true }));
   }
-  input.disabled = !endpoint;
   input.addEventListener('input', syncControls);
   form.addEventListener('submit', (event) => {
     event.preventDefault();

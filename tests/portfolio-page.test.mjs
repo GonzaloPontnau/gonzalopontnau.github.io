@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { parse } from 'parse5';
+import { cvDownloadUrl } from '../assets/js/portfolio-chat-cv.mjs';
 
 const base = new URL('../', import.meta.url);
 const page = parse(readFileSync(new URL('index.html', base), 'utf8'));
@@ -31,6 +32,18 @@ test('both GonzAI logos use the selected transparent image at their existing siz
     assert.equal(png.subarray(1, 4).toString(), 'PNG');
     assert.equal(png[25], 6); // PNG color type RGBA, including transparency.
   }
+});
+
+test('the existing CV menu points to two actual PDF files and GonzAI offers the bilingual shortcut', () => {
+  const links = [...walk(byId('cv-options-menu'))].filter((node) => node.tagName === 'a');
+  assert.deepEqual(links.map((link) => attribute(link, 'data-cv-language')), ['es', 'en']);
+  for (const link of links) {
+    const href = cvDownloadUrl(attribute(link, 'href'), base.href);
+    const pdf = readFileSync(new URL(href));
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  }
+  const starters = [...walk(byId('portfolio-chat-intro'))].filter((node) => attribute(node, 'data-chat-starter') !== undefined);
+  assert(starters.some((button) => content(button) === 'Descargar el CV' && attribute(button, 'data-en') === 'Download the résumé'));
 });
 
 test('the public page carries the expanded content for both languages in the same order', () => {

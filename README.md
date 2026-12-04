@@ -20,7 +20,8 @@ Un portafolio web personal con diseño responsive para mostrar mis proyectos, ha
 
 ## Asistente del portfolio
 
-La cápsula «GonzAI» abre el asistente, que envía la consulta a la función Vercel /api/portfolio-chat.
+La cápsula «GonzAI» abre el asistente. Las preguntas sobre el perfil se envían a la
+función Vercel /api/portfolio-chat; las acciones de la página se resuelven en el navegador.
 La función lee el index.html del mismo despliegue y usa extractos públicos de Sobre mí,
 Experiencia, Proyectos y Educación. No lee los CV en PDF, no navega en Internet y no
 requiere mantener una ficha separada. El asistente conversa en español e inglés.
@@ -28,6 +29,12 @@ GonzAI recomienda a Gonzalo con ejemplos del sitio. En las respuestas normales, 
 intercala un guiño de la «oficina de prensa de un solo bot» según el tema y el idioma,
 después de que el modelo contesta la pregunta. En ABB, distingue el código y las máquinas
 virtuales que llegaron a producción del alcance simulado del prototipo de gestión.
+
+Para descargar un CV, GonzAI pregunta si lo querés en español o inglés, a menos que ya
+hayas indicado el idioma. Podés responder con texto, elegir un botón o pedir los dos.
+Los enlaces salen del menú CV de la misma página: no se consulta a Groq para descargarlos.
+Las respuestas admiten negritas, cursivas, listas y tablas que se desplazan dentro del chat.
+El modelo no puede insertar HTML ni enlaces activos.
 
 Las preguntas directas por los datos de contacto y los pedidos para ir a una sección
 desplazan la página y dejan una confirmación local, sin enviar esas consultas a Groq.
@@ -60,6 +67,10 @@ envía a Groq la pregunta y hasta dos preguntas anteriores para entender seguimi
 
 | Enviar | Qué debería pasar |
 | --- | --- |
+| dime como descargo los cvs → en inglés | Pregunta el idioma y muestra el enlace al PDF en inglés. |
+| dame para descargar el CV → dame los links | Ofrece ambos PDF sin volver a preguntar el idioma. |
+| Download both résumés | Muestra los dos enlaces, en el chat y sin llamar a Groq. |
+| Compará ABB y Spinlab en una tabla | Presenta encabezados, filas y énfasis sin desbordar el panel. |
 | ¿Qué hizo Gonzalo en Spinlab? | Describe el trabajo con negocio, Claude Cowork o la reutilización con un ejemplo del sitio y un guiño breve integrado. |
 | ¿Y qué herramientas usó? (a continuación) | Sigue hablando de Spinlab sin mezclarlo con ABB. |
 | What did Gonzalo ship at ABB? | Contesta en inglés y distingue las VMs con Proxmox y el código que llegó a producción del prototipo simulado. |

@@ -41,28 +41,28 @@ document.addEventListener("DOMContentLoaded", function () {
       'es': {
         'title': 'Experiencia Laboral',
         'spinlabEngineer': {
-          'role': 'Ingeniero de IA agéntica',
+          'role': 'Forward Deployed Engineer',
           'type': 'Spinlab',
           'location': 'Latam · Remoto',
           'period': 'Abr 2026 - Presente',
-          'description1': 'Diseño y entrego soluciones empresariales de <strong>IA y automatización inteligente</strong> para clientes multinacionales mediante tecnologías Microsoft, traduciendo necesidades de negocio en flujos seguros y adoptables.',
-          'stack_title': 'Pilares y capacidades principales:',
-          'tech1': '<span class="tech-highlight">Desarrollo de Soluciones Empresariales:</span> Construcción de flujos inteligentes utilizando Power Automate, AI Builder, Azure AI Foundry, Microsoft 365, SharePoint, Power Apps y APIs empresariales personalizadas.',
-          'tech2': '<span class="tech-highlight">Impacto Ejecutivo de Alta Visibilidad:</span> Entrega de una solución de IA de alta visibilidad para la oficina del Regional President, Latin America, en una compañía global de seguros.',
-          'tech3': '<span class="tech-highlight">Seguridad y Gobernanza Corporativa:</span> Aplicación de controles de acceso, protección de datos, políticas DLP, gobernanza y esquemas de despliegue controlado en entornos corporativos.',
-          'tech4': '<span class="tech-highlight">Adopción Empresarial de IA:</span> Impulso de la adopción corporativa de IA, ayudando a equipos de negocio a convertir prototipos y casos de uso iniciales en soluciones gobernadas incorporadas a sus operaciones diarias.'
+          'description1': 'Trabajo directamente con clientes multinacionales para diseñar, integrar y desplegar soluciones de <strong>IA empresarial y automatización</strong> con tecnologías Microsoft.',
+          'stack_title': 'Implementación y adopción:',
+          'tech1': '<span class="tech-highlight">Flujos e integraciones:</span> Desarrollo soluciones con Power Automate, AI Builder y Azure AI Foundry, integradas con Microsoft 365, SharePoint y APIs empresariales.',
+          'tech2': '<span class="tech-highlight">Entrega a clientes:</span> Entregué una solución de IA y automatización para la oficina de la presidencia regional de Latinoamérica de una aseguradora global.',
+          'tech3': '<span class="tech-highlight">Seguridad y gobernanza:</span> Trabajo en entornos administrados por el cliente, con controles de acceso, protección de datos, políticas DLP y despliegues controlados.',
+          'tech4': '<span class="tech-highlight">Adopción:</span> Acompaño a los equipos de negocio desde los primeros casos de uso y prototipos hasta la incorporación de la solución a su trabajo diario.'
         },
         'abbIntern': {
-          'role': 'Pasante de Ingeniería de IA',
-          'type': 'ABB · Pasante',
+          'role': 'AI Engineer Intern',
+          'type': 'ABB',
           'location': 'Buenos Aires, Argentina · Remoto',
           'period': 'Oct 2025 - Presente',
-          'description1': 'Contribuyo al diseño y desarrollo de soluciones de <strong>IA agéntica</strong> para la ejecución de proyectos y operaciones de negocio, combinando orquestación multiagente, recuperación de conocimiento empresarial e inferencia local de modelos de lenguaje.',
+          'description1': 'Diseño y desarrollo soluciones de <strong>IA agéntica</strong> para la gestión de proyectos en Latinoamérica y contribuyo código que llega a producción.',
           'stack_title': 'Arquitectura y componentes técnicos:',
-          'tech1': '<span class="tech-highlight">Orquestación multiagente:</span> Diseño de arquitecturas modulares y multiagente con <strong>LangGraph</strong>, incluyendo enrutamiento de intenciones, agentes especializados, contexto compartido, ejecución de herramientas, validación y controles HITL.',
-          'tech2': '<span class="tech-highlight">Pipelines de RAG y GraphRAG:</span> Definición e implementación de pipelines de <strong>RAG y GraphRAG</strong> para documentación y conocimiento empresarial, cubriendo ingesta, fragmentación, embeddings, búsqueda vectorial y generación fundamentada.',
-          'tech3': '<span class="tech-highlight">Inferencia local de IA:</span> Diseño de arquitecturas de IA local utilizando <strong>vLLM, Qdrant, PostgreSQL, FastAPI</strong> y servicios contenerizados, evaluando privacidad, latencia, costos de infraestructura y ejecución sin conexión.',
-          'tech4': '<span class="tech-highlight">Gobernanza y arquitectura empresarial:</span> Aplicación de Arquitectura Hexagonal, límites modulares, SSO, RBAC, guardrails, auditabilidad, validación de flujos de trabajo y puntos de aprobación <strong>Human-in-the-Loop</strong>.'
+          'tech1': '<span class="tech-highlight">Orquestación multiagente:</span> Diseño sistemas modulares con <strong>LangGraph</strong>: enrutamiento por intención, agentes especializados, estado compartido, ejecución de herramientas, evaluación y revisión humana (HITL).',
+          'tech2': '<span class="tech-highlight">RAG y recuperación de conocimiento:</span> Implemento pipelines de <strong>RAG</strong> con ingesta, fragmentación, embeddings, búsqueda vectorial en PostgreSQL/pgvector, reranking y trazabilidad de fuentes. También trabajo con conceptos de GraphRAG.',
+          'tech3': '<span class="tech-highlight">Inferencia local de IA:</span> Diseño arquitecturas de inferencia local con <strong>vLLM, GPUs NVIDIA, FastAPI</strong> y servicios en contenedores. Evalúo memoria de GPU, latencia, concurrencia y ejecución sin conexión.',
+          'tech4': '<span class="tech-highlight">Gestión de proyectos:</span> Traduzco prácticas de PMI/PMBOK y de gobernanza interna en funciones de IA para gestionar alcance, cronograma, riesgos y reportes.'
         },
         'aiQualityAnalyst': {
           'role': 'Analista de calidad de IA',
@@ -80,28 +80,28 @@ document.addEventListener("DOMContentLoaded", function () {
       'en': {
         'title': 'Work Experience',
         'spinlabEngineer': {
-          'role': 'Agentic AI Engineer',
+          'role': 'Forward Deployed Engineer',
           'type': 'Spinlab',
           'location': 'Latam · Remote',
           'period': 'Apr 2026 - Present',
-          'description1': 'I design and deliver <strong>enterprise AI and intelligent automation</strong> solutions for multinational clients using Microsoft technologies, translating business needs into secure and adoptable workflows.',
-          'stack_title': 'Core Pillars & Capabilities:',
-          'tech1': '<span class="tech-highlight">Enterprise Solutions Development:</span> Building intelligent workflows using Power Automate, AI Builder, Azure AI Foundry, Microsoft 365, SharePoint, Power Apps, and custom enterprise APIs.',
-          'tech2': '<span class="tech-highlight">High-Visibility Executive Impact:</span> Delivered a high-visibility AI-enabled solution for the office of the Regional President, Latin America, at a global insurance company.',
-          'tech3': '<span class="tech-highlight">Enterprise Security & Governance:</span> Applied access control, data protection, DLP policies, governance, and controlled deployment workflows in corporate environments.',
-          'tech4': '<span class="tech-highlight">Enterprise AI Adoption:</span> Drove corporate AI adoption by helping business teams transition initial use cases and prototypes into governed operational solutions.'
+          'description1': 'I work directly with multinational clients to design, integrate, and deploy <strong>enterprise AI and automation</strong> solutions using Microsoft technologies.',
+          'stack_title': 'Implementation & Adoption:',
+          'tech1': '<span class="tech-highlight">Workflows & Integrations:</span> I build solutions with Power Automate, AI Builder, and Azure AI Foundry, integrating Microsoft 365, SharePoint, and enterprise APIs.',
+          'tech2': '<span class="tech-highlight">Client Delivery:</span> I delivered an AI and automation solution for the office of the Regional President for Latin America at a global insurance company.',
+          'tech3': '<span class="tech-highlight">Security & Governance:</span> I work in client-managed environments with access controls, data protection, DLP policies, and controlled deployments.',
+          'tech4': '<span class="tech-highlight">Adoption:</span> I help business teams move from early use cases and prototypes to solutions they use in their daily work.'
         },
         'abbIntern': {
           'role': 'AI Engineer Intern',
-          'type': 'ABB · Intern',
+          'type': 'ABB',
           'location': 'Buenos Aires, Argentina · Remote',
           'period': 'Oct 2025 - Present',
-          'description1': 'I contribute to the design and development of <strong>Agentic AI</strong> solutions for project execution and business operations, combining multi-agent orchestration, enterprise knowledge retrieval, and local LLM inference.',
-          'stack_title': 'Architecture & Technical Stack:',
-          'tech1': '<span class="tech-highlight">Multi-Agent Orchestration:</span> Design modular multi-agent architectures using <strong>LangGraph</strong>, including intent routing, specialized agents, shared context, tool execution, validation, and HITL controls.',
-          'tech2': '<span class="tech-highlight">RAG & GraphRAG Pipelines:</span> Define RAG and GraphRAG pipelines for project documentation and enterprise knowledge, covering ingestion, chunking, embeddings, vector search, and grounded response generation.',
-          'tech3': '<span class="tech-highlight">Local AI Infrastructure:</span> Design local AI architectures using <strong>vLLM, Qdrant, PostgreSQL, FastAPI</strong>, and containerized services, evaluating privacy, latency, infrastructure costs, and offline execution.',
-          'tech4': '<span class="tech-highlight">Governance & Enterprise Architecture:</span> Apply Hexagonal Architecture, modular boundaries, SSO, RBAC, guardrails, auditability, workflow validation, and <strong>Human-in-the-Loop</strong> approval points.'
+          'description1': 'I design and develop <strong>agentic AI</strong> solutions for project management across Latin America and contribute code that ships to production.',
+          'stack_title': 'Architecture & Technical Components:',
+          'tech1': '<span class="tech-highlight">Multi-Agent Orchestration:</span> I design modular systems with <strong>LangGraph</strong>: intent routing, specialized agents, shared state, tool execution, evaluation, and human-in-the-loop review (HITL).',
+          'tech2': '<span class="tech-highlight">RAG & Knowledge Retrieval:</span> I implement <strong>RAG</strong> pipelines with ingestion, chunking, embeddings, PostgreSQL/pgvector search, reranking, and source traceability. I also work with GraphRAG concepts.',
+          'tech3': '<span class="tech-highlight">Local AI Inference:</span> I design local inference architectures with <strong>vLLM, NVIDIA GPUs, FastAPI</strong>, and containerized services. I evaluate GPU memory, latency, concurrency, and offline operation.',
+          'tech4': '<span class="tech-highlight">Project Management:</span> I translate PMI/PMBOK practices and internal governance into AI capabilities for scope, schedules, risks, and reporting.'
         },
         'aiQualityAnalyst': {
           'role': 'AI Quality Analyst',
@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
     'hero': {
       'es': {
         'greeting': 'Hola 👋🏼, soy',
-        'role': 'AI Engineer | Agentic Systems',
+        'role': 'Applied AI Engineer — Flujos de trabajo e integraciones empresariales',
         'btnExperience': 'Experiencia',
         'btnProjects': 'Proyectos',
         'btnEducation': 'Educación',
@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       'en': {
         'greeting': 'Hello 👋🏼, I am',
-        'role': 'AI Engineer | Agentic Systems',
+        'role': 'Applied AI Engineer — Enterprise Workflows & Integrations',
         'btnExperience': 'Experience',
         'btnProjects': 'Projects',
         'btnEducation': 'Education',
@@ -140,17 +140,17 @@ document.addEventListener("DOMContentLoaded", function () {
     'about': {
       'es': {
         'title': 'Sobre Mí',
-        'bio1': 'Estudiante avanzado en Ingeniería en Sistemas (UTN.BA) especializado en <span class="highlight">AI Engineering</span>. Lidero la creación de <span class="highlight">agentes inteligentes</span> y workflows automatizados que transforman operaciones manuales en procesos eficientes, ahorrando tiempo y reduciendo errores en el día a día de equipos corporativos.',
-        'bio2': 'Me apasiona <span class="highlight">hacer visible el impacto de la IA</span>: trabajo de cerca con diferentes áreas de negocio para entender sus necesidades, diseñar soluciones adoptables y demostrar con datos cómo la automatización mejora su operación. El futuro del software estará cada vez más ligado a servicios inteligentes capaces de resolver problemas de punta a punta, y quienes logren llevar esas ideas a la práctica serán quienes marquen la diferencia.',
-        'bio3': 'La comunicación es una de mis principales fortalezas: soy extrovertido, trabajo muy bien en equipo y conecto fácilmente con personas diversas, algo clave cuando se construyen soluciones de IA que cruzan tecnología, negocio y usuarios finales.',
-        'skillsTitle': 'Tecnologías'
+        'bio1': 'Me gusta probar herramientas de IA y ver qué puedo construir con ellas. Con tantas formas de armar una aplicación, es fácil arrancar por la tecnología.',
+        'bio2': 'Para mí, lo más importante es <span class="highlight">entender el problema del cliente</span>: qué le complica el día a día y qué le haría el trabajo más fácil. Con eso claro, recién tiene sentido decidir qué construir y con qué herramientas.',
+        'bio3': '<span class="highlight">Se me da bien comunicarme</span>. Me gusta escuchar, ordenar ideas y coordinar al equipo para que todos tengamos claro qué estamos tratando de resolver.',
+        'skillsTitle': 'Áreas de enfoque y tecnologías'
       },
       'en': {
         'title': 'About Me',
-        'bio1': 'Advanced Systems Engineering student (UTN.BA) specialized in <span class="highlight">AI Engineering</span>. I lead the creation of <span class="highlight">intelligent agents</span> and automated workflows that transform manual operations into efficient processes, saving time and reducing errors in the daily work of corporate teams.',
-        'bio2': 'I\'m passionate about <span class="highlight">making AI impact visible</span>: I work closely with different business areas to understand their needs, design adoptable solutions, and demonstrate with data how automation improves their operations. The future of software will be increasingly connected to intelligent services capable of solving problems end to end, and those who turn these ideas into reality will be the ones who make the difference.',
-        'bio3': 'Communication is one of my main strengths: I\'m extroverted, work very well in teams, and connect easily with diverse people, which is key when building AI solutions that bridge technology, business, and end users.',
-        'skillsTitle': 'Technologies'
+        'bio1': 'I like trying out AI tools and seeing what I can build with them. With so many ways to put an app together, it is easy to start with the technology.',
+        'bio2': 'For me, the most important thing is <span class="highlight">understanding the client’s problem</span>: what gets in their way day to day and what would make their work easier. Once that is clear, it makes sense to decide what to build and which tools to use.',
+        'bio3': '<span class="highlight">Communication is one of my strengths</span>. I like listening, sorting through ideas, and coordinating the team so we all know what we are trying to solve.',
+        'skillsTitle': 'Focus Areas & Technologies'
       }
     },
     // Projects section
@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", function () {
     'education': {
       'es': {
         'title': 'Educación y Certificaciones',
-        'more': 'Si quieres ver más información, casos reales y certificados adicionales, te dejo mi perfil de LinkedIn. Allí cuento cómo diseño automatizaciones con IA (RAG, chatbots, agentes) en ABB, el impacto en productividad y cómo combino Ingeniería con proyectos aplicados.',
+        'more': 'En LinkedIn podés ver más sobre mi trabajo en IA empresarial, los proyectos que entregué y mi formación.',
         'skillsTitle': 'Tecnologías',
         'utn': {
           'institution': 'Universidad Tecnológica Nacional',
@@ -275,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       'en': {
         'title': 'Education and Certifications',
-        'more': 'If you want to see more details, real cases, and additional certificates, check my LinkedIn profile. There I share how I design AI automations (RAG, chatbots, agents) at ABB, the productivity impact, and how I blend my engineering background with applied projects.',
+        'more': 'Find more about my enterprise AI work, projects I have delivered, and education on LinkedIn.',
         'skillsTitle': 'Technologies',
         'utn': {
           'institution': 'National Technological University',
@@ -369,7 +369,7 @@ document.addEventListener("DOMContentLoaded", function () {
         'githubProfile': 'Perfil de GitHub',
         'linkedinProfile': 'Perfil de LinkedIn',
         'email': 'Correo electrónico',
-        'profileImageAlt': 'Foto de perfil de Gonzalo Pontnau - AI Engineer',
+        'profileImageAlt': 'Foto de perfil de Gonzalo Pontnau',
         'viewCertificate': 'Ver certificado',
         'viewCourse': 'Ver curso en Digital House',
         'confidentialCaseStudy': 'Caso de estudio confidencial empresarial',
@@ -382,7 +382,6 @@ document.addEventListener("DOMContentLoaded", function () {
         'executiveAutomationAlt': 'Interfaz de Executive AI Automation',
         'notesAppAlt': 'Notes App - Sistema de Gestión de Notas',
         'distributedOsAlt': 'Sistema Operativo Distribuido en Go',
-        'badgeDescription': 'AI Engineer | IA agéntica • RAG • Automatización empresarial • Ingeniería de Sistemas @ UTN.BA',
         'viewProfile': 'Ver perfil'
       },
       'en': {
@@ -395,7 +394,7 @@ document.addEventListener("DOMContentLoaded", function () {
         'githubProfile': 'GitHub Profile',
         'linkedinProfile': 'LinkedIn Profile',
         'email': 'Email',
-        'profileImageAlt': 'Profile photo of Gonzalo Pontnau - AI Engineer',
+        'profileImageAlt': 'Profile photo of Gonzalo Pontnau',
         'viewCertificate': 'View certificate',
         'viewCourse': 'View course at Digital House',
         'confidentialCaseStudy': 'Confidential enterprise case study',
@@ -408,7 +407,6 @@ document.addEventListener("DOMContentLoaded", function () {
         'executiveAutomationAlt': 'Executive AI Automation Interface',
         'notesAppAlt': 'Notes App - Note Management System',
         'distributedOsAlt': 'Distributed Operating System in Go',
-        'badgeDescription': 'AI Engineer | Agentic AI • RAG • Enterprise Automation • Systems Engineering @ UTN.BA',
         'viewProfile': 'View profile'
       }
     },
@@ -416,7 +414,7 @@ document.addEventListener("DOMContentLoaded", function () {
     'languageBtn': {
       'es': {
         'text': 'ES',
-        'label': 'Cambiar a ingl?s'
+        'label': 'Cambiar a inglés'
       },
       'en': {
         'text': 'EN',
@@ -428,7 +426,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // Actualizar el estado del botón para reflejar el idioma actual
   function updateDeclarativeTranslations() {
     document.querySelectorAll('[data-es][data-en]').forEach((element) => {
-      if (element.matches('.about-bio')) return;
       const translatedValue = element.getAttribute(`data-${currentLang}`);
       if (translatedValue !== null) element.textContent = translatedValue;
     });
@@ -469,9 +466,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const badgeImage = document.querySelector('.linkedin-badge-custom .badge-avatar img');
     if (badgeImage) badgeImage.setAttribute('alt', ui.profileImageAlt);
-
-    const badgeDescription = document.querySelector('.linkedin-badge-custom .badge-description');
-    if (badgeDescription) badgeDescription.textContent = ui.badgeDescription;
 
     const badgeAction = document.querySelector('.linkedin-badge-custom .badge-action');
     if (badgeAction) badgeAction.textContent = ui.viewProfile;
@@ -1021,20 +1015,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Event listener para el botón de cambio de idioma
+  // El botón nativo también emite click al activarse con Enter o Espacio.
   languageToggle.addEventListener('click', function () {
     const newLang = currentLang === 'es' ? 'en' : 'es';
     changeLanguage(newLang);
-  });
-
-  // Activar el mismo cambio con Enter o Space sin depender del default del navegador.
-  languageToggle.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      const newLang = currentLang === 'es' ? 'en' : 'es';
-      changeLanguage(newLang);
-      saveLanguagePreference(newLang);
-    }
+    saveLanguagePreference(newLang);
   });
 
   // Detectar idioma preferido por el usuario si no hay una preferencia guardada
@@ -1063,9 +1048,4 @@ document.addEventListener("DOMContentLoaded", function () {
     changeLanguage(initialLang);
   }
 
-  // Guardar preferencia cuando el idioma cambia
-  languageToggle.addEventListener('click', function () {
-    const newLang = currentLang === 'es' ? 'en' : 'es';
-    saveLanguagePreference(newLang);
-  });
 });

@@ -1,0 +1,178 @@
+import { isIP } from 'node:net';
+import { contextFor, loadPortfolio } from './_portfolio-context.mjs';
+import { buildPortfolioPrompt } from './_chat-prompt.mjs';
+
+const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+const MODEL = 'openai/gpt-oss-20b';
+const GITHUB_PAGES = 'https://gonzalopontnau.github.io';
+const BODY_LIMIT = 8192;
+const QUESTION_LIMIT = 600;
+const HISTORY_LIMIT = 2;
+const WINDOW_MS = 60_000;
+
+class BodyTooLarge extends Error {}
+
+async function readPayload(request) {
+  if (Number(request.headers.get('content-length')) > BODY_LIMIT) throw new BodyTooLarge();
+  if (!request.body) throw new SyntaxError('Missing body');
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let length = 0;
+  let json = '';
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      length += value.byteLength;
+      if (length > BODY_LIMIT) {
+        await reader.cancel().catch(() => {});
+        throw new BodyTooLarge();
+      }
+      json += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(json + decoder.decode());
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+function validate(body) {
+  const text = (value) => typeof value === 'string' && value.trim() && value.length <= QUESTION_LIMIT;
+  if (!body || typeof body !== 'object' || Array.isArray(body) || !text(body.question)) return null;
+  const { previousQuestions = [], language = 'es' } = body;
+  if (!['en', 'es'].includes(language) || !Array.isArray(previousQuestions) ||
+      previousQuestions.length > HISTORY_LIMIT || !previousQuestions.every(text)) return null;
+  return {
+    question: body.question.trim(),
+    previousQuestions: previousQuestions.map((item) => item.trim()),
+    language
+  };
+}
+
+function makeLimiter(now) {
+  const clients = new Map();
+  let resetAt = 0;
+  let total = 0;
+  return (request) => {
+    const time = now();
+    if (time >= resetAt) {
+      resetAt = time + WINDOW_MS;
+      clients.clear();
+      total = 0;
+    }
+    // Vercel sets this header; group local requests or missing addresses together.
+    const address = request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() || '';
+    const client = isIP(address) ? address : 'unknown';
+    const count = clients.get(client) || 0;
+    if (count >= 4 || total >= 12) return Math.max(1, Math.ceil((resetAt - time) / 1000));
+    clients.set(client, count + 1);
+    total++;
+    return 0;
+  };
+}
+
+function retrySeconds(value) {
+  if (!value || !/^\d+$/.test(value)) return 60;
+  return Math.max(1, Math.min(300, Number(value)));
+}
+
+export function createPortfolioChat({
+  fetcher = globalThis.fetch,
+  getKey = () => process.env.GROQ_API_KEY?.trim(),
+  getPortfolio = loadPortfolio,
+  now = Date.now,
+  logError = (message) => console.error(message)
+} = {}) {
+  const checkLimit = makeLimiter(now);
+
+  return async (request) => {
+    const headers = new Headers({ 'Cache-Control': 'no-store', Vary: 'Origin' });
+    const json = (status, data) => Response.json(data, { status, headers });
+    const fail = (status, error) => json(status, { error });
+
+    const origin = request.headers.get('Origin');
+    if (!origin || (origin !== GITHUB_PAGES && origin !== new URL(request.url).origin)) {
+      return fail(403, 'origin_not_allowed');
+    }
+    headers.set('Access-Control-Allow-Origin', origin);
+    if (request.method === 'OPTIONS') {
+      headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+      headers.set('Access-Control-Allow-Headers', 'Content-Type');
+      headers.set('Access-Control-Max-Age', '600');
+      return new Response(null, { status: 204, headers });
+    }
+    if (request.method !== 'POST') {
+      headers.set('Allow', 'POST, OPTIONS');
+      return fail(405, 'method_not_allowed');
+    }
+    if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+      return fail(415, 'content_type_not_supported');
+    }
+
+    let input;
+    try {
+      input = validate(await readPayload(request));
+    } catch (error) {
+      return error instanceof BodyTooLarge ? fail(413, 'body_too_large') : fail(400, 'invalid_question');
+    }
+    if (!input) return fail(400, 'invalid_question');
+
+    const apiKey = getKey();
+    if (!apiKey) return fail(503, 'chat_not_configured');
+
+    const wait = checkLimit(request);
+    if (wait) {
+      headers.set('Retry-After', String(wait));
+      return fail(429, 'rate_limited');
+    }
+
+    const { question, previousQuestions, language } = input;
+    let systemMessage;
+    try {
+      systemMessage = buildPortfolioPrompt(contextFor(getPortfolio(), question, previousQuestions), language);
+    } catch {
+      logError('portfolio-chat: context unavailable');
+      return fail(503, 'context_unavailable');
+    }
+
+    const timeout = AbortSignal.timeout(10_000);
+    try {
+      const upstream = await fetcher(GROQ_ENDPOINT, {
+        method: 'POST',
+        redirect: 'error',
+        headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+        signal: AbortSignal.any([request.signal, timeout]),
+        body: JSON.stringify({
+          model: MODEL,
+          messages: [
+            { role: 'system', content: systemMessage },
+            { role: 'user', content: JSON.stringify({ question, previousQuestions }) }
+          ],
+          reasoning_effort: 'low',
+          include_reasoning: false,
+          max_completion_tokens: 720,
+          temperature: 0.5,
+          stream: false
+        })
+      });
+
+      if (upstream.status === 429) {
+        headers.set('Retry-After', String(retrySeconds(upstream.headers.get('Retry-After'))));
+        return fail(429, 'groq_limit');
+      }
+      if (!upstream.ok) {
+        // Log status only, never the key, questions, prompts or upstream error bodies.
+        logError('portfolio-chat: provider returned ' + upstream.status);
+        return [401, 403].includes(upstream.status) ? fail(503, 'chat_unavailable') : fail(502, 'provider_unavailable');
+      }
+      const data = await upstream.json();
+      const message = data.choices?.[0]?.message?.content;
+      if (typeof message !== 'string' || !message.trim()) return fail(502, 'empty_reply');
+      return json(200, { answer: message.trim().slice(0, 2600) });
+    } catch {
+      logError(timeout.aborted ? 'portfolio-chat: provider timeout' : 'portfolio-chat: provider response failed');
+      return timeout.aborted ? fail(504, 'provider_timeout') : fail(502, 'provider_unavailable');
+    }
+  };
+}

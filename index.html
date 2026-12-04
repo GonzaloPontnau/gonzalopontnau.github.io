@@ -3,27 +3,31 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Gonzalo Martín Pontnau | AI Engineer & Systems Architect</title>
+  <title>Gonzalo Martín Pontnau — Applied AI Engineer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Portfolio de Gonzalo Pontnau, AI Engineer especializado en arquitecturas agénticas, LangGraph, LangChain, RAG y orquestación de sistemas multi-agente. Explora mis proyectos y experiencia." />
+    content="Gonzalo Pontnau, Applied AI Engineer. Diseño e integro agentes, automatizaciones y sistemas de IA reutilizables para flujos de trabajo empresariales." />
   <link rel="canonical" href="https://gonzalopontnau.github.io/" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gonzalopontnau.github.io/" />
-  <meta property="og:title" content="Gonzalo Martín Pontnau | AI Engineer & Systems Architect" />
+  <meta property="og:title" content="Gonzalo Martín Pontnau — Applied AI Engineer" />
   <meta property="og:description"
-    content="Portfolio de Gonzalo Pontnau, AI Engineer especializado en arquitecturas agénticas, LangGraph, LangChain, RAG y orquestación de sistemas multi-agente." />
-  <meta property="og:image" content="https://gonzalopontnau.github.io/assets/images/imagenPerfil.png" />
+    content="Gonzalo Pontnau, Applied AI Engineer. Diseño e integro agentes, automatizaciones y sistemas de IA reutilizables para flujos de trabajo empresariales." />
+  <meta property="og:image" content="https://gonzalopontnau.github.io/assets/images/enterprise-ai-banner.jpg" />
+  <meta property="og:image:width" content="1400" />
+  <meta property="og:image:height" content="350" />
+  <meta property="og:image:alt" content="Enterprise AI · Forward Deployed Engineering · Agents, Integrations and Reusable Systems · From discovery to deployment" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://gonzalopontnau.github.io/" />
-  <meta property="twitter:title" content="Gonzalo Martín Pontnau | AI Engineer & Systems Architect" />
+  <meta property="twitter:title" content="Gonzalo Martín Pontnau — Applied AI Engineer" />
   <meta property="twitter:description"
-    content="Portfolio de Gonzalo Pontnau, AI Engineer especializado en arquitecturas agénticas, LangGraph, LangChain, RAG y orquestación de sistemas multi-agente." />
-  <meta property="twitter:image" content="https://gonzalopontnau.github.io/assets/images/imagenPerfil.png" />
+    content="Gonzalo Pontnau, Applied AI Engineer. Diseño e integro agentes, automatizaciones y sistemas de IA reutilizables para flujos de trabajo empresariales." />
+  <meta property="twitter:image" content="https://gonzalopontnau.github.io/assets/images/enterprise-ai-banner.jpg" />
+  <meta property="twitter:image:alt" content="Enterprise AI · Forward Deployed Engineering · Agents, Integrations and Reusable Systems · From discovery to deployment" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -37,17 +41,18 @@
         "https://www.linkedin.com/in/gonzalopontnau",
         "https://github.com/GonzaloPontnau"
       ],
-      "jobTitle": "AI Engineer & Systems Architect",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "ABB"
-      },
-      "description": "AI Engineer especializado en arquitecturas agénticas, LangGraph, LangChain, RAG y orquestación de sistemas multi-agente."
+      "jobTitle": "Applied AI Engineer",
+      "worksFor": [
+        { "@type": "Organization", "name": "Spinlab" },
+        { "@type": "Organization", "name": "ABB" }
+      ],
+      "description": "Diseño e integro agentes, automatizaciones y sistemas de IA reutilizables para flujos de trabajo empresariales."
     }
   </script>
 
   <!-- CSS - Ruta actualizada -->
   <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/portfolio-chat.css" />
 
   <!-- Favicons - Usando imagen de perfil circular -->
   <link rel="shortcut icon" href="./assets/images/favicon-circular.png" />
@@ -80,6 +85,67 @@
     <button type="button" class="language-button" id="language-toggle" aria-label="Cambiar a inglés" title="Cambiar a inglés">
       <span class="language-text" id="current-language">ES</span>
     </button>
+  </div>
+
+  <div class="portfolio-chat" id="portfolio-chat">
+    <button type="button" class="portfolio-chat-launch" id="portfolio-chat-toggle"
+      aria-expanded="false" aria-controls="portfolio-chat-panel" aria-haspopup="dialog" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 10.5a7.5 7.5 0 0 1-7.5 7.5H9l-4.5 3v-4.5A7.5 7.5 0 0 1 9 3h4a7.5 7.5 0 0 1 7.5 7.5Z" />
+        <path d="M9 10.5h.01m3 0h.01m3 0h.01" stroke-width="2.5" />
+      </svg>
+      <span data-es="Preguntá por Gonzalo" data-en="Ask about Gonzalo">Preguntá por Gonzalo</span>
+    </button>
+
+    <div class="portfolio-chat-panel" id="portfolio-chat-panel" role="dialog"
+      aria-labelledby="portfolio-chat-title" hidden>
+      <header class="portfolio-chat-header">
+        <div>
+          <p class="portfolio-chat-byline" data-es="Asistente del portfolio" data-en="Portfolio assistant">Asistente del portfolio</p>
+          <h2 id="portfolio-chat-title" tabindex="-1" data-es="Hablemos de Gonzalo" data-en="Let’s talk about Gonzalo">Hablemos de Gonzalo</h2>
+        </div>
+        <button class="portfolio-chat-close" id="portfolio-chat-close" type="button" aria-label="Cerrar chat">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+
+      <div class="portfolio-chat-body" id="portfolio-chat-body">
+        <div class="portfolio-chat-intro" id="portfolio-chat-intro">
+          <p data-es="¡Buenas! Tengo el portfolio a mano. ¿Querés saber qué hizo Gonzalo o cómo trabaja?"
+            data-en="Hey! I have the portfolio right here. Want to know what Gonzalo has built or how he works?">
+            ¡Buenas! Tengo el portfolio a mano. ¿Querés saber qué hizo Gonzalo o cómo trabaja?
+          </p>
+          <div class="portfolio-chat-starters">
+            <button type="button" data-chat-starter data-es="¿Por qué contratar a Gonzalo?"
+              data-en="Why hire Gonzalo?">¿Por qué contratar a Gonzalo?</button>
+            <button type="button" data-chat-starter data-es="¿Qué hizo en Spinlab?"
+              data-en="What did he do at Spinlab?">¿Qué hizo en Spinlab?</button>
+            <button type="button" data-chat-starter data-es="¿Qué proyectos hizo?"
+              data-en="What projects has he built?">¿Qué proyectos hizo?</button>
+          </div>
+        </div>
+        <div class="portfolio-chat-log" id="portfolio-chat-log" role="log"
+          aria-label="Conversación" aria-relevant="additions"></div>
+        <p class="portfolio-chat-feedback" id="portfolio-chat-feedback" role="status" hidden></p>
+      </div>
+
+      <div class="portfolio-chat-compose">
+        <form class="portfolio-chat-form" id="portfolio-chat-form">
+          <input type="text" id="portfolio-chat-question" aria-label="Tu pregunta" maxlength="600"
+            placeholder="Escribí una pregunta…" autocomplete="off" required>
+          <button type="submit" id="portfolio-chat-send" aria-label="Enviar pregunta">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 14 0m-6-6 6 6-6 6" /></svg>
+          </button>
+        </form>
+        <p class="portfolio-chat-note" data-es="Responde con IA. Tus preguntas se envían a Groq; no compartas datos sensibles."
+          data-en="AI-generated replies. Your questions are sent to Groq; don’t share sensitive information.">
+          Responde con IA. Tus preguntas se envían a Groq; no compartas datos sensibles.
+        </p>
+      </div>
+    </div>
   </div>
 
   <!-- Github, lkd, cv logos en barra lateral -->
@@ -173,7 +239,7 @@
         <span class="first-name">Gonzalo</span><br />
         <span class="last-name">Pontnau</span>
       </h1>
-      <div class="title">AI Engineer | Agentic Systems</div>
+      <div class="title">Applied AI Engineer — Flujos de trabajo e integraciones empresariales</div>
       <!-- cv and contact buttom -->
       <div class="button-container">
         <a href="#experience" class="btn">Experiencia</a>
@@ -221,47 +287,35 @@
             </div>
           </div>
           <div class="about-text">
-            <p class="about-bio slide-in-right delay-1"
-              data-es="Estudiante avanzado en Ingeniería en Sistemas (UTN.BA) especializado en AI Engineering. Lidero la creación de agentes inteligentes y workflows automatizados que transforman operaciones manuales en procesos eficientes, ahorrando tiempo y reduciendo errores en el día a día de equipos corporativos."
-              data-en="Advanced Systems Engineering student (UTN.BA) specialized in AI Engineering. I lead the creation of intelligent agents and automated workflows that transform manual operations into efficient processes, saving time and reducing errors in the daily work of corporate teams.">
-              Estudiante avanzado en Ingeniería en Sistemas (UTN.BA) especializado en <span class="highlight">AI
-                Engineering</span>.
-              Lidero la creación de <span class="highlight">agentes inteligentes</span> y workflows automatizados que
-              transforman
-              operaciones manuales en procesos eficientes, ahorrando tiempo y reduciendo errores en el día a día de
-              equipos corporativos.
+            <p class="about-bio slide-in-right delay-1">
+              Me gusta probar herramientas de IA y ver qué puedo construir con ellas. Con tantas formas de armar una
+              aplicación, es fácil arrancar por la tecnología.
             </p>
-            <p class="about-bio slide-in-right delay-2"
-              data-es="Me apasiona hacer visible el impacto de la IA: trabajo de cerca con diferentes áreas de negocio para entender sus necesidades, diseñar soluciones adoptables y demostrar con datos cómo la automatización mejora su operación. El futuro del software estará cada vez más ligado a servicios inteligentes capaces de resolver problemas de punta a punta, y quienes logren llevar esas ideas a la práctica serán quienes marquen la diferencia."
-              data-en="I'm passionate about making AI impact visible: I work closely with different business areas to understand their needs, design adoptable solutions, and demonstrate with data how automation improves their operations. The future of software will be increasingly connected to intelligent services capable of solving problems end to end, and those who turn these ideas into reality will be the ones who make the difference.">
-              Me apasiona <span class="highlight">hacer visible el impacto de la IA</span>: trabajo de cerca con
-              diferentes áreas de negocio
-              para entender sus necesidades, diseñar soluciones adoptables y demostrar con datos cómo la automatización
-              mejora su operación. El futuro del software estará cada vez más ligado a servicios inteligentes capaces de
-              resolver problemas de punta a punta, y quienes logren llevar esas ideas a la práctica serán quienes marquen
-              la diferencia.
+            <p class="about-bio slide-in-right delay-2">
+              Para mí, lo más importante es <span class="highlight">entender el problema del cliente</span>: qué le complica
+              el día a día y qué le haría el trabajo más fácil. Con eso claro, recién tiene sentido decidir qué construir
+              y con qué herramientas.
             </p>
-            <p class="about-bio slide-in-right delay-3"
-              data-es="La comunicación es una de mis principales fortalezas: soy extrovertido, trabajo muy bien en equipo y conecto fácilmente con personas diversas, algo clave cuando se construyen soluciones de IA que cruzan tecnología, negocio y usuarios finales."
-              data-en="Communication is one of my main strengths: I'm extroverted, work very well in teams, and connect easily with diverse people, which is key when building AI solutions that bridge technology, business, and end users.">
-              La comunicación es una de mis principales fortalezas: soy extrovertido, trabajo muy bien en equipo y
-              conecto fácilmente con personas diversas, algo clave cuando se construyen soluciones de IA que cruzan
-              tecnología, negocio y usuarios finales.
+            <p class="about-bio slide-in-right delay-3">
+              <span class="highlight">Se me da bien comunicarme</span>. Me gusta escuchar, ordenar ideas y coordinar al
+              equipo para que todos tengamos claro qué estamos tratando de resolver.
             </p>
             <div class="about-skills fade-in delay-5">
-              <h3 class="skills-title">Tecnologías</h3>
+              <h3 class="skills-title">Áreas de enfoque y tecnologías</h3>
               <div class="skills-container">
+                <span class="skill-tag" data-es="Orquestación de agentes" data-en="Agent Orchestration">Orquestación de agentes</span>
+                <span class="skill-tag">RAG</span>
+                <span class="skill-tag">LLMOps</span>
+                <span class="skill-tag" data-es="Evaluación de LLMs" data-en="LLM Evaluation">Evaluación de LLMs</span>
+                <span class="skill-tag" data-es="Supervisión humana (HITL)" data-en="Human-in-the-Loop (HITL)">Supervisión humana (HITL)</span>
+                <span class="skill-tag" data-es="Gobernanza de IA" data-en="AI Governance">Gobernanza de IA</span>
                 <span class="skill-tag">LangChain</span>
                 <span class="skill-tag">LangGraph</span>
+                <span class="skill-tag">vLLM</span>
                 <span class="skill-tag">Azure AI Foundry</span>
                 <span class="skill-tag">Azure AI Search</span>
-                <span class="skill-tag">Pinecone</span>
                 <span class="skill-tag">Azure OpenAI</span>
-                <span class="skill-tag">Google Gemini</span>
                 <span class="skill-tag">Power Automate</span>
-                <span class="skill-tag">Microsoft Graph</span>
-                <span class="skill-tag">Copilot Studio</span>
-                <span class="skill-tag">RAG</span>
                 <span class="skill-tag">Azure</span>
               </div>
             </div>
@@ -284,7 +338,7 @@
             <div class="experience-header-content">
               <div class="title-with-logo">
                 <img src="./assets/images/SpinLab-logo.png" alt="SpinLab" class="company-logo spinlab-logo">
-                <h3 class="experience-title">Agentic AI Engineer</h3>
+                <h3 class="experience-title">Forward Deployed Engineer</h3>
               </div>
               <div class="experience-meta">
                 <span class="experience-type">Spinlab</span>
@@ -300,12 +354,12 @@
           <div class="experience-content slide-in-right">
             <div class="experience-description">
               <p>
-                Diseño y entrego soluciones empresariales de <strong>IA y automatización inteligente</strong> para clientes multinacionales mediante tecnologías Microsoft, traduciendo necesidades de negocio en flujos seguros y adoptables.
+                Trabajo directamente con clientes multinacionales para diseñar, integrar y desplegar soluciones de <strong>IA empresarial y automatización</strong> con tecnologías Microsoft.
               </p>
             </div>
 
             <div class="tech-stack">
-              <h4 class="tech-stack-title">Ejes Principales & Capacidades:</h4>
+              <h4 class="tech-stack-title">Implementación y adopción:</h4>
               <ul class="tech-stack-list">
                 <li>
                   <div class="tech-icon">
@@ -316,8 +370,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Desarrollo de Soluciones Empresariales:</span>
-                    Construcción de flujos inteligentes utilizando Power Automate, AI Builder, Azure AI Foundry, Microsoft 365, SharePoint, Power Apps y APIs empresariales personalizadas.
+                    <span class="tech-highlight">Flujos e integraciones:</span>
+                    Desarrollo soluciones con Power Automate, AI Builder y Azure AI Foundry, integradas con Microsoft 365, SharePoint y APIs empresariales.
                   </div>
                 </li>
                 <li>
@@ -328,8 +382,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Impacto Ejecutivo de Alta Visibilidad:</span>
-                    Entrega de una solución de IA de alta visibilidad para la oficina del Regional President, Latin America, en una compañía global de seguros.
+                    <span class="tech-highlight">Entrega a clientes:</span>
+                    Entregué una solución de IA y automatización para la oficina de la presidencia regional de Latinoamérica de una aseguradora global.
                   </div>
                 </li>
                 <li>
@@ -340,8 +394,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Seguridad y Gobernanza Corporativa:</span>
-                    Aplicación de controles de acceso, protección de datos, políticas DLP, gobernanza y esquemas de despliegue controlado en entornos corporativos.
+                    <span class="tech-highlight">Seguridad y gobernanza:</span>
+                    Trabajo en entornos administrados por el cliente, con controles de acceso, protección de datos, políticas DLP y despliegues controlados.
                   </div>
                 </li>
                 <li>
@@ -355,8 +409,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Adopción Empresarial de IA:</span>
-                    Impulso de la adopción corporativa de IA, ayudando a equipos de negocio a convertir prototipos y casos de uso iniciales en soluciones gobernadas incorporadas a sus operaciones diarias.
+                    <span class="tech-highlight">Adopción:</span>
+                    Acompaño a los equipos de negocio desde los primeros casos de uso y prototipos hasta la incorporación de la solución a su trabajo diario.
                   </div>
                 </li>
               </ul>
@@ -376,7 +430,7 @@
                 <h3 class="experience-title">AI Engineer Intern</h3>
               </div>
               <div class="experience-meta">
-                <span class="experience-type">ABB · Intern</span>
+                <span class="experience-type">ABB</span>
                 <span class="experience-divider">|</span>
                 <span class="experience-location">Buenos Aires, Argentina · Remoto</span>
               </div>
@@ -389,12 +443,12 @@
           <div class="experience-content slide-in-right">
             <div class="experience-description">
               <p>
-                Contribuyo al diseño y desarrollo de soluciones de <strong>IA agéntica</strong> para la ejecución de proyectos y operaciones de negocio, combinando orquestación multiagente, recuperación de conocimiento empresarial e inferencia local de modelos de lenguaje.
+                Diseño y desarrollo soluciones de <strong>IA agéntica</strong> para la gestión de proyectos en Latinoamérica y contribuyo código que llega a producción.
               </p>
             </div>
 
             <div class="tech-stack">
-              <h4 class="tech-stack-title">Arquitectura & Componentes Técnicos:</h4>
+              <h4 class="tech-stack-title">Arquitectura y componentes técnicos:</h4>
               <ul class="tech-stack-list">
                 <li>
                   <div class="tech-icon">
@@ -406,8 +460,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Orquestación Multiagente:</span>
-                    Diseño de arquitecturas modulares y multiagente con <strong>LangGraph</strong>, incluyendo intent routing, agentes especializados, contexto compartido, tool execution, validación y controles HITL.
+                    <span class="tech-highlight">Orquestación multiagente:</span>
+                    Diseño sistemas modulares con <strong>LangGraph</strong>: enrutamiento por intención, agentes especializados, estado compartido, ejecución de herramientas, evaluación y revisión humana (HITL).
                   </div>
                 </li>
                 <li>
@@ -422,8 +476,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Pipelines de RAG & GraphRAG:</span>
-                    Definición e implementación de pipelines de <strong>RAG y GraphRAG</strong> para documentación y conocimiento empresarial, cubriendo ingesta, chunking, embeddings, vector search y generación fundamentada.
+                    <span class="tech-highlight">RAG y recuperación de conocimiento:</span>
+                    Implemento pipelines de <strong>RAG</strong> con ingesta, fragmentación, embeddings, búsqueda vectorial en PostgreSQL/pgvector, reranking y trazabilidad de fuentes. También trabajo con conceptos de GraphRAG.
                   </div>
                 </li>
                 <li>
@@ -437,8 +491,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Inferencia Local de IA:</span>
-                    Diseño de arquitecturas de IA local utilizando <strong>vLLM, Qdrant, PostgreSQL, FastAPI</strong> y servicios contenerizados, evaluando privacidad, latencia, costos de infraestructura y ejecución offline.
+                    <span class="tech-highlight">Inferencia local de IA:</span>
+                    Diseño arquitecturas de inferencia local con <strong>vLLM, GPUs NVIDIA, FastAPI</strong> y servicios en contenedores. Evalúo memoria de GPU, latencia, concurrencia y ejecución sin conexión.
                   </div>
                 </li>
                 <li>
@@ -449,8 +503,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Gobernanza & Arquitectura Empresarial:</span>
-                    Aplicación de Arquitectura Hexagonal, límites modulares, SSO, RBAC, guardrails, auditabilidad, validación de workflows y puntos de aprobación <strong>Human-in-the-Loop</strong>.
+                    <span class="tech-highlight">Gestión de proyectos:</span>
+                    Traduzco prácticas de PMI/PMBOK y de gobernanza interna en funciones de IA para gestionar alcance, cronograma, riesgos y reportes.
                   </div>
                 </li>
               </ul>
@@ -1101,9 +1155,7 @@
   <div class="linkedin-more-container full-width fade-in">
     <div class="linkedin-more-content">
       <p class="linkedin-more-text">
-        Si quieres ver más información, casos reales y certificados adicionales, te dejo mi perfil de LinkedIn. Allí
-        cuento cómo diseño automatizaciones con IA (RAG, chatbots, agentes) en ABB, el impacto en productividad y cómo
-        combino Ingeniería con proyectos aplicados.
+        En LinkedIn podés ver más sobre mi trabajo en IA empresarial, los proyectos que entregué y mi formación.
       </p>
       <div class="linkedin-badge-wrapper">
         <a href="https://www.linkedin.com/in/gonzalopontnau" target="_blank" rel="noopener noreferrer"
@@ -1117,17 +1169,17 @@
             <span class="badge-title">LinkedIn</span>
           </div>
           <div class="badge-avatar">
-            <img src="./assets/images/imagenPerfil.png" alt="Profile photo of Gonzalo Pontnau - AI Engineer">
+            <img src="./assets/images/imagenPerfil.png" alt="Foto de perfil de Gonzalo Pontnau">
           </div>
           <div class="badge-content">
             <div class="badge-name">Gonzalo Martín Pontnau</div>
-            <div class="badge-description">AI Engineer | Agentic Systems • Multi-Agent Orchestration • RAG | Systems
-              Engineering @ UTN.BA</div>
-            <div class="badge-description">ABB | Universidad Tecnológica Nacional</div>
+            <div class="badge-description">Applied AI Engineer — Enterprise Workflows &amp; Integrations</div>
+            <div class="badge-description" data-es="Ingeniería en Sistemas · UTN.BA"
+              data-en="Systems Engineering · UTN.BA">Ingeniería en Sistemas · UTN.BA</div>
             <div class="badge-location">Buenos Aires, Argentina</div>
           </div>
           <div class="badge-footer">
-            <span class="badge-action">View profile</span>
+            <span class="badge-action">Ver perfil</span>
           </div>
         </a>
       </div>
@@ -1264,6 +1316,7 @@
   <!-- JavaScript externo optimizado -->
   <script defer src="./assets/js/animations.js"></script>
   <script defer src="./assets/js/language.js"></script>
+  <script defer src="./assets/js/portfolio-chat.js"></script>
   <script defer src="./assets/js/cv-menu.js"></script>
 
   <!-- GSAP & ScrollTrigger -->

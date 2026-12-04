@@ -27,6 +27,10 @@ Thumbs.db
 C:\Users\gonzalo\Desktop\mi-portafolio-web\myPortfolio\portfolio\settings.py
 settings.py
 .env
+.env.*
+!.env.example
+node_modules/
+.vercel/
 portfolio/settings.py
 **/portfolio/settings.py
 **/settings_local.py

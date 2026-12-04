@@ -3,6 +3,12 @@
   "buildCommand": null,
   "outputDirectory": null,
   "framework": null,
+  "functions": {
+    "api/portfolio-chat.mjs": {
+      "includeFiles": "index.html",
+      "maxDuration": 15
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
@@ -24,7 +30,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api(?:/|$)).*)",
       "destination": "/index.html"
     }
   ]

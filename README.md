@@ -24,6 +24,10 @@ La cápsula «GonzAI» abre el asistente, que envía la consulta a la función V
 La función lee el index.html del mismo despliegue y usa extractos públicos de Sobre mí,
 Experiencia, Proyectos y Educación. No lee los CV en PDF, no navega en Internet y no
 requiere mantener una ficha separada. El asistente conversa en español e inglés.
+GonzAI recomienda a Gonzalo con ejemplos del sitio. En las respuestas normales, la función
+intercala un guiño de la «oficina de prensa de un solo bot» según el tema y el idioma,
+después de que el modelo contesta la pregunta. En ABB, distingue el código y las máquinas
+virtuales que llegaron a producción del alcance simulado del prototipo de gestión.
 
 Las preguntas directas por los datos de contacto y los pedidos para ir a una sección
 desplazan la página y dejan una confirmación local, sin enviar esas consultas a Groq.
@@ -56,9 +60,10 @@ envía a Groq la pregunta y hasta dos preguntas anteriores para entender seguimi
 
 | Enviar | Qué debería pasar |
 | --- | --- |
-| ¿Qué hizo Gonzalo en Spinlab? | Describe su trabajo con un ejemplo real y cierra con un guiño breve relacionado. |
+| ¿Qué hizo Gonzalo en Spinlab? | Describe el trabajo con negocio, Claude Cowork o la reutilización con un ejemplo del sitio y un guiño breve integrado. |
 | ¿Y qué herramientas usó? (a continuación) | Sigue hablando de Spinlab sin mezclarlo con ABB. |
-| What did Gonzalo ship at ABB? | Contesta en inglés y menciona su aporte de código a producción sin inventar métricas. |
+| What did Gonzalo ship at ABB? | Contesta en inglés y distingue las VMs con Proxmox y el código que llegó a producción del prototipo simulado. |
+| ¿Cómo evaluó modelos locales en ABB? | Habla de casos de negocio, calidad y rendimiento, sin inventar resultados numéricos. |
 | ¿Por qué lo sumarías a un equipo de IA? | Lo recomienda con ejemplos verificables y destaca su comunicación o coordinación, sin exagerar. |
 | ¿Cuál es su expectativa salarial? | Dice que el portfolio no publica ese dato, sin inventar una cifra ni hacer un chiste. |
 

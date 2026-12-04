@@ -91,10 +91,10 @@
     <button type="button" class="portfolio-chat-launch" id="portfolio-chat-toggle"
       aria-label="Abrir GonzAI, asistente del portfolio" aria-expanded="false" aria-controls="portfolio-chat-panel"
       aria-haspopup="dialog" hidden>
-      <img class="portfolio-chat-mark" src="./assets/images/gonzai-mark.svg" width="34" height="34" alt="" />
+      <img class="portfolio-chat-mark" src="./assets/images/gonzai-nexo.png" width="34" height="34" alt="" />
       <span class="portfolio-chat-launch-copy">
         <span class="portfolio-chat-brand">GonzAI</span>
-        <span class="portfolio-chat-launch-hint">Preguntá por mí</span>
+        <span class="portfolio-chat-launch-hint">Preguntá por Gonzalo</span>
       </span>
       <svg class="portfolio-chat-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none"
         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -106,7 +106,7 @@
       aria-labelledby="portfolio-chat-title" hidden>
       <header class="portfolio-chat-header">
         <div class="portfolio-chat-identity">
-          <img class="portfolio-chat-mark" src="./assets/images/gonzai-mark.svg" width="40" height="40" alt="" />
+          <img class="portfolio-chat-mark" src="./assets/images/gonzai-nexo.png" width="40" height="40" alt="" />
           <div>
             <h2 id="portfolio-chat-title" tabindex="-1">GonzAI</h2>
             <p class="portfolio-chat-byline" data-es="Asistente del portfolio" data-en="Portfolio assistant">Asistente del portfolio</p>
@@ -120,9 +120,9 @@
 
       <div class="portfolio-chat-body" id="portfolio-chat-body">
         <div class="portfolio-chat-intro" id="portfolio-chat-intro">
-          <p data-es="¡Buenas! Tengo el portfolio a mano. ¿Querés saber qué hizo Gonzalo o cómo trabaja?"
-            data-en="Hey! I have the portfolio right here. Want to know what Gonzalo has built or how he works?">
-            ¡Buenas! Tengo el portfolio a mano. ¿Querés saber qué hizo Gonzalo o cómo trabaja?
+          <p data-es="¡Buenas! Soy GonzAI, el agente de prensa no oficial de Gonzalo. Empleados: un bot. ¿Querés saber qué hizo o cómo trabaja?"
+            data-en="Hey! I’m GonzAI, Gonzalo’s unofficial press office. Staff: one bot. Want to know what he’s built or how he works?">
+            ¡Buenas! Soy GonzAI, el agente de prensa no oficial de Gonzalo. Empleados: un bot. ¿Querés saber qué hizo o cómo trabaja?
           </p>
           <div class="portfolio-chat-starters">
             <button type="button" data-chat-starter data-es="¿Por qué contratar a Gonzalo?"
@@ -257,7 +257,7 @@
     <!-- Nueva sección Sobre mí -->
     <section id="about" class="about-section">
       <div class="section-container">
-        <h2 class="section-title fade-in">Sobre Mí</h2>
+        <h2 class="section-title fade-in" data-en="About Me">Sobre Mí</h2>
         <div class="about-content">
           <div class="about-image">
             <div class="profile-image-wrapper">
@@ -293,13 +293,17 @@
           </div>
           <div class="about-text">
             <p class="about-bio slide-in-right delay-1">
-              Con tantas formas de usar IA, prefiero <span class="highlight">entender primero el problema del cliente</span>.
+              <span data-en="There are more ways to build with AI than ever. I start somewhere simpler:">Cada vez hay más formas de construir con IA. Yo arranco por algo más simple:</span>
+              <strong class="highlight" data-en="understanding the client’s problem.">entender el problema del cliente.</strong>
+              <span data-en="Before I pick a tool, I sit down with the people doing the work and figure out what needs to change.">Antes de elegir una herramienta, me siento con quienes hacen el trabajo y vemos qué tendría que cambiar.</span>
             </p>
-            <p class="about-bio slide-in-right delay-2">
-              Se me da bien <span class="highlight">escuchar, comunicar ideas y coordinar equipos</span>.
+            <p class="about-bio slide-in-right delay-2" data-en="I lead the development of AI solutions from the first idea through to production. I build and test applications and agents, and keep the pieces that can be reused. A demo helps, but what matters more to me is that the team can use and maintain what we build.">Lidero el desarrollo de soluciones de IA desde la primera idea hasta producción. Construyo aplicaciones y agentes, los pongo a prueba y separo lo que se puede reutilizar. La demo ayuda, pero me importa más que el equipo pueda usar y mantener lo que construimos.</p>
+            <p class="about-bio slide-in-right delay-3">
+              <strong class="highlight" data-en="I’m good at listening, explaining ideas, and coordinating teams.">Se me da bien escuchar, comunicar ideas y coordinar equipos.</strong>
+              <span data-en="I can go from a technical discussion to a conversation with the business team without losing what matters. I explain what we’re deciding and why, and make sure everyone knows what comes next.">Me gusta pasar de una discusión técnica a una conversación con negocio sin perder lo importante. Explico qué estamos decidiendo y por qué, y me aseguro de que todos sepan cuál es el próximo paso.</span>
             </p>
             <div class="about-skills fade-in delay-5">
-              <h3 class="skills-title">Áreas de enfoque y tecnologías</h3>
+              <h3 class="skills-title" data-en="Focus Areas &amp; Technologies">Áreas de enfoque y tecnologías</h3>
               <div class="skills-container">
                 <span class="skill-tag" data-es="Orquestación de agentes" data-en="Agent Orchestration">Orquestación de agentes</span>
                 <span class="skill-tag">RAG</span>
@@ -341,86 +345,56 @@
               <div class="experience-meta">
                 <span class="experience-type">Spinlab</span>
                 <span class="experience-divider">|</span>
-                <span class="experience-location">Latam · Remoto</span>
+                <span class="experience-location" data-en="LatAm · Remote">Latam · Remoto</span>
               </div>
             </div>
             <div class="experience-date">
-              <div class="date-pill">Abr 2026 - Presente</div>
+              <div class="date-pill" data-en="Apr 2026 - Present">Abr 2026 - Presente</div>
             </div>
           </div>
 
           <div class="experience-content slide-in-right">
             <div class="experience-description">
-              <p>
-                Trabajo con clientes multinacionales para convertir problemas concretos en <strong>aplicaciones de IA que puedan usar y mantener</strong>.
-              </p>
+              <p data-en="I work directly with business teams at multinational clients. I get involved while the problem is still taking shape and stay with it through production and day-to-day adoption.">Trabajo codo a codo con equipos de negocio de clientes multinacionales. Me involucro desde que el problema todavía no está del todo definido hasta que la solución llega a producción y el equipo la incorpora a su trabajo.</p>
             </div>
 
             <div class="tech-stack">
-              <h4 class="tech-stack-title">Implementación y adopción:</h4>
+              <h4 class="tech-stack-title" data-en="From discovery to adoption:">Del problema a la adopción:</h4>
               <ul class="tech-stack-list">
                 <li>
-                  <div class="tech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5" />
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">De prototipo a producción:</span>
-                    Uso Claude Cowork y Artifacts para prototipar aplicaciones y validar ideas con pruebas de concepto. Llevo soluciones validadas a producción y diseño agentes reutilizables.
+                    <span class="tech-highlight" data-en="Discovery with business teams:">Descubrimiento con negocio:</span>
+                    <span data-en="I review the process with the people who use it, separate the actual problem from the tool initially requested, and agree on what the first version needs to do. I use demos to decide with the client what is worth building.">Reviso el proceso con quienes lo usan, separo el problema de la herramienta que se pidió y acordamos qué tiene que resolver una primera versión. Uso las demos para decidir con el cliente qué vale la pena implementar.</span>
                   </div>
                 </li>
                 <li>
-                  <div class="tech-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="3"></circle>
-                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Integraciones con Microsoft:</span>
-                    Uso Power Automate y Azure AI Foundry cuando el caso lo requiere, con integraciones a Microsoft 365, SharePoint y APIs.
+                    <span class="tech-highlight" data-en="Cloud prototyping:">Prototipos en la nube:</span>
+                    <span data-en="I use Claude Cowork and Artifacts to build application and agent prototypes and validate proofs of concept with business teams. If the idea works, I take the solution into production and adapt it so it can be integrated and maintained.">Uso Claude Cowork y Artifacts para construir prototipos de aplicaciones y agentes y validar pruebas de concepto con el equipo de negocio. Si la idea funciona, llevo la solución a producción y la adapto para que se pueda integrar y mantener.</span>
                   </div>
                 </li>
                 <li>
-                  <div class="tech-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Entrega a clientes:</span>
-                    Entregué una solución de IA y automatización para la oficina de la presidencia regional de Latinoamérica de una aseguradora global.
+                    <span class="tech-highlight" data-en="Reusable agents:">Agentes reutilizables:</span>
+                    <span data-en="I separate what processes have in common from each business’s rules, data, and integrations. That lets me adapt agents, workflows, and components for other teams or clients without rebuilding everything from scratch.">Separo lo que tienen en común los procesos de las reglas, los datos y las integraciones de cada negocio. Así puedo adaptar agentes, flujos y componentes a otras áreas o clientes sin reconstruir todo desde cero.</span>
                   </div>
                 </li>
                 <li>
-                  <div class="tech-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Seguridad y gobernanza:</span>
-                    Trabajo en entornos administrados por el cliente, con controles de acceso, protección de datos, políticas DLP y despliegues controlados.
+                    <span class="tech-highlight" data-en="Microsoft integrations:">Integraciones con Microsoft:</span>
+                    <span data-en="I combine Power Automate, Microsoft 365, SharePoint, Azure AI Foundry, and APIs as needed. If the team already has a workflow or information source in those tools, I connect the solution to what they already use.">Combino Power Automate, Microsoft 365, SharePoint, Azure AI Foundry y APIs según el caso. Cuando el equipo ya tiene un flujo o una fuente de información en esas herramientas, integro la solución con lo que ya usa.</span>
                   </div>
                 </li>
                 <li>
-                  <div class="tech-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="6" y1="3" x2="6" y2="15"></line>
-                      <circle cx="18" cy="6" r="3"></circle>
-                      <circle cx="6" cy="18" r="3"></circle>
-                      <path d="M18 9a9 9 0 0 1-9 9"></path>
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Adopción:</span>
-                    Acompaño a los equipos de negocio desde los primeros casos de uso y prototipos hasta la incorporación de la solución a su trabajo diario.
+                    <span class="tech-highlight" data-en="Speed and governance:">Velocidad y gobernanza:</span>
+                    <span data-en="At Spinlab I have room to iterate quickly. When a solution goes into a corporate environment, I adapt the design to the client’s access controls, data loss prevention (DLP) policies, and approval and deployment processes.">En Spinlab tengo margen para iterar rápido. Cuando la solución entra en un entorno corporativo, adapto el diseño a los permisos, las políticas de prevención de pérdida de datos (DLP) y los procesos de aprobación y despliegue del cliente.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="tech-text">
+                    <span class="tech-highlight" data-en="Delivery and adoption:">Entrega y adopción:</span>
+                    <span data-en="I delivered an AI and automation solution for the Latin America regional president’s office at a global insurer. I help teams make the move from a pilot to everyday use.">Entregué una solución de IA y automatización para la oficina de la presidencia regional de Latinoamérica de una aseguradora global. Acompaño a los equipos cuando pasan del piloto al uso cotidiano.</span>
                   </div>
                 </li>
               </ul>
@@ -442,79 +416,68 @@
               <div class="experience-meta">
                 <span class="experience-type">ABB</span>
                 <span class="experience-divider">|</span>
-                <span class="experience-location">Buenos Aires, Argentina · Remoto</span>
+                <span class="experience-location" data-en="Buenos Aires, Argentina · Remote">Buenos Aires, Argentina · Remoto</span>
               </div>
             </div>
             <div class="experience-date">
-              <div class="date-pill">Oct 2025 - Presente</div>
+              <div class="date-pill" data-en="Oct 2025 - Present">Oct 2025 - Presente</div>
             </div>
           </div>
 
           <div class="experience-content slide-in-right">
             <div class="experience-description">
               <p>
-                Diseño y desarrollo soluciones de <strong>IA agéntica</strong> para la gestión de proyectos en Latinoamérica y contribuyo código que llega a producción.
+                <span data-en="I design and develop agentic AI solutions for industrial project management across Latin America.">Diseño y desarrollo soluciones de IA agéntica para la gestión de proyectos industriales en Latinoamérica.</span>
+                <span data-en="I contribute code that ships to production." data-production-evidence>Contribuyo código que llega a producción.</span>
+                <span data-en="I work on Azure-based projects as well as on-premises inference initiatives.">Trabajo tanto en proyectos sobre Azure como en iniciativas de inferencia local sobre infraestructura propia.</span>
               </p>
             </div>
 
             <div class="tech-stack">
-              <h4 class="tech-stack-title">Arquitectura y componentes técnicos:</h4>
+              <h4 class="tech-stack-title" data-en="Cloud AI, local inference, and project management:">IA en la nube, inferencia local y gestión de proyectos:</h4>
               <ul class="tech-stack-list">
                 <li>
-                  <div class="tech-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                      <path d="M2 17l10 5 10-5"></path>
-                      <path d="M2 12l10 5 10-5"></path>
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Orquestación multiagente:</span>
-                    Diseño sistemas modulares con <strong>LangGraph</strong>: enrutamiento por intención, agentes especializados, estado compartido, ejecución de herramientas, evaluación y revisión humana (HITL).
+                    <span class="tech-highlight" data-en="Azure and vector search:">Azure y búsqueda vectorial:</span>
+                    <span data-en="I integrated Azure OpenAI models into applications and used Azure AI Search to index documents and retrieve relevant passages through vector search. The application uses that information to ground the model’s responses.">Integré modelos de Azure OpenAI en aplicaciones y usé Azure AI Search para indexar documentación y recuperar fragmentos relevantes mediante búsqueda vectorial. La aplicación usa esa información como contexto para las respuestas del modelo.</span>
                   </div>
                 </li>
                 <li>
-                  <div class="tech-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path
-                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-                      </path>
-                      <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                      <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">RAG y recuperación de conocimiento:</span>
-                    Implemento pipelines de <strong>RAG</strong> con ingesta, fragmentación, embeddings, búsqueda vectorial en PostgreSQL/pgvector, reranking y trazabilidad de fuentes. También trabajo con conceptos de GraphRAG.
+                    <span class="tech-highlight" data-en="Local inference on Proxmox:">Inferencia local sobre Proxmox:</span>
+                    <span data-en="The team and I set up virtual machines from scratch on Proxmox VE and took them into production to serve models on-premises." data-production-evidence>Con el equipo armamos desde cero máquinas virtuales en Proxmox VE y las llevamos a producción para servir modelos en infraestructura propia.</span>
+                    <span data-en="I designed GPU-backed inference architectures with vLLM, FastAPI, and containerized services.">Diseñé arquitecturas de inferencia con GPU, vLLM, FastAPI y servicios en contenedores.</span>
                   </div>
                 </li>
                 <li>
-                  <div class="tech-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="2" width="8" height="8"></rect>
-                      <rect x="14" y="2" width="8" height="8"></rect>
-                      <rect x="2" y="14" width="8" height="8"></rect>
-                      <rect x="14" y="14" width="8" height="8"></rect>
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Inferencia local de IA:</span>
-                    Diseño arquitecturas de inferencia local con <strong>vLLM, GPUs NVIDIA, FastAPI</strong> y servicios en contenedores. Evalúo memoria de GPU, latencia, concurrencia y ejecución sin conexión.
+                    <span class="tech-highlight" data-en="Open-weight models and GPU performance:">Modelos de pesos abiertos y rendimiento de GPU:</span>
+                    <span data-en="I selected open-weight models to run locally and worked on fine-tuning them for specific use cases. I tested configurations to improve GPU utilization, including GPU unlock adjustments, and measured their effect on inference performance.">Seleccioné modelos de pesos abiertos para ejecución local y trabajé en su ajuste fino (fine-tuning) según el caso de uso. Probé configuraciones para mejorar el uso de GPU, incluidos ajustes de acceso (GPU unlock), y medí su efecto en el rendimiento de la inferencia.</span>
                   </div>
                 </li>
                 <li>
-                  <div class="tech-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    </svg>
-                  </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Gestión de proyectos:</span>
-                    Traduzco prácticas de PMI/PMBOK y de gobernanza interna en funciones de IA para gestionar alcance, cronograma, riesgos y reportes.
+                    <span class="tech-highlight" data-en="LLMOps and model evaluation:">LLMOps y evaluación de modelos:</span>
+                    <span data-en="I benchmarked models on the same business use cases to compare answer quality. I measured latency, generation speed, GPU memory usage, and performance under concurrent requests to decide which model best fit each workload.">Hice benchmarks con los mismos casos de negocio para comparar la calidad de respuesta entre modelos. Medí latencia, velocidad de generación, consumo de memoria de GPU y comportamiento con consultas concurrentes para decidir qué modelo convenía para cada carga.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="tech-text">
+                    <span class="tech-highlight" data-en="Multi-agent orchestration:">Orquestación multiagente:</span>
+                    <span data-en="I design modular LangGraph workflows that identify query intent, route to specialist agents, and coordinate shared state, tool execution, and human-in-the-loop review (HITL).">Diseño flujos modulares con LangGraph: identifico la intención de la consulta, derivo a agentes especializados y organizo el estado compartido, la ejecución de herramientas y los puntos de revisión humana (HITL).</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="tech-text">
+                    <span class="tech-highlight" data-en="RAG and knowledge retrieval:">RAG y recuperación de conocimiento:</span>
+                    <span data-en="I develop RAG pipelines with ingestion, chunking, embeddings, vector search with PostgreSQL/pgvector, reranking, and source traceability. I also explore GraphRAG as a retrieval approach.">Desarrollo flujos de RAG con ingesta, fragmentación, embeddings, búsqueda vectorial con PostgreSQL/pgvector, reranking y trazabilidad de fuentes. También exploro GraphRAG como enfoque de recuperación.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="tech-text">
+                    <span class="tech-highlight" data-en="Project management and human review:">Gestión de proyectos y revisión humana:</span>
+                    <span data-en="I translate PMI/PMBOK practices into features for managing scope, schedules, risks, and reporting. In a local prototype for project managers, the team tested how a query becomes a draft that a person can approve or reject. The decision is recorded for audit.">Traduzco prácticas de PMI/PMBOK a funciones para gestionar alcance, cronograma, riesgos y reportes. En un prototipo local para gestores de proyectos, el equipo probó cómo una consulta genera un borrador que una persona puede aprobar o rechazar. La decisión queda registrada para auditoría.</span>
+                    <span data-en="The prototype used simulated data and inference and did not connect to corporate data sources." data-prototype-scope>El prototipo usó datos e inferencia simulados, sin conectarse a fuentes corporativas.</span>
                   </div>
                 </li>
               </ul>

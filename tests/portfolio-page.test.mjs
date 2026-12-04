@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { parse } from 'parse5';
+
+const base = new URL('../', import.meta.url);
+const page = parse(readFileSync(new URL('index.html', base), 'utf8'));
+
+function* walk(node) {
+  yield node;
+  for (const child of node.childNodes || []) yield* walk(child);
+}
+
+const attribute = (node, name) => node.attrs?.find((attr) => attr.name === name)?.value;
+const byId = (id) => [...walk(page)].find((node) => attribute(node, 'id') === id);
+const byClass = (root, name) => [...walk(root)].filter((node) => attribute(node, 'class')?.split(/\s+/).includes(name));
+const content = (root) => [...walk(root)].map((node) => node.value || '').join(' ').replace(/\s+/g, ' ').trim();
+const english = (root) => [...walk(root)].map((node) => attribute(node, 'data-en')).filter(Boolean).join(' ');
+
+test('both GonzAI logos use the selected transparent image at their existing sizes', () => {
+  const button = byId('portfolio-chat-toggle');
+  const header = byClass(byId('portfolio-chat-panel'), 'portfolio-chat-header')[0];
+  for (const [container, size] of [[button, '34'], [header, '40']]) {
+    const [mark] = byClass(container, 'portfolio-chat-mark');
+    assert.equal(mark.tagName, 'img');
+    assert.equal(attribute(mark, 'width'), size);
+    assert.equal(attribute(mark, 'height'), size);
+    assert.equal(attribute(mark, 'alt'), '');
+    assert.equal(attribute(mark, 'src'), './assets/images/gonzai-nexo.png');
+    const png = readFileSync(new URL(attribute(mark, 'src'), base));
+    assert.equal(png.subarray(1, 4).toString(), 'PNG');
+    assert.equal(png[25], 6); // PNG color type RGBA, including transparency.
+  }
+});
+
+test('the public page carries the expanded content for both languages in the same order', () => {
+  const employers = byClass(byId('experience'), 'experience-showcase');
+  assert.deepEqual(employers.slice(0, 2).map((node) => attribute(node, 'id')), ['spinlab-engineer', 'abb-trainee']);
+
+  const about = byClass(byId('about'), 'about-bio');
+  assert.equal(about.length, 3);
+  assert.match(about.map(content).join(' '), /entender el problema del cliente.*Lidero.*coordinar equipos/);
+  assert.match(about.map(english).join(' '), /understanding the client’s problem.*lead the development.*coordinating teams/);
+
+  const spinlabEnglish = english(employers[0]);
+  assert.match(spinlabEnglish, /business teams.*Claude Cowork and Artifacts.*Reusable agents.*Power Automate.*SharePoint.*DLP/);
+
+  const abbEnglish = english(employers[1]);
+  assert.match(abbEnglish, /Azure OpenAI.*Azure AI Search.*vector search.*Proxmox VE.*GPU-backed inference/);
+  assert.doesNotMatch(abbEnglish + content(employers[1]), /NVIDIA|\b(?:RTX|RX)\s*\d{4}/i);
+  assert.match(abbEnglish, /Open-weight models.*fine-tuning.*GPU unlock.*LLMOps and model evaluation.*business use cases/);
+  assert.match(abbEnglish, /a draft that a person can approve or reject.*simulated data and inference/);
+});

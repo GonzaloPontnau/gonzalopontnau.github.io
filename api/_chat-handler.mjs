@@ -1,6 +1,7 @@
 import { isIP } from 'node:net';
 import { contextFor, loadPortfolio } from './_portfolio-context.mjs';
 import { buildPortfolioPrompt, replyLanguage } from './_chat-prompt.mjs';
+import { renderPortfolioReply } from './_chat-voice.mjs';
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = 'openai/gpt-oss-20b';
@@ -128,11 +129,12 @@ export function createPortfolioChat({
     }
 
     const { question, previousQuestions, language } = input;
+    const responseLanguage = replyLanguage(question, language);
     let systemMessage;
     try {
       systemMessage = buildPortfolioPrompt(
         contextFor(getPortfolio(), question, previousQuestions),
-        replyLanguage(question, language)
+        responseLanguage
       );
     } catch {
       logError('portfolio-chat: context unavailable');
@@ -172,7 +174,8 @@ export function createPortfolioChat({
       const data = await upstream.json();
       const message = data.choices?.[0]?.message?.content;
       if (typeof message !== 'string' || !message.trim()) return fail(502, 'empty_reply');
-      return json(200, { answer: message.trim().slice(0, 2600) });
+      const answer = renderPortfolioReply(message, question, responseLanguage);
+      return answer ? json(200, { answer }) : fail(502, 'empty_reply');
     } catch {
       logError(timeout.aborted ? 'portfolio-chat: provider timeout' : 'portfolio-chat: provider response failed');
       return timeout.aborted ? fail(504, 'provider_timeout') : fail(502, 'provider_unavailable');

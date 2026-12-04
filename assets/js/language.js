@@ -39,32 +39,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // Sección de experiencia
     'experience': {
       'es': {
-        'title': 'Experiencia Laboral',
-        'spinlabEngineer': {
-          'role': 'Forward Deployed Engineer',
-          'type': 'Spinlab',
-          'location': 'Latam · Remoto',
-          'period': 'Abr 2026 - Presente',
-          'description1': 'Trabajo con clientes multinacionales para convertir problemas concretos en <strong>aplicaciones de IA que puedan usar y mantener</strong>.',
-          'stack_title': 'Implementación y adopción:',
-          'tech1': '<span class="tech-highlight">De prototipo a producción:</span> Uso Claude Cowork y Artifacts para prototipar aplicaciones y validar ideas con pruebas de concepto. Llevo soluciones validadas a producción y diseño agentes reutilizables.',
-          'tech2': '<span class="tech-highlight">Integraciones con Microsoft:</span> Uso Power Automate y Azure AI Foundry cuando el caso lo requiere, con integraciones a Microsoft 365, SharePoint y APIs.',
-          'tech3': '<span class="tech-highlight">Entrega a clientes:</span> Entregué una solución de IA y automatización para la oficina de la presidencia regional de Latinoamérica de una aseguradora global.',
-          'tech4': '<span class="tech-highlight">Seguridad y gobernanza:</span> Trabajo en entornos administrados por el cliente, con controles de acceso, protección de datos, políticas DLP y despliegues controlados.',
-          'tech5': '<span class="tech-highlight">Adopción:</span> Acompaño a los equipos de negocio desde los primeros casos de uso y prototipos hasta la incorporación de la solución a su trabajo diario.'
-        },
-        'abbIntern': {
-          'role': 'AI Engineer Intern',
-          'type': 'ABB',
-          'location': 'Buenos Aires, Argentina · Remoto',
-          'period': 'Oct 2025 - Presente',
-          'description1': 'Diseño y desarrollo soluciones de <strong>IA agéntica</strong> para la gestión de proyectos en Latinoamérica y contribuyo código que llega a producción.',
-          'stack_title': 'Arquitectura y componentes técnicos:',
-          'tech1': '<span class="tech-highlight">Orquestación multiagente:</span> Diseño sistemas modulares con <strong>LangGraph</strong>: enrutamiento por intención, agentes especializados, estado compartido, ejecución de herramientas, evaluación y revisión humana (HITL).',
-          'tech2': '<span class="tech-highlight">RAG y recuperación de conocimiento:</span> Implemento pipelines de <strong>RAG</strong> con ingesta, fragmentación, embeddings, búsqueda vectorial en PostgreSQL/pgvector, reranking y trazabilidad de fuentes. También trabajo con conceptos de GraphRAG.',
-          'tech3': '<span class="tech-highlight">Inferencia local de IA:</span> Diseño arquitecturas de inferencia local con <strong>vLLM, GPUs NVIDIA, FastAPI</strong> y servicios en contenedores. Evalúo memoria de GPU, latencia, concurrencia y ejecución sin conexión.',
-          'tech4': '<span class="tech-highlight">Gestión de proyectos:</span> Traduzco prácticas de PMI/PMBOK y de gobernanza interna en funciones de IA para gestionar alcance, cronograma, riesgos y reportes.'
-        },
         'aiQualityAnalyst': {
           'role': 'Analista de calidad de IA',
           'type': 'Outlier · Independiente',
@@ -79,32 +53,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       },
       'en': {
-        'title': 'Work Experience',
-        'spinlabEngineer': {
-          'role': 'Forward Deployed Engineer',
-          'type': 'Spinlab',
-          'location': 'Latam · Remote',
-          'period': 'Apr 2026 - Present',
-          'description1': 'I work with multinational clients to turn real problems into <strong>AI applications they can use and maintain</strong>.',
-          'stack_title': 'Implementation & Adoption:',
-          'tech1': '<span class="tech-highlight">From prototype to production:</span> I use Claude Cowork and Artifacts to prototype applications and validate ideas with proofs of concept. I take validated solutions into production and design reusable agents.',
-          'tech2': '<span class="tech-highlight">Microsoft integrations:</span> I use Power Automate and Azure AI Foundry where it makes sense, with integrations across Microsoft 365, SharePoint, and APIs.',
-          'tech3': '<span class="tech-highlight">Client Delivery:</span> I delivered an AI and automation solution for the office of the Regional President for Latin America at a global insurance company.',
-          'tech4': '<span class="tech-highlight">Security & Governance:</span> I work in client-managed environments with access controls, data protection, DLP policies, and controlled deployments.',
-          'tech5': '<span class="tech-highlight">Adoption:</span> I help business teams move from early use cases and prototypes to solutions they use in their daily work.'
-        },
-        'abbIntern': {
-          'role': 'AI Engineer Intern',
-          'type': 'ABB',
-          'location': 'Buenos Aires, Argentina · Remote',
-          'period': 'Oct 2025 - Present',
-          'description1': 'I design and develop <strong>agentic AI</strong> solutions for project management across Latin America and contribute code that ships to production.',
-          'stack_title': 'Architecture & Technical Components:',
-          'tech1': '<span class="tech-highlight">Multi-Agent Orchestration:</span> I design modular systems with <strong>LangGraph</strong>: intent routing, specialized agents, shared state, tool execution, evaluation, and human-in-the-loop review (HITL).',
-          'tech2': '<span class="tech-highlight">RAG & Knowledge Retrieval:</span> I implement <strong>RAG</strong> pipelines with ingestion, chunking, embeddings, PostgreSQL/pgvector search, reranking, and source traceability. I also work with GraphRAG concepts.',
-          'tech3': '<span class="tech-highlight">Local AI Inference:</span> I design local inference architectures with <strong>vLLM, NVIDIA GPUs, FastAPI</strong>, and containerized services. I evaluate GPU memory, latency, concurrency, and offline operation.',
-          'tech4': '<span class="tech-highlight">Project Management:</span> I translate PMI/PMBOK practices and internal governance into AI capabilities for scope, schedules, risks, and reporting.'
-        },
         'aiQualityAnalyst': {
           'role': 'AI Quality Analyst',
           'type': 'Outlier · Freelance',
@@ -136,21 +84,6 @@ document.addEventListener("DOMContentLoaded", function () {
         'btnProjects': 'Projects',
         'btnEducation': 'Education',
         'btnContact': 'Contact me'
-      }
-    },
-    // About section
-    'about': {
-      'es': {
-        'title': 'Sobre Mí',
-        'bio1': 'Con tantas formas de usar IA, prefiero <span class="highlight">entender primero el problema del cliente</span>.',
-        'bio2': 'Se me da bien <span class="highlight">escuchar, comunicar ideas y coordinar equipos</span>.',
-        'skillsTitle': 'Áreas de enfoque y tecnologías'
-      },
-      'en': {
-        'title': 'About Me',
-        'bio1': 'With so many ways to build with AI, I start by <span class="highlight">understanding the client’s problem</span>.',
-        'bio2': 'I’m good at <span class="highlight">listening, explaining ideas, and coordinating teams</span>.',
-        'skillsTitle': 'Focus Areas & Technologies'
       }
     },
     // Projects section
@@ -423,11 +356,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   };
 
-  // Actualizar el estado del botón para reflejar el idioma actual
+  // The visible HTML is the Spanish source when only data-en is provided.
+  const spanishSource = new WeakMap();
   function updateDeclarativeTranslations() {
-    document.querySelectorAll('[data-es][data-en]').forEach((element) => {
-      const translatedValue = element.getAttribute(`data-${currentLang}`);
-      if (translatedValue !== null) element.textContent = translatedValue;
+    document.querySelectorAll('[data-en]').forEach((element) => {
+      if (!spanishSource.has(element)) {
+        spanishSource.set(element, element.getAttribute('data-es') ?? element.textContent.trim());
+      }
+      element.textContent = currentLang === 'en' ? element.getAttribute('data-en') : spanishSource.get(element);
     });
   }
 
@@ -521,9 +457,6 @@ document.addEventListener("DOMContentLoaded", function () {
       // === Hero section ===
       updateHeroSection();
 
-      // === About section ===
-      updateAboutSection();
-
       // === Experience section ===
       updateExperienceSection();
 
@@ -581,68 +514,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function updateAboutSection() {
-    if (elementExists('#about .section-title')) {
-      document.querySelector('#about .section-title').textContent = translations.about[currentLang].title;
-    }
-
-    const aboutBios = document.querySelectorAll('.about-bio');
-    if (aboutBios.length >= 1) aboutBios[0].innerHTML = translations.about[currentLang].bio1;
-    if (aboutBios.length >= 2) aboutBios[1].innerHTML = translations.about[currentLang].bio2;
-
-    if (elementExists('.skills-title')) {
-      document.querySelector('.skills-title').textContent = translations.about[currentLang].skillsTitle;
-    }
-  }
-
   function updateExperienceSection() {
-    if (elementExists('#experience .section-title')) {
-      document.querySelector('#experience .section-title').textContent =
-        translations.experience[currentLang].title;
-    }
-
-    // Spinlab Engineer
-    if (elementExists('#spinlab-engineer')) {
-      const exp = translations.experience[currentLang].spinlabEngineer;
-      const el = document.querySelector('#spinlab-engineer');
-      if (el.querySelector('.experience-title')) el.querySelector('.experience-title').textContent = exp.role;
-      if (el.querySelector('.experience-type')) el.querySelector('.experience-type').textContent = exp.type;
-      if (el.querySelector('.experience-location')) el.querySelector('.experience-location').textContent = exp.location;
-      if (el.querySelector('.date-pill')) el.querySelector('.date-pill').textContent = exp.period;
-
-      const descs = el.querySelectorAll('.experience-description p');
-      if (descs.length >= 1) descs[0].innerHTML = exp.description1;
-
-      if (el.querySelector('.tech-stack-title')) el.querySelector('.tech-stack-title').textContent = exp.stack_title;
-
-      const techTexts = el.querySelectorAll('.tech-text');
-      for (const [index, element] of techTexts.entries()) {
-        const translation = exp['tech' + (index + 1)];
-        if (translation) element.innerHTML = translation;
-      }
-    }
-
-    // ABB Intern
-    if (elementExists('#abb-trainee')) {
-      const exp = translations.experience[currentLang].abbIntern;
-      const el = document.querySelector('#abb-trainee');
-      if (el.querySelector('.experience-title')) el.querySelector('.experience-title').textContent = exp.role;
-      if (el.querySelector('.experience-type')) el.querySelector('.experience-type').textContent = exp.type;
-      if (el.querySelector('.experience-location')) el.querySelector('.experience-location').textContent = exp.location;
-      if (el.querySelector('.date-pill')) el.querySelector('.date-pill').textContent = exp.period;
-
-      const descs = el.querySelectorAll('.experience-description p');
-      if (descs.length >= 1) descs[0].innerHTML = exp.description1;
-
-      if (el.querySelector('.tech-stack-title')) el.querySelector('.tech-stack-title').textContent = exp.stack_title;
-
-      const techTexts = el.querySelectorAll('.tech-text');
-      if (techTexts.length >= 1) techTexts[0].innerHTML = exp.tech1;
-      if (techTexts.length >= 2) techTexts[1].innerHTML = exp.tech2;
-      if (techTexts.length >= 3) techTexts[2].innerHTML = exp.tech3;
-      if (techTexts.length >= 4) techTexts[3].innerHTML = exp.tech4;
-    }
-
     // AI Quality Analyst
     if (elementExists('#ai-quality-analyst')) {
       const exp = translations.experience[currentLang].aiQualityAnalyst;

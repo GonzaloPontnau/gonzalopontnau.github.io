@@ -26,10 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
     es: {
       open: 'Abrir GonzAI, asistente del portfolio',
       collapse: 'Cerrar GonzAI',
-      introHint: 'Preguntá por mí',
+      introHint: 'Preguntá por Gonzalo',
       launchReady: 'Respuesta lista',
-      contactNavigation: 'Te llevé a Contacto. Ahí podés escribirle a Gonzalo por correo o desde el formulario.',
-      sectionNavigation: 'Te llevé a esa sección del portfolio.',
+      contactNavigation: 'Te llevé a Contacto. Ahí podés escribirle a Gonzalo por correo o desde el formulario. Que no se diga que mi oficina de prensa no atiende.',
+      sectionNavigation: 'Te llevé a esa sección del portfolio. También hago de guía: la oficina de prensa tiene un solo empleado.',
       sectionLinks: {
         about: 'Ver Sobre mí', experience: 'Ver Experiencia', projects: 'Ver Proyectos',
         education: 'Ver Educación', contact: 'Ir a Contacto'
@@ -49,10 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
     en: {
       open: 'Open GonzAI, the portfolio assistant',
       collapse: 'Close GonzAI',
-      introHint: 'Ask about me',
+      introHint: 'Ask about Gonzalo',
       launchReady: 'Reply ready',
-      contactNavigation: 'I took you to Contact. You can reach Gonzalo by email or through the form there.',
-      sectionNavigation: 'I took you to that section of the portfolio.',
+      contactNavigation: 'I took you to Contact. You can reach Gonzalo by email or through the form there. Even a one-bot press office has to make itself useful.',
+      sectionNavigation: 'I took you to that section of the portfolio. I give tours too: the press office is a one-bot operation.',
       sectionLinks: {
         about: 'View About Me', experience: 'View Experience', projects: 'View Projects',
         education: 'View Education', contact: 'Go to Contact'

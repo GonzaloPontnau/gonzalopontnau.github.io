@@ -4,6 +4,7 @@ import { parse } from 'parse5';
 
 const NON_CONTENT = new Set(['script', 'style', 'svg', 'noscript', 'template']);
 const BUDGET = 5600;
+const PRODUCTION_QUESTION = /\b(?:produccion|production|ship(?:s|ped|ping)?|deploy\w*|despleg\w*|despliegue\w*|went live)\b/;
 
 const attribute = (node, key) => (node?.attrs || []).find(({ name }) => name === key)?.value;
 const hidden = (node) => NON_CONTENT.has(node.tagName) || attribute(node, 'hidden') !== undefined ||
@@ -31,6 +32,9 @@ function visibleText(node) {
 const clean = (text) => text.replace(/\s+/g, ' ').trim();
 const list = (node, name) => byClass(node, name).map((child) => clean(visibleText(child))).filter(Boolean);
 const get = (node, name) => list(node, name)[0] || '';
+const marked = (node, marker) => [...descendants(node)]
+  .filter((child) => attribute(child, marker) !== undefined)
+  .map((child) => clean(visibleText(child))).filter(Boolean);
 
 function clip(text, max) {
   if (text.length <= max) return text;
@@ -52,7 +56,9 @@ export function readPortfolio(html) {
       kind: 'Experiencia',
       title: [get(card, 'experience-type'), get(card, 'experience-title'), get(card, 'date-pill')].filter(Boolean).join(' — '),
       summary: paragraphs[0] || clean(visibleText(description)),
-      details: [...paragraphs.slice(1), ...list(card, 'tech-text')].join('\n')
+      details: [...paragraphs.slice(1), ...list(card, 'tech-text')].join('\n'),
+      productionEvidence: marked(card, 'data-production-evidence'),
+      prototypeScope: marked(card, 'data-prototype-scope')
     };
   });
 
@@ -87,7 +93,8 @@ const commonWords = new Set(['que', 'del', 'the', 'for', 'una', 'con', 'por', 'a
   'candidato', 'candidate', 'ingeniero', 'engineer', 'sobre', 'about', 'cuales', 'quien', 'son']);
 
 function words(text) {
-  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu) || [];
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+    .replace(/\bspin[\s-]+lab\b/g, 'spinlab').match(/[\p{L}\p{N}]+/gu) || [];
 }
 
 function terms(text) {
@@ -127,15 +134,16 @@ export function contextFor(portfolio, question, previousQuestions = []) {
   const scope = related || direct;
   if (scope.length === 1) {
     const [card] = scope;
-    // The ABB summary confirms a code contribution to production, but the
-    // architecture bullets do not identify which parts were deployed there.
-    const needsProductionEvidence = card.title.startsWith('ABB — ') &&
-      words(question).some((word) => /^(?:ship(?:ped)?|deploy\w*|production|produccion|despleg\w*|entreg\w*|public\w*)$/.test(word));
-    const details = needsProductionEvidence ?
-      'Dato confirmado: contribuyó código que llegó a producción. El portfolio no especifica cuáles fueron los componentes desplegados.' :
-      card.details;
-    return clip(['Perfil: ' + portfolio.name, 'Experiencia: ' + card.title, card.summary, details]
-      .filter(Boolean).join('\n\n'), BUDGET);
+    const header = ['Perfil: ' + portfolio.name, 'Experiencia: ' + card.title];
+    if (card.productionEvidence?.length && PRODUCTION_QUESTION.test(words(question).join(' '))) {
+      // Other tools, experiments and architecture on the same card aren't proof of deployment.
+      const confirmed = ['Producción confirmada (no atribuyas el despliegue a componentes no identificados):',
+        ...card.productionEvidence].join('\n');
+      const prototype = card.prototypeScope?.length &&
+        ['Alcance del prototipo (no demuestra despliegue):', ...card.prototypeScope].join('\n');
+      return clip([...header, confirmed, prototype].filter(Boolean).join('\n\n'), BUDGET);
+    }
+    return clip([...header, card.summary, card.details].filter(Boolean).join('\n\n'), BUDGET);
   }
 
   const lines = (cards, limit) => cards.filter((card) => card.title).map(({ title, summary }) =>

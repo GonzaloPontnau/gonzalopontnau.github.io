@@ -24,8 +24,10 @@ GonzAI usa el contenido textual público del index.html del mismo despliegue: pe
 proyectos, formación, certificaciones y contacto. No lee el contenido de los PDF ni navega por sitios
 externos. No hay una ficha paralela ni una lista de frases que reconocer.
 
-GPT-OSS interpreta la intención y devuelve una respuesta y los IDs de las acciones pertinentes
-en una sola consulta a /api/portfolio-chat. El servidor y el navegador verifican esos IDs
+GPT-OSS recibe siempre el índice completo de temas, los enlaces públicos y detalle relevante.
+Interpreta la intención y devuelve una respuesta y los IDs de las acciones pertinentes.
+Si necesita más evidencia, puede consultar hasta dos fichas completas en una lectura adicional.
+El servidor y el navegador verifican los IDs
 contra el HTML: las URLs, los archivos y el correo salen de los enlaces ya publicados.
 El chat puede ofrecer LinkedIn, GitHub, ambos CV (o uno si se especifica idioma), demos,
 repositorios y certificados; también puede desplazar la página a una sección o tarjeta concreta.

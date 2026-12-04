@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parse } from 'parse5';
-import { readPortfolio } from '../api/_portfolio-context.mjs';
+import { detailsFor, readPortfolio } from '../api/_portfolio-context.mjs';
 import { createPortfolioChat } from '../api/_chat-handler.mjs';
 import { buildPortfolioPrompt } from '../api/_chat-prompt.mjs';
 import { publicAction } from '../assets/js/portfolio-chat-actions.mjs';
@@ -37,7 +37,7 @@ const makeChat = (overrides) => createPortfolioChat({
 });
 const groqReply = (answer, plan = {}) => Response.json({
   choices: [{ message: { content: JSON.stringify({
-    answer, language: 'es', actions: [], scrollTo: 'none', ...plan
+    answer, mode: 'answer', language: 'es', actions: [], scrollTo: 'none', readMore: [], ...plan
   }), reasoning: 'not returned' } }]
 });
 
@@ -135,10 +135,12 @@ test('calls GPT-OSS once per question with a stable shared prompt and forwards o
       assert(body.max_completion_tokens <= 1000);
       assert.deepEqual(body.messages.map((message) => message.role), ['system', 'user']);
       assert.equal(body.messages[0].content, buildPortfolioPrompt(facts));
-      assert.match(body.messages[0].content, /no prueba un despliegue/);
+      assert.match(body.messages[0].content, /distinguí el prototipo simulado/);
+      assert(body.messages[0].content.length < facts.text.length, 'Catalog and summaries should not repeat every full card');
       const visitorInput = JSON.parse(body.messages[1].content);
       assert.equal(visitorInput.question, testCase.question);
       assert.equal(visitorInput.pageLanguage, 'es');
+      assert.equal(visitorInput.readingAgain, false);
       assert.deepEqual(visitorInput.history[0], {
         question: '¿Dónde está su perfil completo?', answer: 'Acá tenés el perfil y ambos PDF.',
         language: 'es', actions: ['cv-es', 'cv-en', 'linkedin']
@@ -150,8 +152,8 @@ test('calls GPT-OSS once per question with a stable shared prompt and forwards o
       assert.deepEqual(schema.properties.actions.items.enum, [...facts.actions.keys()]);
       assert(schema.properties.scrollTo.enum.includes('contact'));
       assert(!schema.properties.scrollTo.enum.includes('linkedin'));
-      return groqReply('[[SERIO]] Link.', {
-        actions: [testCase.expected], language: testCase.expected === 'cv-en' ? 'en' : 'es'
+      return groqReply('', {
+        mode: 'delivery', actions: [testCase.expected], language: 'es'
       });
     }
   });
@@ -170,6 +172,50 @@ test('calls GPT-OSS once per question with a stable shared prompt and forwards o
     assert.equal(data.scrollTo, null);
   }
   assert.equal(calls, cases.length);
+});
+
+test('looks up details anywhere in the full corpus without dropping topics or turning ranking into intent rules', () => {
+  assert.equal(facts.topics.size, [...facts.actions.values()].filter(action => action.kind === 'section').length);
+  for (const id of facts.topics.keys()) assert(facts.directory.includes(id), id);
+  const registry = buildPortfolioPrompt(facts);
+  assert.match(registry, /Introduc|Agent Skills/);
+  assert.match(registry, /certificado de Agent Skills/);
+  assert.match(registry, /Visualizador de criptomonedas/);
+  assert.match(detailsFor(facts, { question: 'What did Gonzalo use Proxmox VE for at ABB?' }), /máquinas virtuales/);
+  assert.match(detailsFor(facts, { question: 'detalle del curso de Go', readMore: ['digital-house-go'] }), /Panic\/Recover/);
+});
+
+test('lets the model read exact public cards once, without accepting additional or unregistered lookups', async () => {
+  const sent = [];
+  const chat = makeChat({ fetcher: async (target, options) => {
+    const { messages } = JSON.parse(options.body);
+    const input = JSON.parse(messages[1].content);
+    sent.push(input);
+    if (!input.readingAgain) return groqReply('', {
+      mode: 'lookup', readMore: ['not-registered', 'digital-house-go', 'mcp-certificate', 'gym-ai']
+    });
+    return groqReply('[[SERIO]] Vio recuperación de errores en Go.', { scrollTo: 'digital-house-go' });
+  } });
+  const response = await chat(request({ question: 'Me interesa entender qué vio sobre recuperación' }));
+  assert.equal(response.status, 200);
+  assert.equal(sent.length, 2);
+  assert.match(sent[1].evidence, /Panic\/Recover/);
+  assert.match(sent[1].evidence, /mcp-certificate/);
+  assert.doesNotMatch(sent[1].evidence, /not-registered|gym-ai/);
+  assert.equal((await response.json()).scrollTo, 'digital-house-go');
+});
+
+test('localizes a link delivery to the conversation, not the language of the requested PDF', async () => {
+  const chat = makeChat({ fetcher: async () => groqReply('', {
+    mode: 'delivery', language: 'en', actions: ['cv-en'], scrollTo: 'portfolio-top'
+  }) });
+  const first = await chat(request({
+    question: 'Solo el que puedo pasar a un recruiter que no entiende español',
+    history: [{ question: '¿Dónde descargo el perfil completo?', answer: 'Acá tenés.', actions: ['cv-es','cv-en','linkedin'], language: 'es' }]
+  }));
+  assert.deepEqual(await first.json(), { answer: 'Acá tenés.', language: 'es', actions: ['cv-en'], scrollTo: null });
+  const second = await chat(request({ question: 'Can you send me the English résumé?' }));
+  assert.deepEqual(await second.json(), { answer: 'Here you go.', language: 'en', actions: ['cv-en'], scrollTo: null });
 });
 
 test('adds a repeatable link to the chosen section and rejects unknown or external automatic destinations', async () => {
@@ -237,8 +283,8 @@ test('keeps complete Markdown tables, emphasis and lists before appending the as
   const markdown = '### **Comparación**\n\n| Empresa | Enfoque |\n| --- | --- |\n| ABB | Inferencia |\n| Spinlab | Agentes |\n\n- *Pruebas* en ambos casos.';
   const chat = makeChat({ fetcher: async (target, options) => {
     const { messages } = JSON.parse(options.body);
-    assert.match(messages[0].content, /tabla con encabezado/);
-    assert.match(messages[0].content, /«CVs» es el plural de CV/);
+    assert.match(messages[0].content, /tablas Markdown con encabezado/);
+    assert.match(messages[0].content, /CVs no es CSV/);
     return groqReply(markdown);
   } });
   const result = await chat(request({ question: 'Compará ABB y Spinlab en una tabla' }));

@@ -27,14 +27,16 @@ test('the reported LinkedIn question reaches the model with the actual profile a
       assert.equal(format.type, 'json_schema');
       assert.equal(format.json_schema.strict, true);
       return Response.json({ choices: [{ message: { content: JSON.stringify({
-        answer: 'Acá tenés el perfil de Gonzalo en LinkedIn.',
+        mode: 'delivery',
+        answer: 'El perfil de Gonzalo es https://www.linkedin.com/in/gonzalopontnau',
         language: 'es',
         actions: ['linkedin'],
+        readMore: [],
         scrollTo: 'none'
       }) } }] });
     }
   });
   const response = await chat(request({ question: 'Cual es el perfil de linkedin', language: 'es' }));
   assert.equal(response.status, 200);
-  assert.deepEqual((await response.json()).actions, ['linkedin']);
+  assert.deepEqual(await response.json(), { answer: 'Acá tenés.', language: 'es', actions: ['linkedin'], scrollTo: null });
 });

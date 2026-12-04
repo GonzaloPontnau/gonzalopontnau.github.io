@@ -1,6 +1,6 @@
 import { isIP } from 'node:net';
-import { loadPortfolio } from './_portfolio-context.mjs';
-import { buildPortfolioPrompt, portfolioAnswerSchema } from './_chat-prompt.mjs';
+import { detailsFor, loadPortfolio } from './_portfolio-context.mjs';
+import { buildPortfolioPrompt, localeHint, portfolioAnswerSchema } from './_chat-prompt.mjs';
 import { renderPortfolioReply } from './_chat-voice.mjs';
 import {
   HISTORY_ACTION_LIMIT, HISTORY_SNIPPET_LIMIT, HISTORY_TURNS, resolvePortfolioActions
@@ -70,8 +70,9 @@ function readPlan(message) {
   if (typeof message !== 'string' || !message.trim()) return null;
   try {
     const plan = JSON.parse(message);
-    return typeof plan?.answer === 'string' && plan.answer.trim() &&
-      ['es', 'en'].includes(plan.language) && Array.isArray(plan.actions) && typeof plan.scrollTo === 'string'
+    return typeof plan?.answer === 'string' && ['delivery', 'answer', 'lookup'].includes(plan.mode) &&
+      ['es', 'en'].includes(plan.language) && Array.isArray(plan.actions) && typeof plan.scrollTo === 'string' &&
+      Array.isArray(plan.readMore)
       ? plan : null;
   } catch {
     return null;
@@ -169,50 +170,76 @@ export function createPortfolioChat({
     }
 
     const timeout = AbortSignal.timeout(10_000);
+    const signal = AbortSignal.any([request.signal, timeout]);
     try {
+      const replyLocale = localeHint(question, history.at(-1)?.language || language);
       const userMessage = {
         question,
         pageLanguage: language,
+        replyLocale,
         history: history.map((turn) => ({
           ...turn, actions: resolvePortfolioActions(turn, portfolio.actions).actions
         }))
       };
-      const upstream = await fetcher(GROQ_ENDPOINT, {
-        method: 'POST',
-        redirect: 'error',
-        headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
-        signal: AbortSignal.any([request.signal, timeout]),
-        body: JSON.stringify({
-          model: MODEL,
-          messages: [
-            { role: 'system', content: systemMessage },
-            { role: 'user', content: JSON.stringify(userMessage) }
-          ],
-          response_format: responseFormat,
-          reasoning_effort: 'low',
-          include_reasoning: false,
-          max_completion_tokens: 900,
-          temperature: 0.25,
-          stream: false
-        })
-      });
+      const getPlan = async (readMore = []) => {
+        const readingAgain = readMore.length > 0;
+        const upstream = await fetcher(GROQ_ENDPOINT, {
+          method: 'POST',
+          redirect: 'error',
+          headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+          signal,
+          body: JSON.stringify({
+            model: MODEL,
+            messages: [
+              { role: 'system', content: systemMessage },
+              { role: 'user', content: JSON.stringify({
+                ...userMessage, evidence: detailsFor(portfolio, { question, history, readMore }), readingAgain
+              }) }
+            ],
+            response_format: responseFormat,
+            reasoning_effort: 'low',
+            include_reasoning: false,
+            max_completion_tokens: 820,
+            temperature: 0.15,
+            stream: false
+          })
+        });
 
-      if (upstream.status === 429) {
-        headers.set('Retry-After', String(retrySeconds(upstream.headers.get('Retry-After'))));
-        return fail(429, 'groq_limit');
+        if (upstream.status === 429) {
+          headers.set('Retry-After', String(retrySeconds(upstream.headers.get('Retry-After'))));
+          return { failure: fail(429, 'groq_limit') };
+        }
+        if (!upstream.ok) {
+          // Log status only, never the key, questions, prompts or upstream error bodies.
+          logError('portfolio-chat: provider returned ' + upstream.status);
+          return { failure: [401, 403].includes(upstream.status)
+            ? fail(503, 'chat_unavailable') : fail(502, 'provider_unavailable') };
+        }
+        const data = await upstream.json();
+        const choice = data.choices?.[0];
+        const plan = choice?.finish_reason === 'length' ? null : readPlan(choice?.message?.content);
+        return plan ? { plan } : { failure: fail(502, 'invalid_agent_reply') };
+      };
+
+      let result = await getPlan();
+      if (result.failure) return result.failure;
+      if (result.plan.mode === 'lookup') {
+        const ids = [...new Set(result.plan.readMore)].filter(id => portfolio.topics.has(id)).slice(0, 2);
+        if (ids.length) result = await getPlan(ids);
+        if (result.failure) return result.failure;
       }
-      if (!upstream.ok) {
-        // Log status only, never the key, questions, prompts or upstream error bodies.
-        logError('portfolio-chat: provider returned ' + upstream.status);
-        return [401, 403].includes(upstream.status) ? fail(503, 'chat_unavailable') : fail(502, 'provider_unavailable');
+      const { plan } = result;
+      if (plan.mode === 'lookup') {
+        const answer = replyLocale === 'es' ? 'No encontré ese dato en el portfolio.' : 'I couldn’t find that in the portfolio.';
+        return json(200, { answer, language: replyLocale, actions: [], scrollTo: null });
       }
-      const data = await upstream.json();
-      const choice = data.choices?.[0];
-      const plan = choice?.finish_reason === 'length' ? null : readPlan(choice?.message?.content);
-      if (!plan) return fail(502, 'invalid_agent_reply');
-      const answer = renderPortfolioReply(plan.answer, question, plan.language);
-      return answer ? json(200, { answer, language: plan.language, ...resolvePortfolioActions(plan, portfolio.actions) })
-        : fail(502, 'empty_reply');
+      const delivery = plan.mode === 'delivery';
+      const actions = resolvePortfolioActions(delivery ? { actions: plan.actions } : plan, portfolio.actions);
+      const locale = delivery ? replyLocale : localeHint(plan.answer, plan.language);
+      const answer = delivery && actions.actions.length
+        ? (locale === 'es' ? 'Acá tenés.' : 'Here you go.')
+        : renderPortfolioReply(plan.answer, question, locale);
+      return answer ? json(200, { answer, language: locale, ...actions }) : fail(502, 'empty_reply');
     } catch {
       logError(timeout.aborted ? 'portfolio-chat: provider timeout' : 'portfolio-chat: provider response failed');
       return timeout.aborted ? fail(504, 'provider_timeout') : fail(502, 'provider_unavailable');

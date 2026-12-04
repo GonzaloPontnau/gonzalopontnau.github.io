@@ -1,8 +1,11 @@
+import { resolveChatNavigation } from './portfolio-chat-navigation.mjs';
+
 document.addEventListener('DOMContentLoaded', () => {
   const widget = document.getElementById('portfolio-chat');
   if (!widget) return;
 
   const toggle = widget.querySelector('#portfolio-chat-toggle');
+  const hint = toggle.querySelector('.portfolio-chat-launch-hint');
   const panel = widget.querySelector('#portfolio-chat-panel');
   const close = widget.querySelector('#portfolio-chat-close');
   const title = widget.querySelector('#portfolio-chat-title');
@@ -21,7 +24,17 @@ document.addEventListener('DOMContentLoaded', () => {
     location.hostname === 'gonzalopontnau.github.io' ? 'https://gonzalopontnau.vercel.app' + route : route;
   const copy = {
     es: {
-      close: 'Cerrar chat',
+      open: 'Abrir GonzAI, asistente del portfolio',
+      collapse: 'Cerrar GonzAI',
+      introHint: 'Preguntá por mí',
+      launchThinking: 'Preparando respuesta…',
+      launchReady: 'Respuesta lista',
+      launchError: 'Sin respuesta',
+      sectionLinks: {
+        about: 'Ver Sobre mí', experience: 'Ver Experiencia', projects: 'Ver Proyectos',
+        education: 'Ver Educación', contact: 'Ir a Contacto'
+      },
+      close: 'Cerrar GonzAI',
       log: 'Conversación',
       input: 'Tu pregunta',
       send: 'Enviar pregunta',
@@ -34,7 +47,17 @@ document.addEventListener('DOMContentLoaded', () => {
       connection: 'No pude responder ahora. Probá de nuevo en un momento.'
     },
     en: {
-      close: 'Close chat',
+      open: 'Open GonzAI, the portfolio assistant',
+      collapse: 'Close GonzAI',
+      introHint: 'Ask about me',
+      launchThinking: 'Preparing a reply…',
+      launchReady: 'Reply ready',
+      launchError: 'No reply',
+      sectionLinks: {
+        about: 'View About Me', experience: 'View Experience', projects: 'View Projects',
+        education: 'View Education', contact: 'Go to Contact'
+      },
+      close: 'Close GonzAI',
       log: 'Conversation',
       input: 'Your question',
       send: 'Send question',
@@ -51,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let previousQuestions = [];
   let pending = false;
   let feedbackKey = null;
+  let launchStatus = null;
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'es';
 
   function setFeedback(key) {
@@ -63,12 +87,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function syncLanguage() {
     const labels = copy[language()];
+    syncToggleLabel();
     close.setAttribute('aria-label', labels.close);
     log.setAttribute('aria-label', labels.log);
     input.setAttribute('aria-label', labels.input);
     input.placeholder = labels.placeholder;
     send.setAttribute('aria-label', labels.send);
+    for (const link of log.querySelectorAll('[data-chat-section]')) {
+      link.textContent = labels.sectionLinks[link.dataset.chatSection];
+    }
     setFeedback(feedbackKey);
+  }
+
+  function syncToggleLabel() {
+    const labels = copy[language()];
+    const status = panel.hidden && launchStatus ? labels[launchStatus] : '';
+    toggle.setAttribute('aria-label', panel.hidden ? [labels.open, status].filter(Boolean).join('. ') : labels.collapse);
+    hint.textContent = status || labels.introHint;
+  }
+
+  function setLaunchStatus(status) {
+    launchStatus = status;
+    syncToggleLabel();
   }
 
   function syncControls() {
@@ -92,16 +132,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function setOpen(open) {
+  function setOpen(open, { restoreFocus = true } = {}) {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
+    if (open) launchStatus = null;
+    syncToggleLabel();
     syncViewport();
     if (open) {
       title.focus({ preventScroll: true });
+      body.scrollTop = body.scrollHeight;
       if (!endpoint) setFeedback('localFile');
-    } else {
+    } else if (restoreFocus) {
       toggle.focus({ preventScroll: true });
     }
+  }
+
+  function showSection(section) {
+    setOpen(false, { restoreFocus: false });
+    const target = section.querySelector('h2') || section;
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    const hash = '#' + section.id;
+    if (location.hash !== hash) history.pushState(history.state, '', hash);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  function addSectionLink(message, section) {
+    const link = document.createElement('a');
+    link.className = 'portfolio-chat-section-link';
+    link.href = '#' + section.id;
+    link.dataset.chatSection = section.id;
+    link.textContent = copy[language()].sectionLinks[section.id];
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showSection(section);
+    });
+    message.append(link);
+    if (!panel.hidden) body.scrollTop = body.scrollHeight;
   }
 
   function appendMessage(content, visitor) {
@@ -122,14 +191,22 @@ document.addEventListener('DOMContentLoaded', () => {
   async function ask(raw, { fromStarter = false } = {}) {
     const question = raw.trim();
     if (!question || pending || !endpoint) return;
+    const navigation = resolveChatNavigation(question);
+    const section = navigation && document.getElementById(navigation.section);
     pending = true;
     input.value = '';
     syncControls();
     setFeedback('thinking');
-    // A suggestion shouldn't bring up the mobile keyboard just to read the reply.
-    (fromStarter ? title : input).focus({ preventScroll: true });
     intro.hidden = true;
     const submitted = appendMessage(question, true);
+    if (section && navigation.automatic) {
+      // Make the destination usable without the floating panel covering it.
+      showSection(section);
+      setLaunchStatus('launchThinking');
+    } else {
+      // A suggestion shouldn't bring up the mobile keyboard just to read the reply.
+      (fromStarter ? title : input).focus({ preventScroll: true });
+    }
     let errorKey = 'connection';
 
     try {
@@ -151,16 +228,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const data = await response.json();
       if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error('Empty answer');
-      appendMessage(data.answer, false);
+      const reply = appendMessage(data.answer, false);
+      if (section) addSectionLink(reply, section);
       previousQuestions = [...previousQuestions, question].slice(-2);
       // The thread is useful while reading, but is not persisted or allowed to grow indefinitely.
       while (log.childElementCount > 24) log.firstElementChild.remove();
       setFeedback(null);
+      if (launchStatus) setLaunchStatus('launchReady');
     } catch {
       submitted.remove();
       intro.hidden = log.childElementCount > 0;
       if (!input.value) input.value = question;
       setFeedback(errorKey);
+      if (launchStatus) setLaunchStatus('launchError');
     } finally {
       pending = false;
       syncControls();

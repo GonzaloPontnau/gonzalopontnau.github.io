@@ -6,7 +6,7 @@
   <title>Gonzalo Martín Pontnau — Applied AI Engineer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Gonzalo Pontnau, Applied AI Engineer. Diseño e integro agentes, automatizaciones y sistemas de IA reutilizables para flujos de trabajo empresariales." />
+    content="Gonzalo Pontnau, Applied AI Engineer. Diseño aplicaciones y agentes de IA reutilizables, desde la prueba de concepto hasta producción." />
   <link rel="canonical" href="https://gonzalopontnau.github.io/" />
 
   <!-- Open Graph / Facebook -->
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://gonzalopontnau.github.io/" />
   <meta property="og:title" content="Gonzalo Martín Pontnau — Applied AI Engineer" />
   <meta property="og:description"
-    content="Gonzalo Pontnau, Applied AI Engineer. Diseño e integro agentes, automatizaciones y sistemas de IA reutilizables para flujos de trabajo empresariales." />
+    content="Gonzalo Pontnau, Applied AI Engineer. Diseño aplicaciones y agentes de IA reutilizables, desde la prueba de concepto hasta producción." />
   <meta property="og:image" content="https://gonzalopontnau.github.io/assets/images/enterprise-ai-banner.jpg" />
   <meta property="og:image:width" content="1400" />
   <meta property="og:image:height" content="350" />
@@ -25,7 +25,7 @@
   <meta property="twitter:url" content="https://gonzalopontnau.github.io/" />
   <meta property="twitter:title" content="Gonzalo Martín Pontnau — Applied AI Engineer" />
   <meta property="twitter:description"
-    content="Gonzalo Pontnau, Applied AI Engineer. Diseño e integro agentes, automatizaciones y sistemas de IA reutilizables para flujos de trabajo empresariales." />
+    content="Gonzalo Pontnau, Applied AI Engineer. Diseño aplicaciones y agentes de IA reutilizables, desde la prueba de concepto hasta producción." />
   <meta property="twitter:image" content="https://gonzalopontnau.github.io/assets/images/enterprise-ai-banner.jpg" />
   <meta property="twitter:image:alt" content="Enterprise AI · Forward Deployed Engineering · Agents, Integrations and Reusable Systems · From discovery to deployment" />
 
@@ -46,7 +46,7 @@
         { "@type": "Organization", "name": "Spinlab" },
         { "@type": "Organization", "name": "ABB" }
       ],
-      "description": "Diseño e integro agentes, automatizaciones y sistemas de IA reutilizables para flujos de trabajo empresariales."
+      "description": "Diseño aplicaciones y agentes de IA reutilizables, desde la prueba de concepto hasta producción."
     }
   </script>
 
@@ -89,21 +89,28 @@
 
   <div class="portfolio-chat" id="portfolio-chat">
     <button type="button" class="portfolio-chat-launch" id="portfolio-chat-toggle"
-      aria-expanded="false" aria-controls="portfolio-chat-panel" aria-haspopup="dialog" hidden>
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20.5 10.5a7.5 7.5 0 0 1-7.5 7.5H9l-4.5 3v-4.5A7.5 7.5 0 0 1 9 3h4a7.5 7.5 0 0 1 7.5 7.5Z" />
-        <path d="M9 10.5h.01m3 0h.01m3 0h.01" stroke-width="2.5" />
+      aria-label="Abrir GonzAI, asistente del portfolio" aria-expanded="false" aria-controls="portfolio-chat-panel"
+      aria-haspopup="dialog" hidden>
+      <img class="portfolio-chat-mark" src="./assets/images/gonzai-mark.svg" width="34" height="34" alt="" />
+      <span class="portfolio-chat-launch-copy">
+        <span class="portfolio-chat-brand">GonzAI</span>
+        <span class="portfolio-chat-launch-hint">Preguntá por mí</span>
+      </span>
+      <svg class="portfolio-chat-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none"
+        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m4 10 4-4 4 4" />
       </svg>
-      <span data-es="Preguntá por Gonzalo" data-en="Ask about Gonzalo">Preguntá por Gonzalo</span>
     </button>
 
     <div class="portfolio-chat-panel" id="portfolio-chat-panel" role="dialog"
       aria-labelledby="portfolio-chat-title" hidden>
       <header class="portfolio-chat-header">
-        <div>
-          <p class="portfolio-chat-byline" data-es="Asistente del portfolio" data-en="Portfolio assistant">Asistente del portfolio</p>
-          <h2 id="portfolio-chat-title" tabindex="-1" data-es="Hablemos de Gonzalo" data-en="Let’s talk about Gonzalo">Hablemos de Gonzalo</h2>
+        <div class="portfolio-chat-identity">
+          <img class="portfolio-chat-mark" src="./assets/images/gonzai-mark.svg" width="40" height="40" alt="" />
+          <div>
+            <h2 id="portfolio-chat-title" tabindex="-1">GonzAI</h2>
+            <p class="portfolio-chat-byline" data-es="Asistente del portfolio" data-en="Portfolio assistant">Asistente del portfolio</p>
+          </div>
         </div>
         <button class="portfolio-chat-close" id="portfolio-chat-close" type="button" aria-label="Cerrar chat">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -124,6 +131,8 @@
               data-en="What did he do at Spinlab?">¿Qué hizo en Spinlab?</button>
             <button type="button" data-chat-starter data-es="¿Qué proyectos hizo?"
               data-en="What projects has he built?">¿Qué proyectos hizo?</button>
+            <button type="button" data-chat-starter data-es="¿Cómo contacto a Gonzalo?"
+              data-en="How can I contact Gonzalo?">¿Cómo contacto a Gonzalo?</button>
           </div>
         </div>
         <div class="portfolio-chat-log" id="portfolio-chat-log" role="log"
@@ -140,10 +149,6 @@
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 14 0m-6-6 6 6-6 6" /></svg>
           </button>
         </form>
-        <p class="portfolio-chat-note" data-es="Responde con IA. Tus preguntas se envían a Groq; no compartas datos sensibles."
-          data-en="AI-generated replies. Your questions are sent to Groq; don’t share sensitive information.">
-          Responde con IA. Tus preguntas se envían a Groq; no compartas datos sensibles.
-        </p>
       </div>
     </div>
   </div>
@@ -239,7 +244,7 @@
         <span class="first-name">Gonzalo</span><br />
         <span class="last-name">Pontnau</span>
       </h1>
-      <div class="title">Applied AI Engineer — Flujos de trabajo e integraciones empresariales</div>
+      <div class="title">Applied AI Engineer</div>
       <!-- cv and contact buttom -->
       <div class="button-container">
         <a href="#experience" class="btn">Experiencia</a>
@@ -288,17 +293,10 @@
           </div>
           <div class="about-text">
             <p class="about-bio slide-in-right delay-1">
-              Me gusta probar herramientas de IA y ver qué puedo construir con ellas. Con tantas formas de armar una
-              aplicación, es fácil arrancar por la tecnología.
+              Con tantas formas de usar IA, prefiero <span class="highlight">entender primero el problema del cliente</span>.
             </p>
             <p class="about-bio slide-in-right delay-2">
-              Para mí, lo más importante es <span class="highlight">entender el problema del cliente</span>: qué le complica
-              el día a día y qué le haría el trabajo más fácil. Con eso claro, recién tiene sentido decidir qué construir
-              y con qué herramientas.
-            </p>
-            <p class="about-bio slide-in-right delay-3">
-              <span class="highlight">Se me da bien comunicarme</span>. Me gusta escuchar, ordenar ideas y coordinar al
-              equipo para que todos tengamos claro qué estamos tratando de resolver.
+              Se me da bien <span class="highlight">escuchar, comunicar ideas y coordinar equipos</span>.
             </p>
             <div class="about-skills fade-in delay-5">
               <h3 class="skills-title">Áreas de enfoque y tecnologías</h3>
@@ -354,13 +352,25 @@
           <div class="experience-content slide-in-right">
             <div class="experience-description">
               <p>
-                Trabajo directamente con clientes multinacionales para diseñar, integrar y desplegar soluciones de <strong>IA empresarial y automatización</strong> con tecnologías Microsoft.
+                Trabajo con clientes multinacionales para convertir problemas concretos en <strong>aplicaciones de IA que puedan usar y mantener</strong>.
               </p>
             </div>
 
             <div class="tech-stack">
               <h4 class="tech-stack-title">Implementación y adopción:</h4>
               <ul class="tech-stack-list">
+                <li>
+                  <div class="tech-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5" />
+                    </svg>
+                  </div>
+                  <div class="tech-text">
+                    <span class="tech-highlight">De prototipo a producción:</span>
+                    Uso Claude Cowork y Artifacts para prototipar aplicaciones y validar ideas con pruebas de concepto. Llevo soluciones validadas a producción y diseño agentes reutilizables.
+                  </div>
+                </li>
                 <li>
                   <div class="tech-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
@@ -370,8 +380,8 @@
                     </svg>
                   </div>
                   <div class="tech-text">
-                    <span class="tech-highlight">Flujos e integraciones:</span>
-                    Desarrollo soluciones con Power Automate, AI Builder y Azure AI Foundry, integradas con Microsoft 365, SharePoint y APIs empresariales.
+                    <span class="tech-highlight">Integraciones con Microsoft:</span>
+                    Uso Power Automate y Azure AI Foundry cuando el caso lo requiere, con integraciones a Microsoft 365, SharePoint y APIs.
                   </div>
                 </li>
                 <li>
@@ -1173,7 +1183,7 @@
           </div>
           <div class="badge-content">
             <div class="badge-name">Gonzalo Martín Pontnau</div>
-            <div class="badge-description">Applied AI Engineer — Enterprise Workflows &amp; Integrations</div>
+            <div class="badge-description">Applied AI Engineer</div>
             <div class="badge-description" data-es="Ingeniería en Sistemas · UTN.BA"
               data-en="Systems Engineering · UTN.BA">Ingeniería en Sistemas · UTN.BA</div>
             <div class="badge-location">Buenos Aires, Argentina</div>
@@ -1316,7 +1326,7 @@
   <!-- JavaScript externo optimizado -->
   <script defer src="./assets/js/animations.js"></script>
   <script defer src="./assets/js/language.js"></script>
-  <script defer src="./assets/js/portfolio-chat.js"></script>
+  <script type="module" src="./assets/js/portfolio-chat.js"></script>
   <script defer src="./assets/js/cv-menu.js"></script>
 
   <!-- GSAP & ScrollTrigger -->

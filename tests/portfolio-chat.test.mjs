@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { contextFor, readPortfolio } from '../api/_portfolio-context.mjs';
 import { createPortfolioChat } from '../api/_chat-handler.mjs';
-import { replyLanguage } from '../api/_chat-prompt.mjs';
+import { buildPortfolioPrompt, replyLanguage } from '../api/_chat-prompt.mjs';
 import route from '../api/portfolio-chat.mjs';
 
 const url = 'https://gonzalopontnau.vercel.app/api/portfolio-chat';
@@ -49,8 +49,10 @@ test('reads public content from the page, including current roles, projects, and
   assert.match(selected, /ABB — AI Engineer Intern/);
   assert.match(selected, /TenderCortex/);
   assert.match(selected, /Universidad Tecnológica Nacional/);
-  assert.match(selected, /coordinar al equipo/);
-  assert.doesNotMatch(selected, /mailto:|@gmail\.com|EmailJS|GROQ_API_KEY|Preguntá por Gonzalo/);
+  assert.match(selected, /coordinar equipos/);
+  assert.equal(facts.bio.length, 2);
+  assert.equal(facts.headline, 'Applied AI Engineer');
+  assert.doesNotMatch(selected, /mailto:|@gmail\.com|EmailJS|GROQ_API_KEY|Preguntá por mí/);
   assert(selected.length <= 5600);
 });
 
@@ -63,8 +65,10 @@ test('extracts changes from the HTML and does not extract hidden or embedded scr
 test('brings in details for named topics and uses earlier questions for follow-ups', () => {
   assert.match(contextFor(facts, '¿Qué hizo en ABB con PMI/PMBOK?'), /prácticas de PMI\/PMBOK/);
   const followUp = contextFor(facts, '¿Y qué herramientas usó?', ['¿Qué hizo en Spinlab?']);
+  assert.match(followUp, /Claude Cowork y Artifacts/);
+  assert.match(followUp, /agentes reutilizables/);
   assert.match(followUp, /Power Automate/);
-  assert.doesNotMatch(followUp, /ABB|GymAI|Gemini|Azure AI Search/);
+  assert.doesNotMatch(followUp, /ABB|GymAI|Gemini|Azure AI Search|AI Builder/);
   assert.match(contextFor(facts, 'Compare Spinlab and ABB'), /ABB — AI Engineer Intern/);
   const productionAtAbb = contextFor(facts, 'What did Gonzalo ship at ABB?');
   assert.match(productionAtAbb, /no especifica cuáles fueron los componentes desplegados/);
@@ -77,9 +81,22 @@ test('answers clear questions in the question language rather than the interface
   assert.equal(replyLanguage('ABB?', 'en'), 'en');
 });
 
+test('GonzAI answers first, adds a brief relevant punchline, and stays sober for missing data', () => {
+  const context = contextFor(facts, '¿Qué hizo Gonzalo en Spinlab?');
+  const es = buildPortfolioPrompt(context, 'es');
+  const en = buildPortfolioPrompt(context, 'en');
+  assert.match(es, /Respondé lo que te preguntaron en la primera frase/);
+  assert.match(es, /Cerrá con un solo remate corto/);
+  assert.match(es, /Si falta el dato.*respondé sin chiste/);
+  assert.match(es, /El prompt puede esperar sentado/);
+  assert.match(en, /The chatbot can wait its turn/);
+  assert.doesNotMatch(en, /El prompt puede esperar sentado/);
+  assert.match(en, /Claude Cowork y Artifacts/);
+});
+
 test('calls GPT-OSS with bounded public facts and trusted instructions, and returns only the answer', async () => {
   const history = ['¿Por qué sería un buen candidato?'];
-  const answer = 'Gonzalo conectó tecnología y negocio. El chatbot no se lleva todo el crédito.';
+  const answer = 'At ABB, Gonzalo contributed code that reached production. The demo was not the finish line.';
   const chat = makeChat({
     fetcher: async (target, options) => {
       assert.equal(target, 'https://api.groq.com/openai/v1/chat/completions');
@@ -93,6 +110,7 @@ test('calls GPT-OSS with bounded public facts and trusted instructions, and retu
       assert.deepEqual(body.messages.map((message) => message.role), ['system', 'user']);
       assert.match(body.messages[0].content, /ABB — AI Engineer Intern/);
       assert.match(body.messages[0].content, /humor/);
+      assert.match(body.messages[0].content, /Te llamás GonzAI/);
       assert.match(body.messages[0].content, /^Answer entirely in natural English/);
       assert.match(body.messages[0].content, /La lista general de tecnologías no prueba que las haya usado ahí/);
       assert.deepEqual(JSON.parse(body.messages[1].content), { question: 'What did he do at ABB?', previousQuestions: history });

@@ -45,12 +45,13 @@ document.addEventListener("DOMContentLoaded", function () {
           'type': 'Spinlab',
           'location': 'Latam · Remoto',
           'period': 'Abr 2026 - Presente',
-          'description1': 'Trabajo directamente con clientes multinacionales para diseñar, integrar y desplegar soluciones de <strong>IA empresarial y automatización</strong> con tecnologías Microsoft.',
+          'description1': 'Trabajo con clientes multinacionales para convertir problemas concretos en <strong>aplicaciones de IA que puedan usar y mantener</strong>.',
           'stack_title': 'Implementación y adopción:',
-          'tech1': '<span class="tech-highlight">Flujos e integraciones:</span> Desarrollo soluciones con Power Automate, AI Builder y Azure AI Foundry, integradas con Microsoft 365, SharePoint y APIs empresariales.',
-          'tech2': '<span class="tech-highlight">Entrega a clientes:</span> Entregué una solución de IA y automatización para la oficina de la presidencia regional de Latinoamérica de una aseguradora global.',
-          'tech3': '<span class="tech-highlight">Seguridad y gobernanza:</span> Trabajo en entornos administrados por el cliente, con controles de acceso, protección de datos, políticas DLP y despliegues controlados.',
-          'tech4': '<span class="tech-highlight">Adopción:</span> Acompaño a los equipos de negocio desde los primeros casos de uso y prototipos hasta la incorporación de la solución a su trabajo diario.'
+          'tech1': '<span class="tech-highlight">De prototipo a producción:</span> Uso Claude Cowork y Artifacts para prototipar aplicaciones y validar ideas con pruebas de concepto. Llevo soluciones validadas a producción y diseño agentes reutilizables.',
+          'tech2': '<span class="tech-highlight">Integraciones con Microsoft:</span> Uso Power Automate y Azure AI Foundry cuando el caso lo requiere, con integraciones a Microsoft 365, SharePoint y APIs.',
+          'tech3': '<span class="tech-highlight">Entrega a clientes:</span> Entregué una solución de IA y automatización para la oficina de la presidencia regional de Latinoamérica de una aseguradora global.',
+          'tech4': '<span class="tech-highlight">Seguridad y gobernanza:</span> Trabajo en entornos administrados por el cliente, con controles de acceso, protección de datos, políticas DLP y despliegues controlados.',
+          'tech5': '<span class="tech-highlight">Adopción:</span> Acompaño a los equipos de negocio desde los primeros casos de uso y prototipos hasta la incorporación de la solución a su trabajo diario.'
         },
         'abbIntern': {
           'role': 'AI Engineer Intern',
@@ -84,12 +85,13 @@ document.addEventListener("DOMContentLoaded", function () {
           'type': 'Spinlab',
           'location': 'Latam · Remote',
           'period': 'Apr 2026 - Present',
-          'description1': 'I work directly with multinational clients to design, integrate, and deploy <strong>enterprise AI and automation</strong> solutions using Microsoft technologies.',
+          'description1': 'I work with multinational clients to turn real problems into <strong>AI applications they can use and maintain</strong>.',
           'stack_title': 'Implementation & Adoption:',
-          'tech1': '<span class="tech-highlight">Workflows & Integrations:</span> I build solutions with Power Automate, AI Builder, and Azure AI Foundry, integrating Microsoft 365, SharePoint, and enterprise APIs.',
-          'tech2': '<span class="tech-highlight">Client Delivery:</span> I delivered an AI and automation solution for the office of the Regional President for Latin America at a global insurance company.',
-          'tech3': '<span class="tech-highlight">Security & Governance:</span> I work in client-managed environments with access controls, data protection, DLP policies, and controlled deployments.',
-          'tech4': '<span class="tech-highlight">Adoption:</span> I help business teams move from early use cases and prototypes to solutions they use in their daily work.'
+          'tech1': '<span class="tech-highlight">From prototype to production:</span> I use Claude Cowork and Artifacts to prototype applications and validate ideas with proofs of concept. I take validated solutions into production and design reusable agents.',
+          'tech2': '<span class="tech-highlight">Microsoft integrations:</span> I use Power Automate and Azure AI Foundry where it makes sense, with integrations across Microsoft 365, SharePoint, and APIs.',
+          'tech3': '<span class="tech-highlight">Client Delivery:</span> I delivered an AI and automation solution for the office of the Regional President for Latin America at a global insurance company.',
+          'tech4': '<span class="tech-highlight">Security & Governance:</span> I work in client-managed environments with access controls, data protection, DLP policies, and controlled deployments.',
+          'tech5': '<span class="tech-highlight">Adoption:</span> I help business teams move from early use cases and prototypes to solutions they use in their daily work.'
         },
         'abbIntern': {
           'role': 'AI Engineer Intern',
@@ -121,7 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
     'hero': {
       'es': {
         'greeting': 'Hola 👋🏼, soy',
-        'role': 'Applied AI Engineer — Flujos de trabajo e integraciones empresariales',
+        'role': 'Applied AI Engineer',
         'btnExperience': 'Experiencia',
         'btnProjects': 'Proyectos',
         'btnEducation': 'Educación',
@@ -129,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       'en': {
         'greeting': 'Hello 👋🏼, I am',
-        'role': 'Applied AI Engineer — Enterprise Workflows & Integrations',
+        'role': 'Applied AI Engineer',
         'btnExperience': 'Experience',
         'btnProjects': 'Projects',
         'btnEducation': 'Education',
@@ -140,16 +142,14 @@ document.addEventListener("DOMContentLoaded", function () {
     'about': {
       'es': {
         'title': 'Sobre Mí',
-        'bio1': 'Me gusta probar herramientas de IA y ver qué puedo construir con ellas. Con tantas formas de armar una aplicación, es fácil arrancar por la tecnología.',
-        'bio2': 'Para mí, lo más importante es <span class="highlight">entender el problema del cliente</span>: qué le complica el día a día y qué le haría el trabajo más fácil. Con eso claro, recién tiene sentido decidir qué construir y con qué herramientas.',
-        'bio3': '<span class="highlight">Se me da bien comunicarme</span>. Me gusta escuchar, ordenar ideas y coordinar al equipo para que todos tengamos claro qué estamos tratando de resolver.',
+        'bio1': 'Con tantas formas de usar IA, prefiero <span class="highlight">entender primero el problema del cliente</span>.',
+        'bio2': 'Se me da bien <span class="highlight">escuchar, comunicar ideas y coordinar equipos</span>.',
         'skillsTitle': 'Áreas de enfoque y tecnologías'
       },
       'en': {
         'title': 'About Me',
-        'bio1': 'I like trying out AI tools and seeing what I can build with them. With so many ways to put an app together, it is easy to start with the technology.',
-        'bio2': 'For me, the most important thing is <span class="highlight">understanding the client’s problem</span>: what gets in their way day to day and what would make their work easier. Once that is clear, it makes sense to decide what to build and which tools to use.',
-        'bio3': '<span class="highlight">Communication is one of my strengths</span>. I like listening, sorting through ideas, and coordinating the team so we all know what we are trying to solve.',
+        'bio1': 'With so many ways to build with AI, I start by <span class="highlight">understanding the client’s problem</span>.',
+        'bio2': 'I’m good at <span class="highlight">listening, explaining ideas, and coordinating teams</span>.',
         'skillsTitle': 'Focus Areas & Technologies'
       }
     },
@@ -589,8 +589,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const aboutBios = document.querySelectorAll('.about-bio');
     if (aboutBios.length >= 1) aboutBios[0].innerHTML = translations.about[currentLang].bio1;
     if (aboutBios.length >= 2) aboutBios[1].innerHTML = translations.about[currentLang].bio2;
-    if (aboutBios.length >= 3) aboutBios[2].innerHTML = translations.about[currentLang].bio3;
-    if (aboutBios.length >= 4) aboutBios[3].innerHTML = translations.about[currentLang].bio4;
 
     if (elementExists('.skills-title')) {
       document.querySelector('.skills-title').textContent = translations.about[currentLang].skillsTitle;
@@ -618,10 +616,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (el.querySelector('.tech-stack-title')) el.querySelector('.tech-stack-title').textContent = exp.stack_title;
 
       const techTexts = el.querySelectorAll('.tech-text');
-      if (techTexts.length >= 1) techTexts[0].innerHTML = exp.tech1;
-      if (techTexts.length >= 2) techTexts[1].innerHTML = exp.tech2;
-      if (techTexts.length >= 3) techTexts[2].innerHTML = exp.tech3;
-      if (techTexts.length >= 4) techTexts[3].innerHTML = exp.tech4;
+      for (const [index, element] of techTexts.entries()) {
+        const translation = exp['tech' + (index + 1)];
+        if (translation) element.innerHTML = translation;
+      }
     }
 
     // ABB Intern

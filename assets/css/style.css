@@ -805,10 +805,10 @@ body {
 }
 
 .name-animation {
-    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-size: clamp(2.85rem, 8.5vw, 6rem);
     font-weight: 700;
-    line-height: 1.15;
-    margin-bottom: 0.8rem;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
     font-family: 'Poppins', sans-serif;
     margin: 0 0 0.8rem 0;
     background: linear-gradient(135deg, #00e5ff, #007cf0, #9945ff, #00e5ff);
@@ -2238,10 +2238,6 @@ footer {
             padding-top: 70px;
         }
 
-        .name-animation {
-            font-size: clamp(2.2rem, 4vw, 3rem);
-        }
-
         .title {
             font-size: clamp(1rem, 1.2vw, 1.15rem);
         }
@@ -2282,7 +2278,6 @@ footer {
     }
 
     .name-animation {
-        font-size: clamp(1.8rem, 8vw, 2.4rem);
         margin-bottom: 0.6rem;
     }
 
@@ -2498,10 +2493,6 @@ footer {
 
 /* Dispositivos muy pequeños */
 @media (max-width: 480px) {
-    .name-animation {
-        font-size: clamp(1.6rem, 7vw, 2rem);
-    }
-
     .greeting {
         font-size: 0.85rem;
     }

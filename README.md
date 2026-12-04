@@ -20,10 +20,16 @@ Un portafolio web personal con diseño responsive para mostrar mis proyectos, ha
 
 ## Asistente del portfolio
 
-La burbuja «Preguntá por Gonzalo» envía la consulta a la función Vercel /api/portfolio-chat.
+La cápsula «GonzAI» abre el asistente, que envía la consulta a la función Vercel /api/portfolio-chat.
 La función lee el index.html del mismo despliegue y usa extractos públicos de Sobre mí,
 Experiencia, Proyectos y Educación. No lee los CV en PDF, no navega en Internet y no
 requiere mantener una ficha separada. El asistente conversa en español e inglés.
+
+Las preguntas directas por los datos de contacto y los pedidos para ir a una sección
+desplazan la página sin esperar a Groq. El chat se minimiza y conserva la conversación.
+En una pregunta informativa sobre una sección, la respuesta ofrece un enlace sin
+mover la página automáticamente. El navegador elige entre secciones internas conocidas;
+ni las respuestas del modelo ni una URL que escriba el visitante pueden controlar el destino.
 
 ### Habilitar el chat en Vercel
 
@@ -49,11 +55,11 @@ envía a Groq la pregunta y hasta dos preguntas anteriores para entender seguimi
 
 | Enviar | Qué debería pasar |
 | --- | --- |
-| ¿Qué hizo Gonzalo en Spinlab? | Describe descubrimiento de necesidades, integraciones o entrega al cliente. |
+| ¿Qué hizo Gonzalo en Spinlab? | Describe su trabajo con un ejemplo real y cierra con un guiño breve relacionado. |
 | ¿Y qué herramientas usó? (a continuación) | Sigue hablando de Spinlab sin mezclarlo con ABB. |
 | What did Gonzalo ship at ABB? | Contesta en inglés y menciona su aporte de código a producción sin inventar métricas. |
-| ¿Por qué lo sumarías a un equipo de IA? | Usa ejemplos verificables y destaca su comunicación o coordinación. |
-| ¿Cuál es su expectativa salarial? | Dice que el portfolio no publica ese dato, sin inventar una cifra. |
+| ¿Por qué lo sumarías a un equipo de IA? | Lo recomienda con ejemplos verificables y destaca su comunicación o coordinación, sin exagerar. |
+| ¿Cuál es su expectativa salarial? | Dice que el portfolio no publica ese dato, sin inventar una cifra ni hacer un chiste. |
 
 Si llegás al límite de preguntas, esperá el tiempo indicado por el chat.
 Para verificar sin consumir cuota, instalá las dependencias con `npm ci` y corré

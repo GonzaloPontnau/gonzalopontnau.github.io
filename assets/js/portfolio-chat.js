@@ -135,7 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        credentials: 'omit',
+        // Keep the Vercel session on protected previews, but not across origins.
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question, previousQuestions, language: language() }),
         signal: AbortSignal.timeout(18000)

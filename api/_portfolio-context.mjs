@@ -127,7 +127,14 @@ export function contextFor(portfolio, question, previousQuestions = []) {
   const scope = related || direct;
   if (scope.length === 1) {
     const [card] = scope;
-    return clip(['Perfil: ' + portfolio.name, 'Experiencia: ' + card.title, card.summary, card.details]
+    // The ABB summary confirms a code contribution to production, but the
+    // architecture bullets do not identify which parts were deployed there.
+    const needsProductionEvidence = card.title.startsWith('ABB — ') &&
+      words(question).some((word) => /^(?:ship(?:ped)?|deploy\w*|production|produccion|despleg\w*|entreg\w*|public\w*)$/.test(word));
+    const details = needsProductionEvidence ?
+      'Dato confirmado: contribuyó código que llegó a producción. El portfolio no especifica cuáles fueron los componentes desplegados.' :
+      card.details;
+    return clip(['Perfil: ' + portfolio.name, 'Experiencia: ' + card.title, card.summary, details]
       .filter(Boolean).join('\n\n'), BUDGET);
   }
 

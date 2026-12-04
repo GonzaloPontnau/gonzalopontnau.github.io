@@ -66,6 +66,9 @@ test('brings in details for named topics and uses earlier questions for follow-u
   assert.match(followUp, /Power Automate/);
   assert.doesNotMatch(followUp, /ABB|GymAI|Gemini|Azure AI Search/);
   assert.match(contextFor(facts, 'Compare Spinlab and ABB'), /ABB — AI Engineer Intern/);
+  const productionAtAbb = contextFor(facts, 'What did Gonzalo ship at ABB?');
+  assert.match(productionAtAbb, /no especifica cuáles fueron los componentes desplegados/);
+  assert.doesNotMatch(productionAtAbb, /LangGraph|pgvector|vLLM/);
 });
 
 test('answers clear questions in the question language rather than the interface language', () => {

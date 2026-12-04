@@ -1,6 +1,6 @@
 import { isIP } from 'node:net';
 import { contextFor, loadPortfolio } from './_portfolio-context.mjs';
-import { buildPortfolioPrompt } from './_chat-prompt.mjs';
+import { buildPortfolioPrompt, replyLanguage } from './_chat-prompt.mjs';
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = 'openai/gpt-oss-20b';
@@ -130,7 +130,10 @@ export function createPortfolioChat({
     const { question, previousQuestions, language } = input;
     let systemMessage;
     try {
-      systemMessage = buildPortfolioPrompt(contextFor(getPortfolio(), question, previousQuestions), language);
+      systemMessage = buildPortfolioPrompt(
+        contextFor(getPortfolio(), question, previousQuestions),
+        replyLanguage(question, language)
+      );
     } catch {
       logError('portfolio-chat: context unavailable');
       return fail(503, 'context_unavailable');

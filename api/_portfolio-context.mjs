@@ -86,9 +86,12 @@ const commonWords = new Set(['que', 'del', 'the', 'for', 'una', 'con', 'por', 'a
   'gonzalo', 'pontnau', 'tiene', 'have', 'this', 'what', 'como', 'cual', 'hizo', 'hace', 'trabajo',
   'candidato', 'candidate', 'ingeniero', 'engineer', 'sobre', 'about', 'cuales', 'quien', 'son']);
 
+function words(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu) || [];
+}
+
 function terms(text) {
-  const normalized = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-  return new Set((normalized.match(/[\p{L}\p{N}]+/gu) || []).filter((word) =>
+  return new Set(words(text).filter((word) =>
     word.length >= 2 && !/^\d+$/.test(word) && !commonWords.has(word)));
 }
 
@@ -111,6 +114,23 @@ function detailFor(card, query, maxLength) {
 }
 
 export function contextFor(portfolio, question, previousQuestions = []) {
+  const matchesIn = (text) => {
+    const query = ' ' + words(text).join(' ') + ' ';
+    return portfolio.experience.filter((card) => {
+      const employer = words(card.title.split(' — ')[0]).join(' ');
+      return employer && query.includes(' ' + employer + ' ');
+    });
+  };
+  const direct = matchesIn(question);
+  const related = !direct.length && /^(?:y|and|also)\b/i.test(words(question).join(' ')) ?
+    [...previousQuestions].reverse().map(matchesIn).find((matches) => matches.length) : null;
+  const scope = related || direct;
+  if (scope.length === 1) {
+    const [card] = scope;
+    return clip(['Perfil: ' + portfolio.name, 'Experiencia: ' + card.title, card.summary, card.details]
+      .filter(Boolean).join('\n\n'), BUDGET);
+  }
+
   const lines = (cards, limit) => cards.filter((card) => card.title).map(({ title, summary }) =>
     '- ' + title + (limit && summary ? ': ' + clip(summary, limit) : '')).join('\n');
   const base = [

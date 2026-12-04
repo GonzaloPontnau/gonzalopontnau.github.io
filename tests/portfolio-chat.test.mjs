@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { contextFor, readPortfolio } from '../api/_portfolio-context.mjs';
 import { createPortfolioChat } from '../api/_chat-handler.mjs';
+import { replyLanguage } from '../api/_chat-prompt.mjs';
 import route from '../api/portfolio-chat.mjs';
 
 const url = 'https://gonzalopontnau.vercel.app/api/portfolio-chat';
@@ -63,6 +64,14 @@ test('brings in details for named topics and uses earlier questions for follow-u
   assert.match(contextFor(facts, '¿Qué hizo en ABB con PMI/PMBOK?'), /prácticas de PMI\/PMBOK/);
   const followUp = contextFor(facts, '¿Y qué herramientas usó?', ['¿Qué hizo en Spinlab?']);
   assert.match(followUp, /Power Automate/);
+  assert.doesNotMatch(followUp, /ABB|GymAI|Gemini|Azure AI Search/);
+  assert.match(contextFor(facts, 'Compare Spinlab and ABB'), /ABB — AI Engineer Intern/);
+});
+
+test('answers clear questions in the question language rather than the interface language', () => {
+  assert.equal(replyLanguage('What did Gonzalo ship at ABB?', 'es'), 'en');
+  assert.equal(replyLanguage('¿Qué hizo Gonzalo en Spinlab?', 'en'), 'es');
+  assert.equal(replyLanguage('ABB?', 'en'), 'en');
 });
 
 test('calls GPT-OSS with bounded public facts and trusted instructions, and returns only the answer', async () => {
@@ -81,14 +90,13 @@ test('calls GPT-OSS with bounded public facts and trusted instructions, and retu
       assert.deepEqual(body.messages.map((message) => message.role), ['system', 'user']);
       assert.match(body.messages[0].content, /ABB — AI Engineer Intern/);
       assert.match(body.messages[0].content, /humor/);
-      assert.match(body.messages[0].content, /inglés natural/);
-      assert.match(body.messages[0].content, /An English question requires a fully English answer/);
+      assert.match(body.messages[0].content, /^Answer entirely in natural English/);
       assert.match(body.messages[0].content, /La lista general de tecnologías no prueba que las haya usado ahí/);
       assert.deepEqual(JSON.parse(body.messages[1].content), { question: 'What did he do at ABB?', previousQuestions: history });
       return groqReply(answer);
     }
   });
-  const response = await chat(request({ question: 'What did he do at ABB?', previousQuestions: history, language: 'en' }));
+  const response = await chat(request({ question: 'What did he do at ABB?', previousQuestions: history, language: 'es' }));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
   assert.deepEqual(await response.json(), { answer });

@@ -67,7 +67,7 @@
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 
   <!-- Precargar imágenes críticas con alta prioridad -->
-  <link rel="preload" as="image" href="./assets/images/imagenPerfil.png" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/images/imagenPerfil-720.webp" fetchpriority="high" />
 
   <!-- EmailJS -->
   <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -258,8 +258,8 @@
         <div class="about-content">
           <div class="about-image">
             <div class="profile-image-wrapper">
-              <img id="profile-image" src="./assets/images/imagenPerfil.png" alt="Gonzalo Pontnau"
-                class="profile-image-large zoom-in" loading="eager" decoding="sync" onload="this.style.opacity='1'" />
+              <img id="profile-image" src="./assets/images/imagenPerfil-720.webp" alt="Gonzalo Pontnau"
+                class="profile-image-large" width="720" height="720" fetchpriority="high" decoding="async" />
               <div class="mate-sticker" aria-hidden="true"></div>
             </div>
             <div class="about-social fade-in delay-2">
@@ -336,7 +336,7 @@
           <div class="experience-header">
             <div class="experience-header-content">
               <div class="title-with-logo">
-                <img src="./assets/images/SpinLab-logo.png" alt="SpinLab" class="company-logo spinlab-logo">
+                <img src="./assets/images/SpinLab-logo.png" loading="lazy" decoding="async" alt="SpinLab" class="company-logo spinlab-logo">
                 <h3 class="experience-title">Forward Deployed Engineer</h3>
               </div>
               <div class="experience-meta">
@@ -407,7 +407,7 @@
           <div class="experience-header">
             <div class="experience-header-content">
               <div class="title-with-logo">
-                <img src="./assets/images/ABBlogo.png" alt="ABB" class="company-logo">
+                <img src="./assets/images/ABBlogo-240.webp" alt="ABB" class="company-logo" loading="lazy" decoding="async">
                 <h3 class="experience-title">AI Engineer Intern</h3>
               </div>
               <div class="experience-meta">
@@ -490,7 +490,7 @@
           <div class="experience-header">
             <div class="experience-header-content">
               <div class="title-with-logo">
-                <img src="./assets/images/outlier-logo.png" alt="Outlier" class="company-logo">
+                <img src="./assets/images/outlier-logo.png" loading="lazy" decoding="async" alt="Outlier" class="company-logo">
                 <h3 class="experience-title">AI Quality Analyst</h3>
               </div>
               <div class="experience-meta">
@@ -571,7 +571,8 @@
           <!-- Proyecto 1: TenderCortex (Featured) -->
           <div id="tender-cortex" data-gonzai-section data-gonzai-label="TenderCortex" data-gonzai-label-en="TenderCortex" class="project-card featured-project fade-in">
             <div class="project-image">
-              <video src="./assets/images/demoTenderCortex.mp4" autoplay loop muted playsinline
+              <video data-project-demo data-src="./assets/images/demoTenderCortex.mp4"
+                poster="./assets/images/demoTenderCortex-poster.webp" preload="none" loop muted playsinline
                 title="TenderCortex - Multi-Agent RFP System Demo"></video>
             </div>
             <div class="project-info">
@@ -618,7 +619,8 @@
           <!-- Proyecto 2: GymAI (Featured) -->
           <div id="gym-ai" data-gonzai-section data-gonzai-label="GymAI" data-gonzai-label-en="GymAI" class="project-card featured-project fade-in">
             <div class="project-image">
-              <video src="./assets/images/demoGymAI.mp4" autoplay loop muted playsinline
+              <video data-project-demo data-src="./assets/images/demoGymAI.mp4"
+                poster="./assets/images/demoGymAI-poster.webp" preload="none" loop muted playsinline
                 title="GymAI - Demo"></video>
             </div>
             <div class="project-info">
@@ -664,8 +666,9 @@
           <!-- Proyecto 3: Money Manager -->
           <div id="money-manager" data-gonzai-section data-gonzai-label="Money Manager" data-gonzai-label-en="Money Manager" class="project-card fade-in">
             <div class="project-image">
-              <img src="./assets/images/demo-money-manager.gif" alt="Money Manager Dashboard" loading="lazy"
-                decoding="async" />
+              <video data-project-demo data-src="./assets/images/demo-money-manager.mp4"
+                poster="./assets/images/demo-money-manager-poster.webp" preload="none" loop muted playsinline
+                title="Money Manager Dashboard"></video>
             </div>
             <div class="project-info">
               <h3 class="project-title">Money Manager</h3>
@@ -707,7 +710,8 @@
           <!-- Proyecto 4: Crypto Visualizer -->
           <div class="project-card fade-in delay-1" id="crypto-visualizer" data-gonzai-section data-gonzai-label="Visualizador de criptomonedas" data-gonzai-label-en="Crypto price visualizer">
             <div class="project-image">
-              <video src="./assets/images/demo-cryptoAPI-python.mp4" autoplay loop muted playsinline
+              <video data-project-demo data-src="./assets/images/demo-cryptoAPI-python.mp4"
+                poster="./assets/images/demo-cryptoAPI-python-poster.webp" preload="none" loop muted playsinline
                 title="Visualizador de Criptomonedas"></video>
             </div>
             <div class="project-info">
@@ -752,8 +756,9 @@
           <!-- Proyecto 5: Notes App -->
           <div class="project-card fade-in delay-1" id="notes-app" data-gonzai-section data-gonzai-label="Notes App" data-gonzai-label-en="Notes App">
             <div class="project-image">
-              <img src="./assets/images/demo-app-notas.gif" alt="Notes App - Sistema de Gestión de Notas" loading="lazy"
-                decoding="async" />
+              <video data-project-demo data-src="./assets/images/demo-app-notas.mp4"
+                poster="./assets/images/demo-app-notas-poster.webp" preload="none" loop muted playsinline
+                title="Notes App - Sistema de Gestión de Notas"></video>
             </div>
             <div class="project-info">
               <h3 class="project-title">
@@ -799,8 +804,9 @@
           <!-- Proyecto 6: Sistema Operativo Distribuido -->
           <div class="project-card fade-in delay-2" id="distributed-os" data-gonzai-section data-gonzai-label="Sistema operativo distribuido en Go" data-gonzai-label-en="Distributed operating system in Go">
             <div class="project-image">
-              <img src="./assets/images/SO.gif" alt="Sistema Operativo Distribuido en Go" loading="lazy"
-                decoding="async" />
+              <video data-project-demo data-src="./assets/images/SO.mp4"
+                poster="./assets/images/SO-poster.webp" preload="none" loop muted playsinline
+                title="Sistema Operativo Distribuido en Go"></video>
             </div>
             <div class="project-info">
               <h3 class="project-title">Sistema Operativo Distribuido en Go</h3>
@@ -901,7 +907,7 @@
           <div class="education-card slide-in-left delay-1" id="mcp-certificate" data-gonzai-section data-gonzai-label="Model Context Protocol: Advanced Topics" data-gonzai-label-en="Model Context Protocol: Advanced Topics">
             <div class="education-card-header">
               <div class="education-icon mcp-icon">
-                <img src="./assets/images/anthropicLogo.webp" alt="Anthropic" class="company-logo" style="background: white; padding: 6px; object-fit: contain;">
+                <img src="./assets/images/anthropicLogo.webp" loading="lazy" decoding="async" alt="Anthropic" class="company-logo" style="background: white; padding: 6px; object-fit: contain;">
               </div>
               <div class="education-title-area">
                 <h3 class="education-institution">
@@ -977,7 +983,7 @@
           <div class="education-card slide-in-left delay-1" id="agent-skills-certificate" data-gonzai-section data-gonzai-label="Introduction to Agent Skills" data-gonzai-label-en="Introduction to Agent Skills">
             <div class="education-card-header">
               <div class="education-icon agent-skills-icon">
-                <img src="./assets/images/anthropicLogo.webp" alt="Anthropic" class="company-logo" style="background: white; padding: 6px; object-fit: contain;">
+                <img src="./assets/images/anthropicLogo.webp" loading="lazy" decoding="async" alt="Anthropic" class="company-logo" style="background: white; padding: 6px; object-fit: contain;">
               </div>
               <div class="education-title-area">
                 <h3 class="education-institution">
@@ -1051,7 +1057,7 @@
           <div class="education-card slide-in-left delay-2" id="digital-house-go" data-gonzai-section data-gonzai-label="Fundamentos de Go (Digital House)" data-gonzai-label-en="Go fundamentals (Digital House)">
             <div class="education-card-header">
               <div class="education-icon go-icon">
-                <img src="./assets/images/DigitalHouseLogo.jpg" alt="Digital House" class="company-logo">
+                <img src="./assets/images/DigitalHouseLogo.jpg" loading="lazy" decoding="async" alt="Digital House" class="company-logo">
               </div>
               <div class="education-title-area">
                 <h3 class="education-institution">Fundamentos de GO</h3>
@@ -1139,7 +1145,7 @@
             <span class="badge-title">LinkedIn</span>
           </div>
           <div class="badge-avatar">
-            <img src="./assets/images/imagenPerfil.png" alt="Foto de perfil de Gonzalo Pontnau">
+            <img src="./assets/images/imagenPerfil-720.webp" alt="Foto de perfil de Gonzalo Pontnau" loading="lazy" decoding="async">
           </div>
           <div class="badge-content">
             <div class="badge-name">Gonzalo Martín Pontnau</div>
@@ -1289,9 +1295,7 @@
   <script type="module" src="./assets/js/portfolio-chat.js"></script>
   <script defer src="./assets/js/cv-menu.js"></script>
 
-  <!-- GSAP & ScrollTrigger -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="./assets/js/project-media.js"></script>
   <script defer src="./assets/js/scroll-trigger-highlight.js"></script>
 </body>
 

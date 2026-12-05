@@ -525,6 +525,18 @@ body {
     display: block;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .cv-options-menu.show {
+        transform-origin: left bottom;
+        animation: cv-menu-in 190ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cv-menu-in {
+        from { transform: translateY(5px) scale(0.97); opacity: 0.7; }
+        to { transform: none; opacity: 1; }
+    }
+}
+
 .cv-options-menu a {
     display: block;
     color: #e0e0e0;
@@ -602,7 +614,8 @@ body {
 .mobile-sidebar {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
+    transform: translateX(calc(100% + 30px));
     width: 280px;
     height: 100vh;
     background: rgba(20, 20, 25, 0.98);
@@ -614,12 +627,13 @@ body {
     flex-direction: column;
     padding: 2rem 0;
     box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
-    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: transform 230ms cubic-bezier(0.4, 0, 1, 1);
     overflow-y: auto;
 }
 
 .mobile-sidebar.active {
-    right: 0;
+    transform: none;
+    transition: transform 330ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Header del sidebar */
@@ -709,7 +723,7 @@ body {
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.4s ease;
+    transition: opacity 230ms ease, visibility 230ms;
     display: none;
     /* Oculto por defecto */
 }
@@ -941,12 +955,6 @@ body {
     image-rendering: -webkit-optimize-contrast;
     image-rendering: crisp-edges;
     background-color: #1a1a1a;
-    will-change: transform;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    /* Optimizaciones para evitar carga progresiva visible */
-    opacity: 0;
-    transition: opacity 0.3s ease;
     image-rendering: auto;
     image-orientation: from-image;
 }
@@ -2624,68 +2632,30 @@ footer {
     transition: all 0.6s ease;
 }
 
-.fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
+/* Below-the-fold entrances are played once. The default stays visible without JS. */
+.fade-in { --reveal-y: 12px; }
+.slide-in-right { --reveal-x: 14px; }
+.slide-in-left { --reveal-x: -14px; }
+.zoom-in { --reveal-scale: 0.98; }
+.stagger-item { --reveal-y: 8px; }
+.delay-1 { --reveal-delay: 30ms; }
+.delay-2 { --reveal-delay: 45ms; }
+.delay-3 { --reveal-delay: 60ms; }
+.delay-4 { --reveal-delay: 75ms; }
+.delay-5 { --reveal-delay: 90ms; }
 
-.slide-in-right {
-    opacity: 0;
-    transform: translateX(50px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
+@media (prefers-reduced-motion: no-preference) {
+    .reveal-in-view {
+        animation: portfolio-reveal 410ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+    }
 
-.slide-in-left {
-    opacity: 0;
-    transform: translateX(-50px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.zoom-in {
-    opacity: 0;
-    transform: scale(0.95);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.stagger-item {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-/* Animaciones no utilizadas eliminadas */
-
-/* Clases activas al entrar en viewport */
-.show {
-    opacity: 1;
-    transform: translateY(0) translateX(0) scale(1);
-}
-
-/* Delay para efectos escalonados - aparición por filas de a dos */
-.delay-1 {
-    transition-delay: 0.6s;
-    animation-delay: 0.6s;
-}
-
-.delay-2 {
-    transition-delay: 0.10s;
-    animation-delay: 0.10s;
-}
-
-.delay-3 {
-    transition-delay: 0.8s;
-    animation-delay: 0.8s;
-}
-
-.delay-4 {
-    transition-delay: 1.2s;
-    animation-delay: 1.2s;
-}
-
-.delay-5 {
-    transition-delay: 1.4s;
-    animation-delay: 1.4s;
+    @keyframes portfolio-reveal {
+        from {
+            opacity: 0.75;
+            transform: translate(var(--reveal-x, 0), var(--reveal-y, 0)) scale(var(--reveal-scale, 1));
+        }
+        to { opacity: 1; transform: none; }
+    }
 }
 
 /*  SELECTOR DE IDIOMA  */
@@ -3684,57 +3654,6 @@ footer {
 
 /* ==================== GPU ACCELERATION & PERFORMANCE OPTIMIZATIONS ==================== */
 
-/* Promote animated elements to their own compositor layer for 60fps animations */
-.fade-in,
-.slide-in-right,
-.slide-in-left,
-.zoom-in,
-.stagger-item {
-    will-change: transform, opacity;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-}
-
-/* Remove will-change after animation completes to free memory */
-.fade-in.show,
-.slide-in-right.show,
-.slide-in-left.show,
-.zoom-in.show,
-.stagger-item.show {
-    will-change: auto;
-}
-
-/* Optimize high-frequency animations */
-.dynamic-island,
-.gp-logo,
-.sidebar-logo,
-.name-animation {
-    will-change: transform;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-}
-
-/* GPU acceleration for hover transitions */
-.btn,
-.project-card,
-.education-card,
-.experience-showcase,
-.social-icon,
-.nav-links a,
-.sidebar-link {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-}
-
-/* Optimize scroll-triggered elements */
-.navbar {
-    will-change: background-color;
-    transform: translateZ(0);
-}
-
 /* Contain paint for complex sections */
 .projects-grid,
 .education-cards-vertical,
@@ -3744,13 +3663,7 @@ footer {
 
 /* Reduce paint area for particle canvas */
 #particle-canvas {
-    will-change: contents;
     contain: strict;
-}
-
-/* Optimize images */
-img {
-    content-visibility: auto;
 }
 
 /* Reduce motion for users who prefer it */
@@ -3783,7 +3696,7 @@ img {
     }
 }
 
-/* ScrollTrigger Text Highlighting (Procedural gradient transition with glow effect) */
+/* Text highlight activated on entry into the viewport. */
 .main-container strong,
 .linkedin-more-container strong,
 .main-container .highlight,
@@ -3802,7 +3715,7 @@ img {
     font-weight: 700;
     padding: 0 !important;
     margin: 0 !important;
-    transition: background-position 1.5s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    transition: background-position 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 /* When active, transition background-position to reveal the accent color and move the glow */

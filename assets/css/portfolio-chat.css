@@ -10,6 +10,7 @@
     --chat-launch-height: 3.4rem;
     --chat-panel-gap: 0.65rem;
     --chat-top-reserved: 68px;
+    --chat-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
     --chat-panel-clearance: calc(max(44px, var(--chat-launch-height)) + var(--chat-panel-gap));
     --chat-bottom-gutter: max(var(--chat-gutter), env(safe-area-inset-bottom));
     position: fixed;
@@ -92,7 +93,7 @@
 .portfolio-chat-chevron {
     margin-inline-start: 0.15rem;
     color: var(--chat-muted);
-    transition: transform 180ms ease-out;
+    transition: transform 260ms var(--chat-motion-ease);
 }
 
 .portfolio-chat-launch[aria-expanded="true"] .portfolio-chat-chevron {
@@ -105,6 +106,7 @@
     inset-block-end: calc(100% + var(--chat-panel-gap));
     display: flex;
     flex-direction: column;
+    transform-origin: calc(100% - 3rem) calc(100% + var(--chat-panel-gap));
     inline-size: min(26rem, calc(100vw - max(var(--chat-gutter), env(safe-area-inset-left)) - max(var(--chat-gutter), env(safe-area-inset-right))));
     max-block-size: calc(100vh - var(--chat-panel-clearance) - var(--chat-bottom-gutter) - var(--chat-top-reserved));
     max-block-size: min(35rem, calc(var(--chat-viewport, 100dvh) - var(--chat-panel-clearance) - var(--chat-bottom-gutter) - var(--chat-top-reserved)));
@@ -173,6 +175,17 @@
     overscroll-behavior: contain;
     padding: 1rem 1.15rem;
     scrollbar-color: var(--chat-line) transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-chat-message {
+        animation: gonzai-message-in 190ms var(--chat-motion-ease) both;
+    }
+
+    @keyframes gonzai-message-in {
+        from { opacity: 0.65; transform: translateY(5px); }
+        to { opacity: 1; transform: none; }
+    }
 }
 
 .portfolio-chat-intro > p,

@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedback = widget.querySelector('#portfolio-chat-feedback');
   const starters = [...widget.querySelectorAll('[data-chat-starter]')];
   const viewport = window.visualViewport;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const actions = new Map();
   for (const node of document.querySelectorAll('[data-gonzai-section][id], a[data-gonzai-link]')) {
     const section = node.hasAttribute('data-gonzai-section');
@@ -82,6 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let pending = false;
   let feedbackKey = null;
   let launchStatus = null;
+  let isOpen = false;
+  let panelMotion = null;
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'es';
   const tables = new ResizeObserver((entries) => {
     for (const { target } of entries) {
@@ -98,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fallback.hidden = !showLinks;
     fallback.replaceChildren();
     if (showLinks) appendActions(fallback, fallbackIds, language());
-    if (key && !panel.hidden) body.scrollTop = body.scrollHeight;
+    if (key && isOpen) body.scrollTop = body.scrollHeight;
   }
 
   function syncLanguage() {
@@ -114,8 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function syncToggleLabel() {
     const labels = copy[language()];
-    const status = panel.hidden && launchStatus ? labels[launchStatus] : '';
-    toggle.setAttribute('aria-label', panel.hidden ? [labels.open, status].filter(Boolean).join('. ') : labels.collapse);
+    const status = !isOpen && launchStatus ? labels[launchStatus] : '';
+    toggle.setAttribute('aria-label', !isOpen ? [labels.open, status].filter(Boolean).join('. ') : labels.collapse);
   }
 
   function syncControls() {
@@ -124,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function syncViewport() {
     // Mobile browsers may resize only the visible area, or the whole layout.
-    const open = !panel.hidden;
+    const open = isOpen;
     const visibleHeight = open && viewport?.scale === 1 ? viewport.height : window.innerHeight;
     const lostHeight = window.innerHeight - visibleHeight;
     const compact = open && (lostHeight > 100 || visibleHeight < 290);
@@ -140,7 +143,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function setOpen(open, { restoreFocus = true } = {}) {
-    panel.hidden = !open;
+    if (isOpen === open) return;
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.inert = !open;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) launchStatus = null;
     syncToggleLabel();
@@ -152,6 +158,36 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (restoreFocus) {
       toggle.focus({ preventScroll: true });
     }
+    animatePanel(open);
+  }
+
+  function animatePanel(open) {
+    if (motionPreference.matches || typeof panel.animate !== 'function') {
+      panelMotion?.cancel();
+      panelMotion = null;
+      panel.hidden = !open;
+      return;
+    }
+    const tucked = { transform: 'translateY(13px) scale(0.95, 0.89)', opacity: 0 };
+    const resting = { transform: 'none', opacity: 1 };
+    let from = open ? tucked : resting;
+    if (panelMotion) {
+      const { transform, opacity } = getComputedStyle(panel);
+      from = { transform, opacity };
+      panelMotion.cancel();
+    }
+    const animation = panel.animate([from, open ? resting : tucked], {
+      duration: open ? 320 : 180,
+      easing: open ? 'cubic-bezier(0.16, 1, 0.3, 1)' : 'cubic-bezier(0.4, 0, 1, 1)',
+      fill: 'both'
+    });
+    panelMotion = animation;
+    animation.finished.then(() => {
+      if (panelMotion !== animation) return;
+      panel.hidden = !isOpen;
+      panelMotion = null;
+      animation.cancel();
+    }, () => {});
   }
 
   function showSection(action, { replyReady = false } = {}) {
@@ -169,8 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.focus({ preventScroll: true });
     if (location.hash !== action.href) history.pushState(history.state, '', action.href);
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    section.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
+    section.scrollIntoView({ block: 'start', behavior: motionPreference.matches ? 'instant' : 'smooth' });
   }
 
   function appendActions(container, ids, locale) {
@@ -218,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     log.append(message);
     for (const table of message.querySelectorAll('.portfolio-chat-table-scroll')) tables.observe(table);
-    if (!panel.hidden) {
+    if (isOpen) {
       body.scrollTop = body.scrollHeight;
       const top = message.getBoundingClientRect().top - body.getBoundingClientRect().top;
       if (top < 8) body.scrollTop += top - 8;
@@ -284,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setFeedback(null);
       appendMessage(data.answer, false, { locale, ids: plan.actions });
       trimThread();
-      if (!panel.hidden && plan.scrollTo) showSection(actions.get(plan.scrollTo), { replyReady: true });
+      if (isOpen && plan.scrollTo) showSection(actions.get(plan.scrollTo), { replyReady: true });
     } catch {
       submitted.remove();
       intro.hidden = log.childElementCount > 0;
@@ -296,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  toggle.addEventListener('click', () => setOpen(!isOpen));
   close.addEventListener('click', () => setOpen(false));
   panel.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
@@ -316,6 +351,9 @@ document.addEventListener('DOMContentLoaded', () => {
   viewport?.addEventListener('scroll', syncViewport);
   window.addEventListener('resize', syncViewport);
   document.addEventListener('languageChanged', syncLanguage);
+  motionPreference.addEventListener('change', () => {
+    if (panelMotion && motionPreference.matches) animatePanel(isOpen);
+  });
   syncLanguage();
   syncControls();
   toggle.hidden = false;

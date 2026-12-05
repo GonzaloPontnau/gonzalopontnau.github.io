@@ -62,12 +62,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 e.preventDefault();
                 const targetSection = document.querySelector(targetId);
                 if (targetSection) {
-                    setTimeout(() => {
-                        targetSection.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }, 300); // Esperar a que se cierre el sidebar
+                    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (reduced) {
+                        targetSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+                    } else {
+                        setTimeout(() => targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 230);
+                    }
                 }
             }
         });

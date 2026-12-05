@@ -77,7 +77,9 @@
     }
 
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     const isMobile = window.innerWidth <= 767;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -91,7 +93,6 @@
       radius: CONFIG.mouse.radius
     };
 
-    let animationRunning = true;
     let animationFrame = null;
     let time = 0;
 
@@ -189,40 +190,26 @@
     function connectParticles() {
       if (!CONFIG.connections.enabled) return;
 
+      const { distance, mouseDistance, opacity: defaultOpacity, mouseOpacity, color } = CONFIG.connections;
+      const mouseDistanceSquared = mouseDistance ** 2;
+      const nearCursor = mouse.x !== null && mouse.y !== null
+        ? particles.map(({ x, y }) => (x - mouse.x) ** 2 + (y - mouse.y) ** 2 < mouseDistanceSquared)
+        : [];
+
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+          const squared = dx * dx + dy * dy;
+          const highlighted = nearCursor[i] && nearCursor[j];
+          const maxDist = highlighted ? mouseDistance : distance;
+          const maxOpacity = highlighted ? mouseOpacity : defaultOpacity;
 
-          // Check if either particle is near the mouse for enhanced connections
-          let maxDist = CONFIG.connections.distance;
-          let maxOpacity = CONFIG.connections.opacity;
-
-          if (mouse.x !== null && mouse.y !== null) {
-            const dxMouse1 = particles[i].x - mouse.x;
-            const dyMouse1 = particles[i].y - mouse.y;
-            const distMouse1 = Math.sqrt(dxMouse1 * dxMouse1 + dyMouse1 * dyMouse1);
-
-            const dxMouse2 = particles[j].x - mouse.x;
-            const dyMouse2 = particles[j].y - mouse.y;
-            const distMouse2 = Math.sqrt(dxMouse2 * dxMouse2 + dyMouse2 * dyMouse2);
-
-            if (distMouse1 < CONFIG.connections.mouseDistance && distMouse2 < CONFIG.connections.mouseDistance) {
-              maxDist = CONFIG.connections.mouseDistance;
-              maxOpacity = CONFIG.connections.mouseOpacity;
-            }
-          }
-
-          if (distance < maxDist) {
+          if (squared < maxDist * maxDist) {
+            const distance = Math.sqrt(squared);
             const opacity = (1 - distance / maxDist) * maxOpacity;
 
-            // Use gradient color for connections near mouse
-            let lineColor = CONFIG.connections.color;
-            if (maxOpacity > CONFIG.connections.opacity) {
-              lineColor = particles[i].gradientColor;
-            }
-
+            const lineColor = highlighted ? particles[i].gradientColor : color;
             ctx.strokeStyle = `${lineColor} ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.beginPath();
@@ -240,19 +227,18 @@
       }
     }
 
-    function animate() {
-      if (!animationRunning) return;
-
+    function draw(update) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      time++;
-
+      if (update) time++;
       connectParticles();
-
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update(time);
-        particles[i].draw();
+      for (const particle of particles) {
+        if (update) particle.update(time);
+        particle.draw();
       }
+    }
 
+    function animate() {
+      draw(true);
       animationFrame = requestAnimationFrame(animate);
     }
 
@@ -279,22 +265,26 @@
       mouse.y = null;
     });
 
-    function handleVisibilityChange() {
-      if (document.hidden) {
-        animationRunning = false;
-        if (animationFrame) {
-          cancelAnimationFrame(animationFrame);
-          animationFrame = null;
+    function syncMotion() {
+      if (document.hidden || reduced.matches) {
+        if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+        if (!document.hidden) {
+          mouse.x = mouse.y = null;
+          // Remove any pointer glow when we switch to the still constellation.
+          for (const particle of particles) {
+            particle.alpha = particle.baseAlpha;
+            particle.color = particle.baseColor;
+          }
+          draw(false);
         }
-      } else {
-        if (!animationRunning) {
-          animationRunning = true;
-          animationFrame = requestAnimationFrame(animate);
-        }
+      } else if (animationFrame === null) {
+        animationFrame = requestAnimationFrame(animate);
       }
     }
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+    document.addEventListener('visibilitychange', syncMotion);
+    reduced.addEventListener('change', syncMotion);
 
     let resizeTimeout;
     window.addEventListener("resize", () => {
@@ -303,6 +293,7 @@
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
         particles.forEach(particle => particle.reset());
+        if (reduced.matches && !document.hidden) draw(false);
       }, 200);
     });
 
@@ -324,7 +315,7 @@
     }
 
     initParticles();
-    animationFrame = requestAnimationFrame(animate);
+    syncMotion();
   }
 
   if (document.readyState === 'loading') {

@@ -77,3 +77,32 @@ test('the public page carries the expanded content for both languages in the sam
   assert.match(abbEnglish, /Open-weight models.*fine-tuning.*GPU unlock.*LLMOps and model evaluation.*business use cases/);
   assert.match(abbEnglish, /a draft that a person can approve or reject.*simulated data and inference/);
 });
+
+test('each project demo ships a real poster and a playable local video without starting at page load', () => {
+  const videos = [...walk(byId('projects'))].filter((node) => node.tagName === 'video');
+  assert.equal(videos.length, 6);
+  for (const video of videos) {
+    for (const attr of ['data-project-demo', 'loop', 'muted', 'playsinline']) {
+      assert.notEqual(attribute(video, attr), undefined);
+    }
+    for (const attr of ['autoplay', 'src']) assert.equal(attribute(video, attr), undefined);
+    assert.equal(attribute(video, 'preload'), 'none');
+    assert.ok(attribute(video, 'title'));
+    const poster = readFileSync(new URL(attribute(video, 'poster'), base));
+    assert.equal(poster.subarray(8, 12).toString(), 'WEBP');
+    const mp4 = readFileSync(new URL(attribute(video, 'data-src'), base));
+    assert.equal(mp4.subarray(4, 8).toString(), 'ftyp');
+  }
+});
+
+test('only the lightweight profile image is preloaded and its layout is reserved', () => {
+  const image = byId('profile-image');
+  const src = attribute(image, 'src');
+  const preload = [...walk(page)].find((node) => node.tagName === 'link' && attribute(node, 'as') === 'image');
+  assert.equal(attribute(preload, 'href'), src);
+  assert.equal(attribute(image, 'width'), attribute(image, 'height'));
+  assert.equal(attribute(image, 'fetchpriority'), 'high');
+  const data = readFileSync(new URL(src, base));
+  assert.equal(data.subarray(8, 12).toString(), 'WEBP');
+  assert(data.length < 60_000);
+});

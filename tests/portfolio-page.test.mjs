@@ -41,6 +41,19 @@ test('enhanced navigation keeps native anchors aligned across desktop, sidebar a
   assert.equal(attribute(entry, 'type'), 'module');
 });
 
+test('section motion is an optional bilingual control and the transition veil is decorative', () => {
+  const motion = byId('section-motion-toggle');
+  const label = byId('section-motion-label');
+  assert.equal(motion.tagName, 'button');
+  assert.equal(attribute(motion, 'type'), 'button');
+  assert.equal(attribute(motion, 'aria-pressed'), 'false');
+  assert.equal(attribute(motion, 'aria-labelledby'), attribute(label, 'id'));
+  assert.notEqual(attribute(motion, 'hidden'), undefined);
+  assert.equal(content(label), 'Scroll suave');
+  assert.equal(attribute(label, 'data-en'), 'Smooth scrolling');
+  assert.equal(attribute(byId('section-transition-veil'), 'aria-hidden'), 'true');
+});
+
 test('both GonzAI logos use the selected transparent image at their existing sizes', () => {
   const button = byId('portfolio-chat-toggle');
   const header = byClass(byId('portfolio-chat-panel'), 'portfolio-chat-header')[0];

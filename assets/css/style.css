@@ -2723,6 +2723,7 @@ footer {
     z-index: 1001;
     margin: 0;
     display: flex;
+    gap: 0.45rem;
     align-items: center;
     justify-content: center;
 }
@@ -2763,6 +2764,48 @@ footer {
     font-weight: 700;
     font-size: 0.95rem;
     color: inherit;
+}
+
+/* El velo solo cambia de opacidad y queda debajo de todos los controles flotantes. */
+#section-transition-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    pointer-events: none;
+    background: #0a0a0a;
+    opacity: 0;
+}
+
+.section-motion-toggle[hidden] {
+    display: none;
+}
+
+.section-motion-toggle[aria-pressed="true"] {
+    background-color: var(--accent-soft);
+    border-color: #398292;
+    color: var(--accent-color);
+}
+
+.section-motion-toggle svg {
+    flex: none;
+}
+
+#section-motion-label {
+    display: none;
+}
+
+@media (max-width: 767px), (min-width: 1120px) {
+    .section-motion-toggle {
+        width: auto;
+        gap: 0.4rem;
+        padding: 0 0.65rem;
+    }
+
+    #section-motion-label {
+        display: inline;
+        font: 600 0.78rem 'Inter', sans-serif;
+        white-space: nowrap;
+    }
 }
 
 /* Ajustes responsivos para el selector de idioma */

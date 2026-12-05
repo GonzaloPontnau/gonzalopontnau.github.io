@@ -19,6 +19,28 @@ const byClass = (root, name) => [...walk(root)].filter((node) => attribute(node,
 const content = (root) => [...walk(root)].map((node) => node.value || '').join(' ').replace(/\s+/g, ' ').trim();
 const english = (root) => [...walk(root)].map((node) => attribute(node, 'data-en')).filter(Boolean).join(' ');
 
+test('enhanced navigation keeps native anchors aligned across desktop, sidebar and hero', () => {
+  const nav = byClass(page, 'nav-links')[0];
+  const sidebar = byId('mobile-sidebar');
+  const hero = byClass(byId('portfolio-top'), 'button-container')[0];
+  const anchors = (node) => [...walk(node)].filter((link) => link.tagName === 'a').map((link) => attribute(link, 'href'));
+  const destinations = anchors(nav);
+  assert.equal(destinations.length, 5);
+  assert.deepEqual(anchors(sidebar), destinations);
+  assert.deepEqual(anchors(hero), destinations.slice(1));
+  for (const hash of destinations) {
+    assert.match(hash, /^#[a-z-]+$/);
+    const section = byId(hash.slice(1));
+    assert.notEqual(attribute(section, 'data-gonzai-section'), undefined);
+    assert.ok([...walk(section)].some((node) => node.tagName === 'h2'));
+  }
+  assert.equal(attribute(byId('mobile-menu-btn'), 'aria-controls'), 'mobile-sidebar');
+  assert.equal(attribute(sidebar, 'aria-hidden'), 'true');
+  assert.notEqual(attribute(sidebar, 'inert'), undefined);
+  const entry = [...walk(page)].find((node) => attribute(node, 'src') === './assets/js/section-navigation.mjs');
+  assert.equal(attribute(entry, 'type'), 'module');
+});
+
 test('both GonzAI logos use the selected transparent image at their existing sizes', () => {
   const button = byId('portfolio-chat-toggle');
   const header = byClass(byId('portfolio-chat-panel'), 'portfolio-chat-header')[0];

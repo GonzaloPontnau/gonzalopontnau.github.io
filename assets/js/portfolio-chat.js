@@ -2,6 +2,7 @@ import {
   HISTORY_ACTION_LIMIT, HISTORY_SNIPPET_LIMIT, HISTORY_TURNS, publicAction, resolvePortfolioActions
 } from './portfolio-chat-actions.mjs';
 import { appendFormattedReply } from './portfolio-chat-format.mjs';
+import { navigateToSection } from './section-navigation.mjs';
 
 document.addEventListener('DOMContentLoaded', () => {
   const widget = document.getElementById('portfolio-chat');
@@ -9,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const toggle = widget.querySelector('#portfolio-chat-toggle');
   const panel = widget.querySelector('#portfolio-chat-panel');
+  const panelRegions = [...panel.children];
   const close = widget.querySelector('#portfolio-chat-close');
   const title = widget.querySelector('#portfolio-chat-title');
   const body = widget.querySelector('#portfolio-chat-body');
@@ -162,31 +164,74 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function animatePanel(open) {
-    if (motionPreference.matches || typeof panel.animate !== 'function') {
-      panelMotion?.cancel();
-      panelMotion = null;
+    if (typeof panel.animate !== 'function') {
       panel.hidden = !open;
       return;
     }
-    const tucked = { transform: 'translateY(13px) scale(0.95, 0.89)', opacity: 0 };
-    const resting = { transform: 'none', opacity: 1 };
-    let from = open ? tucked : resting;
+
+    let interrupted;
+    let regionOpacity;
     if (panelMotion) {
-      const { transform, opacity } = getComputedStyle(panel);
-      from = { transform, opacity };
-      panelMotion.cancel();
+      const { transform, opacity, borderRadius } = getComputedStyle(panel);
+      interrupted = { transform, opacity, borderRadius };
+      regionOpacity = panelRegions.map((region) => Number(getComputedStyle(region).opacity));
+      panelMotion.surface.cancel();
+      panelMotion.regions.forEach((animation) => animation.cancel());
     }
-    const animation = panel.animate([from, open ? resting : tucked], {
-      duration: open ? 320 : 180,
-      easing: open ? 'cubic-bezier(0.16, 1, 0.3, 1)' : 'cubic-bezier(0.4, 0, 1, 1)',
-      fill: 'both'
-    });
-    panelMotion = animation;
-    animation.finished.then(() => {
-      if (panelMotion !== animation) return;
+
+    const launcher = toggle.getBoundingClientRect();
+    const spatial = !motionPreference.matches && launcher.width > 0;
+    const duration = spatial ? (open ? 460 : 245) : (open ? 185 : 130);
+    const out = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    let frames;
+    if (spatial) {
+      // Invert the final panel from its bottom-right corner so it starts in the actual capsule.
+      const frame = panel.getBoundingClientRect();
+      const scaleX = Math.min(1, launcher.width / frame.width);
+      const scaleY = Math.min(1, launcher.height / frame.height);
+      const dockRadius = launcher.height / 2;
+      const docked = {
+        transform: `translate(${launcher.right - frame.right}px, ${launcher.bottom - frame.bottom}px) scale(${scaleX}, ${scaleY})`,
+        borderRadius: `${dockRadius / scaleX}px / ${dockRadius / scaleY}px`,
+        opacity: open ? 0.70 : 0.16
+      };
+      const resting = { transform: 'none', opacity: 1, borderRadius: getComputedStyle(panel).borderRadius };
+      const from = interrupted || (open ? docked : resting);
+      frames = [{ ...from, easing: open ? 'cubic-bezier(0.25, 0.6, 0.3, 1)' : 'cubic-bezier(0.41, 0, 0.72, 0.77)' }];
+      if (open && !interrupted) {
+        frames.push({ offset: 0.68, transform: 'translateY(3px) scale(0.985, 0.94)', opacity: 1, borderRadius: '23px', easing: out });
+      }
+      frames.push(open ? resting : docked);
+    } else {
+      // Respect reduced motion (and very short viewports): dissolve in place, no zoom or slide.
+      frames = [
+        { opacity: interrupted?.opacity ?? (open ? 0.18 : 1), easing: 'ease-out' },
+        { opacity: open ? 1 : 0 }
+      ];
+    }
+
+    panel.classList.toggle('is-morphing', spatial);
+    const surface = panel.animate(frames, { duration, fill: 'both' });
+    const regions = spatial ? panelRegions.map((region, i) => region.animate(
+      open ? [
+        { opacity: regionOpacity?.[i] ?? 0 },
+        { offset: 0.25, opacity: regionOpacity?.[i] ?? 0, easing: out },
+        { offset: 0.82, opacity: 1 },
+        { opacity: 1 }
+      ] : [
+        { opacity: regionOpacity?.[i] ?? 1, easing: 'ease-in' },
+        { offset: 0.57, opacity: 0 },
+        { opacity: 0 }
+      ], { duration, fill: 'both' }
+    )) : [];
+    panelMotion = { surface, regions };
+    surface.finished.then(() => {
+      if (panelMotion?.surface !== surface) return;
       panel.hidden = !isOpen;
+      panel.classList.remove('is-morphing');
       panelMotion = null;
-      animation.cancel();
+      surface.cancel();
+      regions.forEach((region) => region.cancel());
     }, () => {});
   }
 
@@ -201,11 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
         syncToggleLabel();
       }
     }
-    const target = section.querySelector('h1, h2, h3') || section;
-    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-    target.focus({ preventScroll: true });
-    if (location.hash !== action.href) history.pushState(history.state, '', action.href);
-    section.scrollIntoView({ block: 'start', behavior: motionPreference.matches ? 'instant' : 'smooth' });
+    navigateToSection(section);
   }
 
   function appendActions(container, ids, locale) {
@@ -229,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
         link.setAttribute('aria-label', action.names[locale] + ': ' + link.textContent);
       } else {
         link.addEventListener('click', (event) => {
-          if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           showSection(action);
         });

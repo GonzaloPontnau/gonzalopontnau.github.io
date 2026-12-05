@@ -94,6 +94,7 @@
     };
 
     let animationFrame = null;
+    let sectionTravel = false;
     let time = 0;
 
     const particleCount = isMobile ? CONFIG.particleCount.mobile : CONFIG.particleCount.desktop;
@@ -266,10 +267,10 @@
     });
 
     function syncMotion() {
-      if (document.hidden || reduced.matches) {
+      if (document.hidden || reduced.matches || sectionTravel) {
         if (animationFrame !== null) cancelAnimationFrame(animationFrame);
         animationFrame = null;
-        if (!document.hidden) {
+        if (!document.hidden && reduced.matches) {
           mouse.x = mouse.y = null;
           // Remove any pointer glow when we switch to the still constellation.
           for (const particle of particles) {
@@ -285,6 +286,11 @@
 
     document.addEventListener('visibilitychange', syncMotion);
     reduced.addEventListener('change', syncMotion);
+    // Preserve the last constellation frame instead of repainting the background while the page moves.
+    document.addEventListener('portfolio:section-travel', ({ detail }) => {
+      sectionTravel = detail;
+      syncMotion();
+    });
 
     let resizeTimeout;
     window.addEventListener("resize", () => {

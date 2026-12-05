@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const sidebarOverlay = document.getElementById('mobile-sidebar-overlay');
     const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
     const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    const mobileLayout = window.matchMedia('(max-width: 767px)');
 
     // Función para abrir el sidebar
     function openSidebar() {
@@ -15,11 +16,11 @@ document.addEventListener('DOMContentLoaded', function () {
         mobileSidebar.setAttribute('aria-hidden', 'false');
         mobileSidebar.inert = false;
         document.body.style.overflow = 'hidden'; // Prevenir scroll del body
-        sidebarCloseBtn.focus();
+        sidebarCloseBtn.focus({ preventScroll: true });
     }
 
     // Función para cerrar el sidebar
-    function closeSidebar() {
+    function closeSidebar(restoreFocus = true) {
         mobileSidebar.classList.remove('active');
         sidebarOverlay.classList.remove('active');
         mobileMenuBtn.classList.remove('active');
@@ -27,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
         mobileSidebar.setAttribute('aria-hidden', 'true');
         mobileSidebar.inert = true;
         document.body.style.overflow = ''; // Restaurar scroll del body
-        mobileMenuBtn.focus();
+        if (restoreFocus) mobileMenuBtn.focus({ preventScroll: true });
     }
 
     // Toggle del sidebar al hacer click en el botón hamburguesa
@@ -43,34 +44,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Cerrar sidebar al hacer click en el botón de cierre
     if (sidebarCloseBtn) {
-        sidebarCloseBtn.addEventListener('click', closeSidebar);
+        sidebarCloseBtn.addEventListener('click', () => closeSidebar());
     }
 
     // Cerrar sidebar al hacer click en el overlay
     if (sidebarOverlay) {
-        sidebarOverlay.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', () => closeSidebar());
     }
 
-    // Cerrar sidebar al hacer click en cualquier link de navegación
+    // Unlock the page before the shared section navigation handles the click.
     sidebarLinks.forEach(link => {
         link.addEventListener('click', function (e) {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
             closeSidebar();
-
-            // Smooth scroll a la sección
-            const targetId = this.getAttribute('href');
-            if (targetId.startsWith('#')) {
-                e.preventDefault();
-                const targetSection = document.querySelector(targetId);
-                if (targetSection) {
-                    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                    if (reduced) {
-                        targetSection.scrollIntoView({ behavior: 'instant', block: 'start' });
-                    } else {
-                        setTimeout(() => targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 230);
-                    }
-                }
-            }
         });
+    });
+
+    mobileLayout.addEventListener('change', ({ matches }) => {
+        if (!matches && mobileSidebar.classList.contains('active')) closeSidebar(false);
     });
 
     // Cerrar sidebar al presionar la tecla Escape

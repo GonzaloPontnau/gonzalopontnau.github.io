@@ -7,6 +7,8 @@
     --card-hover-border: rgba(255, 255, 255, 0.08);
     --accent-soft: rgba(0, 229, 255, 0.08);
     --accent-hover: rgba(0, 229, 255, 0.12);
+    --ui-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ui-feedback: 165ms;
     --text-color: #fff;
     --text-secondary: #e0e0e0;
     --linkedin-badge-bg: #0b0d10;
@@ -54,6 +56,7 @@ html {
 @media (max-width: 767px) {
     html {
         font-size: clamp(13px, 1vw + 0.35rem, 14px);
+        scroll-padding-top: 78px;
     }
 }
 
@@ -273,21 +276,19 @@ body {
     -webkit-backdrop-filter: blur(24px) saturate(1.2);
     border-radius: 50px;
     padding: 0.6rem 1.5rem;
-    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: background-color 220ms ease-out, border-color 220ms ease-out, box-shadow 220ms ease-out;
     opacity: 1;
     border: 1px solid rgba(255, 255, 255, 0.06);
     box-shadow:
         0 4px 24px rgba(0, 0, 0, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    -webkit-transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    will-change: transform, opacity;
     z-index: 1000;
 }
 
 /* Dynamic Island — scrolled state with intensified glass */
 .navbar-scrolled .dynamic-island {
-    background: rgba(10, 10, 14, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(20, 20, 25, 0.9);
+    border-color: rgba(255, 255, 255, 0.1);
     box-shadow:
         0 8px 32px rgba(0, 0, 0, 0.5),
         inset 0 1px 0 rgba(255, 255, 255, 0.06),
@@ -308,49 +309,60 @@ body {
     font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: clamp(0.75rem, 0.9vw, 0.85rem);
-    transition: all 0.3s ease;
+    transition: color var(--ui-feedback) ease-out, background-color var(--ui-feedback) ease-out,
+        transform 220ms var(--ui-out);
     position: relative;
     padding: 0.4rem 0.8rem;
     border-radius: 25px;
     white-space: nowrap;
 }
 
-.nav-links a:hover {
+.nav-links a:is(:focus-visible, [aria-current="location"]) {
     color: var(--accent-color);
     background: var(--accent-soft);
-    transform: translateY(-1px);
 }
 
 .nav-links a::after {
     content: '';
     position: absolute;
-    width: 0;
+    width: 62%;
     height: 1px;
     bottom: 0.3rem;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) scaleX(0.4);
+    opacity: 0;
     background: var(--accent-color);
-    transition: width 0.3s ease;
-    box-shadow: 0 0 6px rgba(0, 229, 255, 0.3);
+    transition: transform 240ms var(--ui-out), opacity var(--ui-feedback) ease-out;
 }
 
-.nav-links a:hover::after {
-    width: 70%;
+.nav-links a:is(:focus-visible, :active, [aria-current="location"])::after {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
 }
 
-/* Animación suave de transición al hacer scroll */
-.navbar-scrolled .dynamic-island {
-    animation: dynamicIslandEnhance 0.3s ease forwards;
-}
-
-@keyframes dynamicIslandEnhance {
-    0% {
-        background: rgba(20, 20, 25, 0.6);
+@media (hover: hover) {
+    .nav-links a:hover {
+        color: var(--accent-color);
+        background: var(--accent-soft);
+        transform: translateY(-2px);
     }
 
-    100% {
-        background: rgba(20, 20, 25, 0.9);
+    .nav-links a:hover::after {
+        transform: translateX(-50%) scaleX(1);
+        opacity: 1;
     }
+}
+
+.nav-links a:active {
+    color: var(--accent-color);
+    background: var(--accent-hover);
+    transform: translateY(1px) scale(0.94);
+    transition-duration: 85ms;
+}
+
+:is(.nav-links a, .sidebar-link, .btn, .project-link, [data-gonzai-section] [tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
 }
 
 /* Responsive Design para Dynamic Island */
@@ -618,6 +630,7 @@ body {
     transform: translateX(calc(100% + 30px));
     width: 280px;
     height: 100vh;
+    height: 100dvh;
     background: rgba(20, 20, 25, 0.98);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -696,20 +709,30 @@ body {
     font-weight: 500;
     font-size: 1.1rem;
     padding: 1rem 1.5rem;
-    transition: all 0.3s ease;
+    transition: color var(--ui-feedback) ease-out, background-color var(--ui-feedback) ease-out,
+        border-color var(--ui-feedback) ease-out, transform 190ms var(--ui-out);
     border-left: 3px solid transparent;
     position: relative;
 }
 
-.sidebar-link:hover,
-.sidebar-link:active {
+.sidebar-link:is(:focus-visible, :active, [aria-current="location"]) {
     color: #00e5ff;
     background: rgba(0, 229, 255, 0.1);
     border-left-color: #00e5ff;
 }
 
+@media (hover: hover) {
+    .sidebar-link:hover {
+        color: var(--accent-color);
+        background: var(--accent-soft);
+        border-left-color: var(--accent-color);
+        transform: translateX(4px);
+    }
+}
+
 .sidebar-link:active {
-    transform: translateX(4px);
+    transform: translateX(2px) scale(0.98);
+    transition-duration: 85ms;
 }
 
 /* Overlay oscuro */
@@ -757,7 +780,6 @@ body {
 @media (max-width: 480px) {
     .mobile-sidebar {
         width: 100%;
-        right: -100%;
     }
 }
 
@@ -859,7 +881,8 @@ body {
     color: #00e5ff;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    transition: all 0.3s ease;
+    transition: color var(--ui-feedback) ease-out, background-color var(--ui-feedback) ease-out,
+        transform 220ms var(--ui-out);
     display: inline-block;
     min-width: fit-content;
     text-align: center;
@@ -876,9 +899,24 @@ body {
     }
 }
 
-.btn:hover {
+.btn:focus-visible {
     background: #00e5ff2a;
     color: #ffffff;
+}
+
+@media (hover: hover) {
+    .btn:hover {
+        background: #00e5ff2a;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+}
+
+.btn:active {
+    background: #00e5ff44;
+    color: #ffffff;
+    transform: translateY(1px) scale(0.95);
+    transition-duration: 85ms;
 }
 
 /*  SECCIÓN SOBRE MÍ  */
@@ -922,6 +960,17 @@ body {
     width: 60px;
     height: 2px;
     background: #00e5ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .section-title:focus::after {
+        animation: section-arrival 360ms var(--ui-out);
+    }
+
+    @keyframes section-arrival {
+        from { transform: translateX(-50%) scaleX(0.45); opacity: 0.55; }
+        to { transform: translateX(-50%) scaleX(1); opacity: 1; }
+    }
 }
 
 .about-content {
@@ -1377,15 +1426,23 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
+    transition: color var(--ui-feedback) ease-out, background-color var(--ui-feedback) ease-out,
+        border-color var(--ui-feedback) ease-out, transform 220ms var(--ui-out), box-shadow var(--ui-feedback) ease-out;
 }
 
-.project-link:hover {
+.project-link:is(:hover, :focus-visible) {
     color: #00e5ff;
     background: rgba(0, 229, 255, 0.1);
     border-color: rgba(0, 229, 255, 0.3);
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(0, 229, 255, 0.2);
+}
+
+.project-link:active {
+    color: var(--accent-color);
+    background: var(--accent-hover);
+    transform: translateY(1px) scale(0.94);
+    transition-duration: 85ms;
 }
 
 .project-link svg {
@@ -2682,6 +2739,8 @@ footer {
     padding: 0;
     color: #ffffff;
     cursor: pointer;
+    transition: color var(--ui-feedback) ease-out, border-color var(--ui-feedback) ease-out,
+        transform 220ms var(--ui-out);
 }
 
 .language-button:hover {
@@ -2692,6 +2751,11 @@ footer {
 .language-button:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 3px;
+}
+
+.language-button:active {
+    transform: scale(0.94);
+    transition-duration: 85ms;
 }
 
 .language-text {
@@ -3685,6 +3749,20 @@ footer {
     .stagger-item {
         opacity: 1 !important;
         transform: none !important;
+    }
+
+    :is(.nav-links a, .sidebar-link, .btn, .project-link, .language-button, .sidebar-close-btn, .mobile-menu-btn) {
+        transform: none !important;
+    }
+
+    .section-title:focus::after {
+        animation: section-arrival-still 180ms ease-out;
+        animation-duration: 180ms !important;
+    }
+
+    @keyframes section-arrival-still {
+        from { opacity: 0.25; }
+        to { opacity: 1; }
     }
 
     .main-container strong,

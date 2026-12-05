@@ -203,14 +203,14 @@
   </nav>
 
   <!-- Mobile Hamburger Button -->
-  <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+  <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-sidebar">
     <span class="hamburger-line"></span>
     <span class="hamburger-line"></span>
     <span class="hamburger-line"></span>
   </button>
 
   <!-- Mobile Sidebar Menu -->
-  <div class="mobile-sidebar" id="mobile-sidebar">
+  <div class="mobile-sidebar" id="mobile-sidebar" aria-hidden="true" inert>
     <div class="sidebar-header">
       <span class="sidebar-logo">GP</span>
       <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close menu">
@@ -1292,6 +1292,7 @@
   <!-- JavaScript externo optimizado -->
   <script defer src="./assets/js/animations.js"></script>
   <script defer src="./assets/js/language.js"></script>
+  <script type="module" src="./assets/js/section-navigation.mjs"></script>
   <script type="module" src="./assets/js/portfolio-chat.js"></script>
   <script defer src="./assets/js/cv-menu.js"></script>
 

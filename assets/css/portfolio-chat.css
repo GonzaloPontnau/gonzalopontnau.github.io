@@ -44,6 +44,8 @@
 }
 
 .portfolio-chat-launch {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 0.65rem;
@@ -56,7 +58,8 @@
     box-shadow: 0 8px 26px rgb(0 0 0 / 34%), inset 0 1px 0 rgb(255 255 255 / 7%);
     text-align: start;
     white-space: nowrap;
-    transition: background-color 180ms ease-out, border-color 180ms ease-out;
+    transition: background-color var(--ui-feedback) ease-out, border-color var(--ui-feedback) ease-out,
+        transform 230ms var(--chat-motion-ease);
 }
 
 @supports (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px)) {
@@ -66,17 +69,32 @@
         backdrop-filter: blur(18px) saturate(135%);
     }
 
-    .portfolio-chat .portfolio-chat-panel {
+    .portfolio-chat .portfolio-chat-panel:not(.is-morphing) {
         background: rgb(15 22 29 / 92%);
         -webkit-backdrop-filter: blur(22px) saturate(120%);
         backdrop-filter: blur(22px) saturate(120%);
     }
 }
 
-.portfolio-chat-launch:hover,
+.portfolio-chat-launch:focus-visible,
 .portfolio-chat-launch[aria-expanded="true"] {
     background: #18262f;
     border-color: #6794a1;
+}
+
+@media (hover: hover) {
+    .portfolio-chat-launch:hover {
+        background: #1b2a34;
+        border-color: #86aeb7;
+        transform: translateY(-2px);
+    }
+}
+
+.portfolio-chat-launch:active {
+    background: #22353f;
+    border-color: #8cc8d0;
+    transform: translateY(1px) scale(0.94);
+    transition-duration: 85ms;
 }
 
 .portfolio-chat-mark {
@@ -106,7 +124,7 @@
     inset-block-end: calc(100% + var(--chat-panel-gap));
     display: flex;
     flex-direction: column;
-    transform-origin: calc(100% - 3rem) calc(100% + var(--chat-panel-gap));
+    transform-origin: 100% 100%;
     inline-size: min(26rem, calc(100vw - max(var(--chat-gutter), env(safe-area-inset-left)) - max(var(--chat-gutter), env(safe-area-inset-right))));
     max-block-size: calc(100vh - var(--chat-panel-clearance) - var(--chat-bottom-gutter) - var(--chat-top-reserved));
     max-block-size: min(35rem, calc(var(--chat-viewport, 100dvh) - var(--chat-panel-clearance) - var(--chat-bottom-gutter) - var(--chat-top-reserved)));
@@ -167,6 +185,16 @@
 
 .portfolio-chat-close:hover {
     background: var(--chat-field);
+}
+
+.portfolio-chat :is(.portfolio-chat-close, .portfolio-chat-starters button, .portfolio-chat-actions a, .portfolio-chat-form button) {
+    transition: background-color var(--ui-feedback) ease-out, color var(--ui-feedback) ease-out,
+        border-color var(--ui-feedback) ease-out, transform 200ms var(--chat-motion-ease);
+}
+
+.portfolio-chat :is(.portfolio-chat-close, .portfolio-chat-starters button, .portfolio-chat-actions a, .portfolio-chat-form button):not(:disabled):active {
+    transform: scale(0.955);
+    transition-duration: 85ms;
 }
 
 .portfolio-chat-body {
@@ -322,10 +350,6 @@
     border-block-start: 1px solid var(--chat-line);
 }
 
-[data-gonzai-section] {
-    scroll-margin-block-start: 5rem;
-}
-
 .portfolio-chat-actions {
     display: flex;
     flex-wrap: wrap;
@@ -424,7 +448,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .portfolio-chat-launch,
+    .portfolio-chat :is(.portfolio-chat-launch, .portfolio-chat-close, .portfolio-chat-starters button, .portfolio-chat-actions a, .portfolio-chat-form button) {
+        transform: none !important;
+    }
+
     .portfolio-chat-chevron {
         transition: none;
     }

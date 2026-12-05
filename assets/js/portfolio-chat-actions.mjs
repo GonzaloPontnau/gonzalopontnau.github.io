@@ -41,3 +41,15 @@ export function resolvePortfolioActions(plan, catalog) {
   if (scrollTo && !actions.includes(scrollTo)) actions.push(scrollTo);
   return { actions, scrollTo };
 }
+
+export function materializePortfolioPlan(plan, catalog) {
+  const { actions } = resolvePortfolioActions({ actions: plan.actions }, catalog);
+  // Email plus the Contact section is a complete navigation action, not two unrelated links.
+  const contactOnly = actions.includes('email') &&
+    actions.every(id => ['email', 'contact', 'contact-form'].includes(id));
+  let scrollTo = plan.mode === 'delivery' ? null : plan.scrollTo;
+  if (contactOnly && actions.includes('contact')) scrollTo = 'contact';
+  else if (plan.scrollTo === 'stay') scrollTo = null;
+  else if (contactOnly && (!scrollTo || scrollTo === 'none')) scrollTo = 'contact';
+  return resolvePortfolioActions({ actions, scrollTo }, catalog);
+}

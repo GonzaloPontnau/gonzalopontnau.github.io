@@ -232,6 +232,13 @@ test('visits Contact after the model resolves an email-only request, unless the 
     assert.deepEqual(result.actions, position === 'stay' ? ['email'] : ['email', 'contact']);
     assert.equal(result.scrollTo, position === 'stay' ? null : 'contact');
   }
+  const guided = makeChat({ fetcher: async () => groqReply('', {
+    mode: 'delivery', actions: ['email', 'contact'], scrollTo: 'stay'
+  }) });
+  const contact = await guided(request({ question: '¿Por qué medio le puedo escribir a Gonzalo por una propuesta?' }));
+  assert.deepEqual(await contact.json(), {
+    answer: 'Acá tenés el correo de Gonzalo.', language: 'es', actions: ['email', 'contact'], scrollTo: 'contact'
+  });
 });
 
 test('adds a repeatable link to the chosen section and rejects unknown or external automatic destinations', async () => {

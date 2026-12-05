@@ -3,7 +3,7 @@ import { detailsFor, loadPortfolio } from './_portfolio-context.mjs';
 import { buildPortfolioPrompt, localeHint, portfolioAnswerSchema } from './_chat-prompt.mjs';
 import { renderPortfolioReply } from './_chat-voice.mjs';
 import {
-  HISTORY_ACTION_LIMIT, HISTORY_SNIPPET_LIMIT, HISTORY_TURNS, resolvePortfolioActions
+  HISTORY_ACTION_LIMIT, HISTORY_SNIPPET_LIMIT, HISTORY_TURNS, materializePortfolioPlan, resolvePortfolioActions
 } from '../assets/js/portfolio-chat-actions.mjs';
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
@@ -234,17 +234,10 @@ export function createPortfolioChat({
         return json(200, { answer, language: replyLocale, actions: [], scrollTo: null });
       }
       const delivery = plan.mode === 'delivery';
-      // A resolved email-only request is a Contact action; a mixed delivery stays in the chat.
-      const visible = resolvePortfolioActions({ actions: plan.actions }, portfolio.actions).actions;
-      const contactOnly = visible.includes('email') &&
-        visible.every(id => ['email', 'contact', 'contact-form'].includes(id));
-      let scrollTo = delivery ? null : plan.scrollTo;
-      if (plan.scrollTo === 'stay') scrollTo = null;
-      else if (contactOnly && (!scrollTo || scrollTo === 'none')) scrollTo = 'contact';
-      const actions = resolvePortfolioActions({ actions: visible, scrollTo }, portfolio.actions);
+      const actions = materializePortfolioPlan(plan, portfolio.actions);
       const locale = delivery ? replyLocale : localeHint(plan.answer, plan.language);
       const answer = delivery && actions.actions.length
-        ? (locale === 'es' ? 'Acá tenés.' : 'Here you go.')
+        ? deliveryReply(locale, actions.scrollTo)
         : renderPortfolioReply(plan.answer, question, locale);
       return answer ? json(200, { answer, language: locale, ...actions }) : fail(502, 'empty_reply');
     } catch {
@@ -252,4 +245,11 @@ export function createPortfolioChat({
       return timeout.aborted ? fail(504, 'provider_timeout') : fail(502, 'provider_unavailable');
     }
   };
+}
+
+function deliveryReply(locale, section) {
+  if (section === 'contact') {
+    return locale === 'es' ? 'Acá tenés el correo de Gonzalo.' : 'Here’s Gonzalo’s email.';
+  }
+  return locale === 'es' ? 'Acá tenés.' : 'Here you go.';
 }

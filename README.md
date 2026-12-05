@@ -56,8 +56,9 @@ Las respuestas conservan el formato Markdown sencillo y el guiño de GonzAI cuan
    permite ver la interfaz, pero no consultar a Groq.
 
 El chat usa GPT-OSS 20B y respeta los [límites de GroqCloud](https://console.groq.com/docs/rate-limits).
-Ante un límite no reintenta automáticamente ni cambia de modelo. Hay un tope adicional por
-IP e instancia de Vercel; no es un límite global. La app no persiste las conversaciones:
+El portfolio no agrega una cuota por visitante ni por instancia. Si Groq aplica su cuota,
+el chat muestra los enlaces del portfolio y no reintenta automáticamente ni cambia de modelo.
+La app no persiste las conversaciones:
 para interpretar seguimientos, envía a Groq la pregunta y hasta dos turnos recientes con un
 fragmento de la respuesta y los IDs de las acciones ofrecidas. Los errores no registran el contenido.
 
@@ -77,6 +78,5 @@ fragmento de la respuesta y los IDs de las acciones ofrecidas. Los errores no re
 | ¿Por qué lo sumarías a un equipo de IA? | Lo recomienda con ejemplos verificables y destaca su comunicación o coordinación, sin exagerar. |
 | ¿Cuál es su expectativa salarial? | Dice que el portfolio no publica ese dato, sin inventar una cifra ni hacer un chiste. |
 
-Si llegás al límite de preguntas, esperá el tiempo indicado por el chat.
 Para verificar sin consumir cuota, instalá las dependencias con `npm ci` y corré
 `npm test`. Las pruebas simulan Groq y no necesitan una clave.

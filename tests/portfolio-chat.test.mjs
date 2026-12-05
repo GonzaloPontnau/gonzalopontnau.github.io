@@ -370,6 +370,7 @@ test('reports missing configuration and provider saturation without trying anoth
   assert.equal(providerCalls, 1);
   assert.equal(limited.status, 429);
   assert.equal(limited.headers.get('Retry-After'), '42');
+  assert.deepEqual(await limited.json(), { error: 'groq_limit' });
 });
 
 test('does not expose provider errors or visitor text in application logs', async () => {
@@ -388,22 +389,18 @@ test('does not expose provider errors or visitor text in application logs', asyn
   assert.deepEqual(logs, ['portfolio-chat: provider returned 401']);
 });
 
-test('limits repeated questions for one visitor without blocking a different visitor', async () => {
-  let time = 500;
+test('passes repeated questions from the same visitor to the provider without an app quota', async () => {
   let providerCalls = 0;
   const chat = makeChat({
-    now: () => time,
     fetcher: async () => {
       providerCalls++;
       return groqReply('Hola');
     }
   });
-  for (let index = 0; index < 4; index++) {
-    assert.equal((await chat(request(undefined, { ip: '192.0.2.1' }))).status, 200);
+  for (let index = 0; index < 15; index++) {
+    const response = await chat(request(undefined, { ip: '192.0.2.1' }));
+    assert.equal(response.status, 200, 'question ' + (index + 1));
+    assert.equal(response.headers.has('Retry-After'), false);
   }
-  assert.equal((await chat(request(undefined, { ip: '192.0.2.1' }))).status, 429);
-  assert.equal((await chat(request(undefined, { ip: '192.0.2.2' }))).status, 200);
-  time += 60_001;
-  assert.equal((await chat(request(undefined, { ip: '192.0.2.1' }))).status, 200);
-  assert.equal(providerCalls, 6);
+  assert.equal(providerCalls, 15);
 });

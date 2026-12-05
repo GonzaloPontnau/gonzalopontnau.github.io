@@ -52,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
       thinking: 'Buscando en el portfolio…',
       localFile: 'El chat necesita un servidor. No puede responder si abrís el archivo directamente.',
       unavailable: 'Ahora no puedo responder. Mientras tanto, acá tenés los enlaces del portfolio.',
-      rateLimited: 'El chat llegó a su límite de consultas. Probá de nuevo en un momento.',
       invalid: 'No pude leer esa pregunta. Probá escribiéndola de nuevo.',
       connection: 'No pude responder ahora. Probá de nuevo en un momento.',
       links: 'Enlaces del portfolio',
@@ -71,7 +70,6 @@ document.addEventListener('DOMContentLoaded', () => {
       thinking: 'Checking the portfolio…',
       localFile: 'The chat needs a server. It cannot reply when the page is opened as a file.',
       unavailable: 'I can’t reply right now, but you can still use these portfolio links.',
-      rateLimited: 'The chat reached its request limit. Please try again in a moment.',
       invalid: 'I could not read that question. Try typing it again.',
       connection: 'I could not answer right now. Try again in a moment.',
       links: 'Portfolio links',
@@ -96,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     feedback.hidden = !key;
     feedback.classList.toggle('is-error', Boolean(key && key !== 'thinking'));
     feedback.textContent = key ? copy[language()][key] : '';
-    const showLinks = ['unavailable', 'rateLimited', 'connection'].includes(key);
+    const showLinks = ['unavailable', 'connection'].includes(key);
     fallback.hidden = !showLinks;
     fallback.replaceChildren();
     if (showLinks) appendActions(fallback, fallbackIds, language());
@@ -238,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const statusFeedback = {
-    400: 'invalid', 413: 'invalid', 429: 'rateLimited', 404: 'unavailable', 503: 'unavailable'
+    400: 'invalid', 413: 'invalid', 429: 'unavailable', 404: 'unavailable', 503: 'unavailable'
   };
 
   async function ask(raw, { fromStarter = false } = {}) {

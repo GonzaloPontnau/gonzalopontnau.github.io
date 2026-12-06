@@ -72,8 +72,8 @@
   <!-- EmailJS -->
   <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
-  <!-- Partículas - Carga diferida para mejorar rendimiento -->
-  <script defer src="./assets/js/particles.js"></script>
+  <!-- Sombra ambiental de la portada -->
+  <script defer src="./assets/js/hero-ambient.js"></script>
 
   <!-- Mobile Menu - Menú lateral móvil -->
   <script defer src="./assets/js/mobile-menu.js"></script>
@@ -233,24 +233,29 @@
   <!-- Mobile Sidebar Overlay -->
   <div class="mobile-sidebar-overlay" id="mobile-sidebar-overlay"></div>
 
-  <!-- Contenedor principal con margen fijo -->
-  <div class="main-container">
-    <div class="hero" id="portfolio-top" data-gonzai-section data-gonzai-label="Inicio del portfolio" data-gonzai-label-en="Portfolio home">
-      <div class="greeting">Hola 👋🏼, soy</div>
-      <h1 class="name-animation">
-        <span class="first-name">Gonzalo</span><br />
-        <span class="last-name">Pontnau</span>
-      </h1>
-      <div class="title">Applied AI Engineer</div>
-      <!-- cv and contact buttom -->
-      <div class="button-container">
-        <a href="#experience" class="btn">Experiencia</a>
-        <a href="#projects" class="btn">Proyectos</a>
-        <a href="#education" class="btn">Educación</a>
-        <a href="#contact" class="btn">Contactame</a>
+  <div class="hero-stage">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="main-container">
+      <div class="hero" id="portfolio-top" data-gonzai-section data-gonzai-label="Inicio del portfolio" data-gonzai-label-en="Portfolio home">
+        <div class="greeting">Hola 👋🏼, soy</div>
+        <h1 class="name-animation">
+          <span class="first-name">Gonzalo</span><br />
+          <span class="last-name">Pontnau</span>
+        </h1>
+        <div class="title">Applied AI Engineer</div>
+        <!-- cv and contact buttom -->
+        <div class="button-container">
+          <a href="#experience" class="btn">Experiencia</a>
+          <a href="#projects" class="btn">Proyectos</a>
+          <a href="#education" class="btn">Educación</a>
+          <a href="#contact" class="btn">Contactame</a>
+        </div>
       </div>
     </div>
+  </div>
 
+  <!-- Contenedor principal con margen fijo -->
+  <div class="main-container">
     <!-- Nueva sección Sobre mí -->
     <section id="about" data-gonzai-section data-gonzai-label="Sobre mí" data-gonzai-label-en="About Gonzalo" class="about-section">
       <div class="section-container">
@@ -1207,9 +1212,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Canvas para partículas - optimizado -->
-    <canvas id="particle-canvas"></canvas>
 
     <footer class="footer">
       <p>2026 Gonzalo Pontnau</p>

@@ -820,6 +820,59 @@ body {
 }
 
 /*  SECCIÓN HERO  */
+.hero-stage {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-ambient {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(119deg, #1b1b1e 0%, #17171a 31%, var(--bg-color) 73%);
+}
+
+.hero-ambient::before,
+.hero-ambient::after {
+    content: '';
+    position: absolute;
+}
+
+.hero-ambient::before {
+    left: max(-13vw, -155px);
+    top: 1%;
+    width: min(72vw, 810px);
+    height: min(83svh, 590px);
+    background: radial-gradient(ellipse 60% 64% at 46% 48%, #08080ae8 4%, #08080aa3 36%, #0a0a0c39 57%, transparent 74%);
+    transform: translate(-11%, -12%) rotate(-13deg);
+}
+
+.hero-ambient::after {
+    inset: auto 0 0;
+    height: 12%;
+    background: linear-gradient(transparent, var(--bg-color));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-ambient::before {
+        animation: hero-shadow-drift 10.5s ease-in-out -2.7s infinite alternate both paused;
+    }
+
+    .hero-ambient[data-playing]::before {
+        animation-play-state: running;
+        /* Add the cursor offset without interrupting the transform keyframes. */
+        translate: var(--mouse-shift, 0px 0px);
+        transition: translate 360ms cubic-bezier(.18, .75, .26, 1);
+    }
+
+    @keyframes hero-shadow-drift {
+        from { transform: translate(-16%, -20%) rotate(-14deg); }
+        to { transform: translate(22%, 35%) rotate(-10deg); }
+    }
+}
+
 .hero {
     min-height: 100vh;
     display: flex;
@@ -847,7 +900,7 @@ body {
     letter-spacing: -0.035em;
     font-family: 'Poppins', sans-serif;
     margin: 0 0 0.8rem 0;
-    background: linear-gradient(135deg, #00e5ff, #007cf0, #9945ff, #00e5ff);
+    background: linear-gradient(135deg, #65d6ed, #8aadf1, #b79eec, #65d6ed);
     background-size: 400% 400%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -875,10 +928,10 @@ body {
 .btn {
     padding: 0.5rem 1.2rem;
     font-size: clamp(0.75rem, 0.9vw, 0.82rem);
-    border: 2px solid #00e5ff;
+    border: 2px solid #a9cbd3;
     border-radius: 25px;
     text-decoration: none;
-    color: #00e5ff;
+    color: #a9cbd3;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
     transition: color var(--ui-feedback) ease-out, background-color var(--ui-feedback) ease-out,
@@ -900,20 +953,20 @@ body {
 }
 
 .btn:focus-visible {
-    background: #00e5ff2a;
+    background: #a9cbd32a;
     color: #ffffff;
 }
 
 @media (hover: hover) {
     .btn:hover {
-        background: #00e5ff2a;
+        background: #a9cbd32a;
         color: #ffffff;
         transform: translateY(-2px);
     }
 }
 
 .btn:active {
-    background: #00e5ff44;
+    background: #a9cbd344;
     color: #ffffff;
     transform: translateY(1px) scale(0.95);
     transition-duration: 85ms;
@@ -2221,24 +2274,6 @@ footer {
     max-width: 1200px;
     margin: 0 auto;
     /* Centramos el footer */
-}
-
-/*  CANVAS DE PARTÍCULAS  */
-#particle-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    margin: 0;
-    padding: 0;
-    background: #0a0a0a;
-    /* Asegurar que el fondo aparezca inmediatamente */
-    display: block;
-    opacity: 1;
 }
 
 /*  SECCIÓN CONTAINER GENERAL  */
@@ -3723,11 +3758,6 @@ footer {
 .education-cards-vertical,
 .experience-section {
     contain: layout style paint;
-}
-
-/* Reduce paint area for particle canvas */
-#particle-canvas {
-    contain: strict;
 }
 
 /* Reduce motion for users who prefer it */

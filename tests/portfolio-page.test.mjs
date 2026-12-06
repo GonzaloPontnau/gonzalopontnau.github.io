@@ -47,6 +47,18 @@ test('section navigation presents neither a motion switch nor a separate fade la
   assert.equal(byId('language-toggle').tagName, 'button');
 });
 
+test('the live hero has only the decorative Sombra, without preview controls or canvas', () => {
+  const [stage] = byClass(page, 'hero-stage');
+  const [ambient] = byClass(stage, 'hero-ambient');
+  assert.equal(attribute(ambient, 'aria-hidden'), 'true');
+  assert.equal(ambient.parentNode, stage);
+  assert.equal(byId('portfolio-top').parentNode.parentNode, stage);
+  assert.equal(byId('particle-canvas'), undefined);
+  assert.doesNotMatch(html, /particles\.js|aria-label="Comparar fondos/);
+  const entry = [...walk(page)].find((node) => attribute(node, 'src') === './assets/js/hero-ambient.js');
+  assert.notEqual(attribute(entry, 'defer'), undefined);
+});
+
 test('both GonzAI logos use the selected transparent image at their existing sizes', () => {
   const button = byId('portfolio-chat-toggle');
   const header = byClass(byId('portfolio-chat-panel'), 'portfolio-chat-header')[0];

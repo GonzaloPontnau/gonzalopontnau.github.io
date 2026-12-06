@@ -426,60 +426,51 @@
             </div>
           </div>
 
-          <div class="experience-content slide-in-right">
+          <div class="experience-content slide-in-right abb-experience-content">
             <div class="experience-description">
               <p>
-                <span data-en="I design and develop agentic AI solutions for industrial project management across Latin America.">Diseño y desarrollo soluciones de IA agéntica para la gestión de proyectos industriales en Latinoamérica.</span>
+                <span data-en="I develop agentic AI for industrial projects across Latin America.">Desarrollo IA agéntica para proyectos industriales en Latinoamérica.</span>
                 <span data-en="I contribute code that ships to production." data-production-evidence>Contribuyo código que llega a producción.</span>
-                <span data-en="I work on Azure-based projects as well as on-premises inference initiatives.">Trabajo tanto en proyectos sobre Azure como en iniciativas de inferencia local sobre infraestructura propia.</span>
               </p>
             </div>
 
+            <figure class="abb-experience-photo">
+              <img src="./assets/images/abb-presentacion-agentes.jpg" width="1040" height="1280" loading="lazy"
+                decoding="async" alt="Gonzalo señalando un diagrama del flujo de trabajo en una pantalla." />
+              <figcaption data-en="Training session on AI agents at ABB">Capacitación sobre agentes de IA en ABB</figcaption>
+            </figure>
+
             <div class="tech-stack">
-              <h4 class="tech-stack-title" data-en="Cloud AI, local inference, and project management:">IA en la nube, inferencia local y gestión de proyectos:</h4>
+              <h4 class="tech-stack-title" data-en="What I work on">En qué trabajo</h4>
               <ul class="tech-stack-list">
                 <li>
                   <div class="tech-text">
-                    <span class="tech-highlight" data-en="Azure and vector search:">Azure y búsqueda vectorial:</span>
-                    <span data-en="I integrated Azure OpenAI models into applications and used Azure AI Search to index documents and retrieve relevant passages through vector search. The application uses that information to ground the model’s responses.">Integré modelos de Azure OpenAI en aplicaciones y usé Azure AI Search para indexar documentación y recuperar fragmentos relevantes mediante búsqueda vectorial. La aplicación usa esa información como contexto para las respuestas del modelo.</span>
+                    <span class="tech-highlight" data-en="Agent orchestration:">Orquestación de agentes:</span>
+                    <span data-en="I use LangGraph to coordinate specialist agents, tools, and human review (HITL).">Uso LangGraph para coordinar agentes especializados, herramientas y revisión humana (HITL).</span>
                   </div>
                 </li>
                 <li>
                   <div class="tech-text">
-                    <span class="tech-highlight" data-en="Local inference on Proxmox:">Inferencia local sobre Proxmox:</span>
-                    <span data-en="The team and I set up virtual machines from scratch on Proxmox VE and took them into production to serve models on-premises." data-production-evidence>Con el equipo armamos desde cero máquinas virtuales en Proxmox VE y las llevamos a producción para servir modelos en infraestructura propia.</span>
-                    <span data-en="I designed GPU-backed inference architectures with vLLM, FastAPI, and containerized services.">Diseñé arquitecturas de inferencia con GPU, vLLM, FastAPI y servicios en contenedores.</span>
+                    <span class="tech-highlight" data-en="RAG and vector search:">RAG y búsqueda vectorial:</span>
+                    <span data-en="I integrate Azure OpenAI and Azure AI Search. I also build RAG with pgvector, reranking, and source tracing, and explore GraphRAG.">Integro Azure OpenAI y Azure AI Search. También desarrollo RAG con pgvector, reranking y trazabilidad de fuentes, y exploro GraphRAG.</span>
                   </div>
                 </li>
                 <li>
                   <div class="tech-text">
-                    <span class="tech-highlight" data-en="Open-weight models and GPU performance:">Modelos de pesos abiertos y rendimiento de GPU:</span>
-                    <span data-en="I selected open-weight models to run locally and worked on fine-tuning them for specific use cases. I tested configurations to improve GPU utilization, including GPU unlock adjustments, and measured their effect on inference performance.">Seleccioné modelos de pesos abiertos para ejecución local y trabajé en su ajuste fino (fine-tuning) según el caso de uso. Probé configuraciones para mejorar el uso de GPU, incluidos ajustes de acceso (GPU unlock), y medí su efecto en el rendimiento de la inferencia.</span>
+                    <span class="tech-highlight" data-en="Local prototype:">Prototipo local:</span>
+                    <span data-en="We tested the workflow with FastAPI and Docker Compose, using synthetic data and simulated inference without connecting to corporate data sources. Proxmox VE, GPUs, and vLLM were part of the planned deployment." data-prototype-scope>Probamos el flujo con FastAPI y Docker Compose, usando datos e inferencia simulados sin conectar fuentes corporativas. Proxmox VE, GPU y vLLM quedaron como parte del diseño de despliegue.</span>
                   </div>
                 </li>
                 <li>
                   <div class="tech-text">
-                    <span class="tech-highlight" data-en="LLMOps and model evaluation:">LLMOps y evaluación de modelos:</span>
-                    <span data-en="I benchmarked models on the same business use cases to compare answer quality. I measured latency, generation speed, GPU memory usage, and performance under concurrent requests to decide which model best fit each workload.">Hice benchmarks con los mismos casos de negocio para comparar la calidad de respuesta entre modelos. Medí latencia, velocidad de generación, consumo de memoria de GPU y comportamiento con consultas concurrentes para decidir qué modelo convenía para cada carga.</span>
+                    <span class="tech-highlight" data-en="LLMOps and model evaluation:">LLMOps y evaluación:</span>
+                    <span data-en="I worked on fine-tuning open-weight models and benchmarked answer quality, latency, generation speed, GPU memory, and concurrency.">Trabajé en el fine-tuning de modelos de pesos abiertos y medí calidad de respuesta, latencia, velocidad, memoria GPU y concurrencia.</span>
                   </div>
                 </li>
                 <li>
                   <div class="tech-text">
-                    <span class="tech-highlight" data-en="Multi-agent orchestration:">Orquestación multiagente:</span>
-                    <span data-en="I design modular LangGraph workflows that identify query intent, route to specialist agents, and coordinate shared state, tool execution, and human-in-the-loop review (HITL).">Diseño flujos modulares con LangGraph: identifico la intención de la consulta, derivo a agentes especializados y organizo el estado compartido, la ejecución de herramientas y los puntos de revisión humana (HITL).</span>
-                  </div>
-                </li>
-                <li>
-                  <div class="tech-text">
-                    <span class="tech-highlight" data-en="RAG and knowledge retrieval:">RAG y recuperación de conocimiento:</span>
-                    <span data-en="I develop RAG pipelines with ingestion, chunking, embeddings, vector search with PostgreSQL/pgvector, reranking, and source traceability. I also explore GraphRAG as a retrieval approach.">Desarrollo flujos de RAG con ingesta, fragmentación, embeddings, búsqueda vectorial con PostgreSQL/pgvector, reranking y trazabilidad de fuentes. También exploro GraphRAG como enfoque de recuperación.</span>
-                  </div>
-                </li>
-                <li>
-                  <div class="tech-text">
-                    <span class="tech-highlight" data-en="Project management and human review:">Gestión de proyectos y revisión humana:</span>
-                    <span data-en="I translate PMI/PMBOK practices into features for managing scope, schedules, risks, and reporting. In a local prototype for project managers, the team tested how a query becomes a draft that a person can approve or reject. The decision is recorded for audit.">Traduzco prácticas de PMI/PMBOK a funciones para gestionar alcance, cronograma, riesgos y reportes. En un prototipo local para gestores de proyectos, el equipo probó cómo una consulta genera un borrador que una persona puede aprobar o rechazar. La decisión queda registrada para auditoría.</span>
-                    <span data-en="The prototype used simulated data and inference and did not connect to corporate data sources." data-prototype-scope>El prototipo usó datos e inferencia simulados, sin conectarse a fuentes corporativas.</span>
+                    <span class="tech-highlight" data-en="Project management:">Gestión de proyectos:</span>
+                    <span data-en="I apply PMI/PMBOK practices and tested human approval of drafts with an audit trail.">Aplico prácticas de PMI/PMBOK y probé la aprobación humana de borradores con registro para auditoría.</span>
                   </div>
                 </li>
               </ul>

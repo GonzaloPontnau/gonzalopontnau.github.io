@@ -303,6 +303,7 @@ document.addEventListener("DOMContentLoaded", function () {
         'linkedinProfile': 'Perfil de LinkedIn',
         'email': 'Correo electrónico',
         'profileImageAlt': 'Foto de perfil de Gonzalo Pontnau',
+        'abbPresentationAlt': 'Gonzalo señalando un diagrama del flujo de trabajo en una pantalla.',
         'viewCertificate': 'Ver certificado',
         'viewCourse': 'Ver curso en Digital House',
         'confidentialCaseStudy': 'Caso de estudio confidencial empresarial',
@@ -328,6 +329,7 @@ document.addEventListener("DOMContentLoaded", function () {
         'linkedinProfile': 'LinkedIn Profile',
         'email': 'Email',
         'profileImageAlt': 'Profile photo of Gonzalo Pontnau',
+        'abbPresentationAlt': 'Gonzalo pointing to a workflow diagram on a screen.',
         'viewCertificate': 'View certificate',
         'viewCourse': 'View course at Digital House',
         'confidentialCaseStudy': 'Confidential enterprise case study',
@@ -402,6 +404,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const badgeImage = document.querySelector('.linkedin-badge-custom .badge-avatar img');
     if (badgeImage) badgeImage.setAttribute('alt', ui.profileImageAlt);
+
+    const abbPresentation = document.querySelector('#abb-trainee .abb-experience-photo img');
+    if (abbPresentation) abbPresentation.setAttribute('alt', ui.abbPresentationAlt);
 
     const badgeAction = document.querySelector('.linkedin-badge-custom .badge-action');
     if (badgeAction) badgeAction.textContent = ui.viewProfile;

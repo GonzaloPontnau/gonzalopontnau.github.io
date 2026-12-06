@@ -59,6 +59,35 @@ test('the live hero has only the decorative Sombra, without preview controls or 
   assert.notEqual(attribute(entry, 'defer'), undefined);
 });
 
+test('ABB shows its presentation photo alongside the description without changing the reading order', () => {
+  const [layout] = byClass(byId('abb-trainee'), 'abb-experience-content');
+  const [figure] = byClass(layout, 'abb-experience-photo');
+  const [intro, photo, details] = layout.childNodes.filter((node) => node.tagName);
+  assert.equal(photo, figure);
+  assert.equal(figure.tagName, 'figure');
+  assert.equal(attribute(intro, 'class'), 'experience-description');
+  assert.equal(attribute(details, 'class'), 'tech-stack');
+  const bullets = [...walk(details)].filter((node) => node.tagName === 'li');
+  assert.equal(bullets.length, 5);
+  for (const read of [content, english]) {
+    assert.ok(read(details).trim().split(/\s+/).length < 175, 'Keep the description compact in both languages');
+  }
+  const [img, caption] = figure.childNodes.filter((node) => node.tagName);
+  assert.equal(img.tagName, 'img');
+  assert.equal(caption.tagName, 'figcaption');
+  assert.equal(attribute(img, 'loading'), 'lazy');
+  assert.equal(attribute(img, 'decoding'), 'async');
+  assert.equal(attribute(img, 'width'), '1040');
+  assert.equal(attribute(img, 'height'), '1280');
+  assert.ok(attribute(img, 'alt'));
+  assert.equal(content(caption), 'Capacitación sobre agentes de IA en ABB');
+  assert.equal(attribute(caption, 'data-en'), 'Training session on AI agents at ABB');
+  const bytes = readFileSync(new URL(attribute(img, 'src'), base));
+  assert.equal(bytes.readUInt16BE(0), 0xffd8);
+  assert.equal(bytes.includes(Buffer.from('Exif\0\0')), false, 'No camera metadata in the web copy');
+  assert.equal(bytes.includes(Buffer.from('Photoshop 3.0\0')), false, 'No editor metadata in the web copy');
+});
+
 test('both GonzAI logos use the selected transparent image at their existing sizes', () => {
   const button = byId('portfolio-chat-toggle');
   const header = byClass(byId('portfolio-chat-panel'), 'portfolio-chat-header')[0];
@@ -112,10 +141,14 @@ test('the public page carries the expanded content for both languages in the sam
   assert.match(spinlabEnglish, /business teams.*Claude Cowork and Artifacts.*Reusable agents.*Power Automate.*SharePoint.*DLP/);
 
   const abbEnglish = english(employers[1]);
-  assert.match(abbEnglish, /Azure OpenAI.*Azure AI Search.*vector search.*Proxmox VE.*GPU-backed inference/);
+  assert.match(abbEnglish, /LangGraph.*human review \(HITL\)/);
+  assert.match(abbEnglish, /vector search.*Azure OpenAI.*Azure AI Search.*pgvector.*explore GraphRAG/);
+  assert.match(abbEnglish, /Local prototype:.*FastAPI.*Docker Compose.*synthetic data and simulated inference.*Proxmox VE.*vLLM were part of the planned deployment/);
+  assert.match(content(employers[1]), /Prototipo local:.*datos e inferencia simulados.*Proxmox VE.*vLLM quedaron como parte del diseño de despliegue/);
+  assert.doesNotMatch(abbEnglish + content(employers[1]), /virtual machines|máquinas virtuales/i);
   assert.doesNotMatch(abbEnglish + content(employers[1]), /NVIDIA|\b(?:RTX|RX)\s*\d{4}/i);
-  assert.match(abbEnglish, /Open-weight models.*fine-tuning.*GPU unlock.*LLMOps and model evaluation.*business use cases/);
-  assert.match(abbEnglish, /a draft that a person can approve or reject.*simulated data and inference/);
+  assert.match(abbEnglish, /LLMOps and model evaluation.*fine-tuning open-weight models.*latency.*concurrency/);
+  assert.match(abbEnglish, /human approval of drafts with an audit trail/);
 });
 
 test('each project demo ships a real poster and a playable local video without starting at page load', () => {

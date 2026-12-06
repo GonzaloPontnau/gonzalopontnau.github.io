@@ -62,8 +62,8 @@ test('uses all public topics without mixing production evidence, company work, a
   ]) assert(text.includes(marker), marker);
   const abb = text.match(/### ABB #[^\n]+\n([\s\S]+?)(?=\n### )/)[1];
   assert.match(abb, /\[Evidencia confirmada de producción\].*código que llega a producción/);
-  assert.match(abb, /\[Evidencia confirmada de producción\].*Proxmox VE y las llevamos a producción/);
-  assert.match(abb, /\[Alcance del prototipo; no demuestra producción\].*datos e inferencia simulados/);
+  assert.match(abb, /\[Alcance del prototipo; no demuestra producción\].*FastAPI.*Docker Compose.*datos e inferencia simulados.*Proxmox VE.*vLLM.*diseño de despliegue/);
+  assert.doesNotMatch(abb, /\[Evidencia confirmada de producción\].*(?:Proxmox|vLLM)|máquinas virtuales/i);
   assert.doesNotMatch(abb, /Claude Cowork|modelo de recompensa|NVIDIA|\b(?:RTX|RX)\s*\d{4}/i);
   assert.doesNotMatch(text, /mailto:|@gmail\.com|EmailJS|GROQ_API_KEY|Preguntá por Gonzalo/);
   assert.equal(actions.get('contact-form').kind, 'section');
@@ -181,7 +181,7 @@ test('looks up details anywhere in the full corpus without dropping topics or tu
   assert.match(registry, /Introduc|Agent Skills/);
   assert.match(registry, /certificado de Agent Skills/);
   assert.match(registry, /Visualizador de criptomonedas/);
-  assert.match(detailsFor(facts, { question: 'What did Gonzalo use Proxmox VE for at ABB?' }), /máquinas virtuales/);
+  assert.match(detailsFor(facts, { question: 'What did Gonzalo use Proxmox VE for at ABB?' }), /Proxmox VE, GPU y vLLM quedaron como parte del diseño de despliegue/);
   assert.match(detailsFor(facts, { question: 'detalle del curso de Go', readMore: ['digital-house-go'] }), /Panic\/Recover/);
   const cowork = detailsFor(facts, { question: '¿Qué hace Gonzalo con prototipos en Claude Cowork y qué pasa si funcionan?' });
   assert.match(cowork, /^### spinlab-engineer/);

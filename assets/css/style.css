@@ -3393,6 +3393,64 @@ footer {
     font-size: clamp(0.82rem, 0.95vw, 0.9rem);
 }
 
+/* ABB: la foto acompaña al texto sin recortar la diapositiva ni el retrato. */
+.abb-experience-content {
+    display: grid;
+    grid-template-areas: "summary" "photo" "details";
+    align-items: start;
+    gap: var(--space-md) var(--space-lg);
+}
+
+.abb-experience-content > .experience-description {
+    grid-area: summary;
+}
+
+.abb-experience-content > .experience-description > p {
+    margin: 0;
+}
+
+.abb-experience-content > .tech-stack {
+    grid-area: details;
+    margin-top: 0;
+}
+
+.abb-experience-content .tech-stack-title {
+    margin: 0 0 .75rem;
+}
+
+.abb-experience-content .tech-stack-list li:not(:last-child) {
+    margin-bottom: .65rem;
+}
+
+.abb-experience-photo {
+    grid-area: photo;
+    justify-self: center;
+    width: min(100%, 21rem);
+    margin: 0;
+}
+
+.abb-experience-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.abb-experience-photo figcaption {
+    margin-top: .55rem;
+    color: var(--text-secondary);
+    font-size: .85rem;
+    line-height: 1.45;
+}
+
+@media (min-width: 920px) {
+    .abb-experience-content {
+        grid-template-columns: minmax(0, 1fr) clamp(12.5rem, 24vw, 20rem);
+        grid-template-rows: auto 1fr;
+        grid-template-areas: "summary photo" "details photo";
+    }
+}
+
 /* Stack tecnológico */
 .tech-stack {
     margin-top: 1.5rem;

@@ -47,16 +47,20 @@ test('section navigation presents neither a motion switch nor a separate fade la
   assert.equal(byId('language-toggle').tagName, 'button');
 });
 
-test('the live hero has only the decorative Sombra, without preview controls or canvas', () => {
-  const [stage] = byClass(page, 'hero-stage');
-  const [ambient] = byClass(stage, 'hero-ambient');
+test('a single static background stays behind all sections without central lights', () => {
+  const [ambient, ...extra] = byClass(page, 'portfolio-ambient');
+  assert.ok(ambient);
+  assert.equal(extra.length, 0);
   assert.equal(attribute(ambient, 'aria-hidden'), 'true');
-  assert.equal(ambient.parentNode, stage);
-  assert.equal(byId('portfolio-top').parentNode.parentNode, stage);
+  assert.equal(ambient.parentNode.tagName, 'body');
   assert.equal(byId('particle-canvas'), undefined);
   assert.doesNotMatch(html, /particles\.js|aria-label="Comparar fondos/);
-  const entry = [...walk(page)].find((node) => attribute(node, 'src') === './assets/js/hero-ambient.js');
+  const entry = [...walk(page)].find((node) => attribute(node, 'src') === './assets/js/navbar-glass.js');
   assert.notEqual(attribute(entry, 'defer'), undefined);
+  const css = readFileSync(new URL('assets/css/style.css', base), 'utf8');
+  assert.match(css, /\.portfolio-ambient\s*\{[^}]*position:\s*fixed;[^}]*inset:\s*0;[^}]*pointer-events:\s*none;/);
+  assert.doesNotMatch(css, /\.experience-section\s*\{[^}]*background-color:\s*var\(--bg-color\)/);
+  assert.doesNotMatch(css, /\.portfolio-ambient[^{}]*::(?:before|after)|portfolio-(?:wide|cool)-light/i);
 });
 
 test('ABB shows its presentation photo alongside the description without changing the reading order', () => {

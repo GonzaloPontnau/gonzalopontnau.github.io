@@ -72,14 +72,15 @@
   <!-- EmailJS -->
   <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
-  <!-- Sombra ambiental de la portada -->
-  <script defer src="./assets/js/hero-ambient.js"></script>
+  <!-- Estado visual de la navegación al hacer scroll -->
+  <script defer src="./assets/js/navbar-glass.js"></script>
 
   <!-- Mobile Menu - Menú lateral móvil -->
   <script defer src="./assets/js/mobile-menu.js"></script>
 </head>
 
 <body>
+  <div class="portfolio-ambient" aria-hidden="true"></div>
   <!-- Botón de cambio de idioma -->
   <div class="language-switcher">
     <button type="button" class="language-button" id="language-toggle" aria-label="Cambiar a inglés" title="Cambiar a inglés">
@@ -234,7 +235,6 @@
   <div class="mobile-sidebar-overlay" id="mobile-sidebar-overlay"></div>
 
   <div class="hero-stage">
-    <div class="hero-ambient" aria-hidden="true"></div>
     <div class="main-container">
       <div class="hero" id="portfolio-top" data-gonzai-section data-gonzai-label="Inicio del portfolio" data-gonzai-label-en="Portfolio home">
         <div class="greeting">Hola 👋🏼, soy</div>

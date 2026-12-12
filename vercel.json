@@ -28,6 +28,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/assets/images/:file(CV-2026(?:%20|[ ])(?:\\(|%28)ES(?:\\)|%29)\\.pdf)",
+      "destination": "/assets/images/Gonzalo_Pontnau_CV_ES.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/:file(CV-2026(?:%20|[ ])(?:\\(|%28)EN(?:\\)|%29)\\.pdf)",
+      "destination": "/assets/images/Gonzalo_Pontnau_Resume_EN.pdf",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api(?:/|$)).*)",

@@ -115,6 +115,11 @@ test('the GonzAI launcher shows only its name and keeps the description inside t
   assert.equal(attribute(byline, 'data-en'), 'Portfolio assistant');
 });
 
+const resumePaths = {
+  es: '/assets/images/Gonzalo_Pontnau_CV_ES.pdf',
+  en: '/assets/images/Gonzalo_Pontnau_Resume_EN.pdf'
+};
+
 test('the existing CV menu points to two actual PDF files and GonzAI offers the bilingual shortcut', () => {
   const links = [...walk(byId('cv-options-menu'))].filter((node) => node.tagName === 'a');
   const { actions } = readPortfolio(html);
@@ -125,11 +130,31 @@ test('the existing CV menu points to two actual PDF files and GonzAI offers the 
     assert.equal(download.kind, 'download');
     const href = new URL(attribute(link, 'href'), 'https://example.invalid').pathname;
     assert.equal(download.href, href);
+    assert.equal(href, resumePaths[version]);
     const pdf = readFileSync(new URL('.' + href, base));
     assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   }
   const starters = [...walk(byId('portfolio-chat-intro'))].filter((node) => attribute(node, 'data-chat-starter') !== undefined);
   assert(starters.some((button) => content(button) === 'Descargar el CV' && attribute(button, 'data-en') === 'Download the résumé'));
+});
+
+test('old CV bookmarks redirect to the corresponding canonical PDF only', () => {
+  const { redirects } = JSON.parse(readFileSync(new URL('vercel.json', base), 'utf8'));
+  assert.equal(redirects.length, Object.keys(resumePaths).length);
+  for (const [language, path] of Object.entries(resumePaths)) {
+    const rule = redirects.find((entry) => entry.destination === path);
+    assert.equal(rule.permanent, true);
+    const match = new RegExp('^' + rule.source.replace(':file(', '(') + '$');
+    const code = language.toUpperCase();
+    for (const oldName of ['CV-2026 (' + code + ').pdf', 'CV-2026%20(' + code + ').pdf',
+      'CV-2026%20%28' + code + '%29.pdf']) {
+      assert.match('/assets/images/' + oldName, match);
+    }
+    for (const unrelated of [path, '/assets/images/CV-2026%20(FR).pdf',
+      '/assets/images/certificate-model-context-protocol-advanced-topics.pdf', '/api/portfolio-chat']) {
+      assert.doesNotMatch(unrelated, match);
+    }
+  }
 });
 
 test('the public page carries the expanded content for both languages in the same order', () => {

@@ -180,19 +180,19 @@ test('the public page carries the expanded content for both languages in the sam
   assert.match(abbEnglish, /human approval of drafts with an audit trail/);
 });
 
-test('each project demo ships a real poster and a playable local video without starting at page load', () => {
+test('each project demo has native controls and a local MP4 even without JavaScript', () => {
   const videos = [...walk(byId('projects'))].filter((node) => node.tagName === 'video');
   assert.equal(videos.length, 6);
   for (const video of videos) {
-    for (const attr of ['data-project-demo', 'loop', 'muted', 'playsinline']) {
+    for (const attr of ['data-project-demo', 'controls', 'loop', 'muted', 'playsinline']) {
       assert.notEqual(attribute(video, attr), undefined);
     }
-    for (const attr of ['autoplay', 'src']) assert.equal(attribute(video, attr), undefined);
+    for (const attr of ['autoplay', 'data-src']) assert.equal(attribute(video, attr), undefined);
     assert.equal(attribute(video, 'preload'), 'none');
     assert.ok(attribute(video, 'title'));
     const poster = readFileSync(new URL(attribute(video, 'poster'), base));
     assert.equal(poster.subarray(8, 12).toString(), 'WEBP');
-    const mp4 = readFileSync(new URL(attribute(video, 'data-src'), base));
+    const mp4 = readFileSync(new URL(attribute(video, 'src'), base));
     assert.equal(mp4.subarray(4, 8).toString(), 'ftyp');
   }
 });
